@@ -153,6 +153,7 @@ export default function TableWrapper({ children }: { children: ReactNode }) {
             setOpen={setOpen}
             zoomLevel={isFullScreen ? 2 : 0}
             columns={data.columns}
+            fitHeight={isFullScreen}
           />
         </main>
       </div>

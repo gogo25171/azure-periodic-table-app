@@ -36,6 +36,19 @@ export function Download() {
         scale: 2, // Higher resolution
         useCORS: true,
         allowTaint: true,
+        // The page shrinks the table to fit the window: export it at full size.
+        onclone: (clonedDocument) => {
+          const table = clonedDocument.getElementById('exportable-table-container');
+          if (table?.parentElement) {
+            table.style.transform = 'none';
+            Object.assign(table.parentElement.style, {
+              width: 'auto',
+              height: 'auto',
+              marginLeft: '0',
+              overflow: 'visible',
+            });
+          }
+        },
       });
       const url = canvas.toDataURL('image/png');
 

@@ -73,4 +73,13 @@
   body {
     @apply bg-background;
   }
+  /* Full screen puts <body> in the top layer, where the browser paints a black
+     backdrop and its own defaults: keep the colors of the current theme. */
+  body:fullscreen {
+    @apply bg-background text-foreground;
+    overflow-y: auto;
+  }
+  ::backdrop {
+    background-color: hsl(var(--background));
+  }
 }

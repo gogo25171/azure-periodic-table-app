@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from 'react';
+import { useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { Column } from './column';
 import { CategorySelector, type CategoryData } from './category-selector';
 import { Item, ColumnType } from '@/app/data/azure';
@@ -30,6 +30,7 @@ export default function PeriodicTable({
   textSearch,
   zoomLevel,
   columns,
+  fitHeight = false,
 }: {
   setOpen: Dispatch<SetStateAction<boolean>>;
   activeCategory: Categories | null;
@@ -38,29 +39,106 @@ export default function PeriodicTable({
   textSearch: string;
   zoomLevel: 0 | 1 | 2;
   columns: ColumnType[];
+  /** Also shrink the table to the height left in the window (full screen). */
+  fitHeight?: boolean;
 }) {
+  const { outerRef, innerRef, scale, offset, width, height } = useFitToWindow(fitHeight, columns);
+
   return (
-    <div id="exportable-table-container" className="flex-col-reverse p-4 flex w-full xl:flex-row lg:flex text-white justify-center  items-start py-6 overflow-scroll xl:overflow-visible flex-nowrap">
-      <div className="flex justify-start md:justify-center items-start ml-0 xl:ml-auto">
-        {columns.map((group, i) => (
-          <Column
-            select={() => setOpen(true)}
+    <div ref={outerRef} className="w-full overflow-x-auto overflow-y-hidden">
+      {/* Takes the scaled size, so the page only scrolls when the table is at its minimum scale. */}
+      <div className="overflow-hidden" style={{ width, height, marginLeft: offset }}>
+        <div
+          ref={innerRef}
+          id="exportable-table-container"
+          className="flex-col-reverse p-4 flex w-max xl:flex-row xl:gap-8 text-white items-start py-6 flex-nowrap"
+          style={{ transform: `scale(${scale})`, transformOrigin: 'top left' }}
+        >
+          <div className="flex justify-start items-start">
+            {columns.map((group, i) => (
+              <Column
+                select={() => setOpen(true)}
+                activeCategory={activeCategory}
+                setActiveCategory={setActiveCategory}
+                key={i}
+                items={group.items}
+                textSearch={textSearch}
+                setActiveElement={setActiveElement}
+                categoryData={categoryData}
+                zoomLevel={zoomLevel}
+              />
+            ))}
+          </div>
+          <CategorySelector
             activeCategory={activeCategory}
             setActiveCategory={setActiveCategory}
-            key={i}
-            items={group.items}
-            textSearch={textSearch}
-            setActiveElement={setActiveElement}
             categoryData={categoryData}
-            zoomLevel={zoomLevel}
           />
-        ))}
+        </div>
       </div>
-      <CategorySelector
-        activeCategory={activeCategory}
-        setActiveCategory={setActiveCategory}
-        categoryData={categoryData}
-      />
     </div>
   );
+}
+
+/** Below this scale the tiles become unreadable: scroll sideways instead. */
+const MIN_SCALE = 0.5;
+
+/**
+ * Shrinks the table (tiles and category legend) so that it fits the available
+ * width, and the window height too when `fitHeight` is set. Only a CSS
+ * transform is applied, so the content keeps its natural size; `download.tsx`
+ * removes the transform from the copy it exports.
+ */
+function useFitToWindow(fitHeight: boolean, columns: ColumnType[]) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<{ scale: number; offset: number; width?: number; height?: number }>({
+    scale: 1,
+    offset: 0,
+  });
+
+  useLayoutEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+
+    const update = () => {
+      // offsetWidth and offsetHeight ignore the transform: natural size.
+      const width = inner.offsetWidth;
+      const naturalHeight = inner.offsetHeight;
+      const available = outer.clientWidth;
+      let scale = Math.min(1, available / width);
+      if (fitHeight) {
+        const top = Math.max(outer.getBoundingClientRect().top, 0);
+        scale = Math.min(scale, (window.innerHeight - top - 8) / naturalHeight);
+      }
+      scale = Math.max(MIN_SCALE, scale);
+      const next = {
+        scale,
+        offset: Math.max(0, (available - width * scale) / 2),
+        width: Math.floor(width * scale),
+        height: Math.ceil(naturalHeight * scale),
+      };
+      setFit((prev) =>
+        prev.scale === next.scale &&
+        prev.offset === next.offset &&
+        prev.width === next.width &&
+        prev.height === next.height
+          ? prev
+          : next
+      );
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(outer);
+    observer.observe(inner);
+    window.addEventListener('resize', update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [fitHeight, columns]);
+
+  return { outerRef, innerRef, ...fit };
 }

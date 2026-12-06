@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
 import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter';
 import bicep from 'react-syntax-highlighter/dist/esm/languages/prism/bicep';
 import hcl from 'react-syntax-highlighter/dist/esm/languages/prism/hcl';
 import json from 'react-syntax-highlighter/dist/esm/languages/prism/json';
-import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { oneDark, oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { Check, CopyIcon } from 'lucide-react';
 
@@ -25,6 +26,12 @@ export const CodeSnippet = ({
 }) => {
   const [isCopied, setIsCopied] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  // The theme is only known in the browser: render the dark style first (as on
+  // the server) and switch once mounted, so hydration stays consistent.
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isLight = mounted && resolvedTheme === 'light';
 
   const handleCopy = () => {
     setIsCopied(true);
@@ -41,8 +48,11 @@ export const CodeSnippet = ({
     >
       <SyntaxHighlighter
         language={language} // Use the language prop here
-        style={oneDark}
-        customStyle={{ fontSize: 14 }}
+        style={isLight ? oneLight : oneDark}
+        customStyle={{
+          fontSize: 14,
+          ...(isLight && { border: '1px solid hsl(var(--border))' }),
+        }}
       >
         {codeString}
       </SyntaxHighlighter>
