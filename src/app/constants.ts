@@ -13,6 +13,7 @@ export enum Categories {
   DEVTOOLS = 'Dev Tools',
   INTEGRATION = 'Integration',
   MIGRATION = 'Migration',
+  SECURITY = 'Security',
   MANAGEMENT = 'Management',
 }
 

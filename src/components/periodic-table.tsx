@@ -18,6 +18,7 @@ export const categoryData: CategoryData = [
   { name: Categories.DEVTOOLS, color: colorConfig.violet },
   { name: Categories.INTEGRATION, color: colorConfig.fuchsia },
   { name: Categories.MIGRATION, color: colorConfig.pink },
+  { name: Categories.SECURITY, color: colorConfig.teal },
   { name: Categories.MANAGEMENT, color: colorConfig.rose },
 ];
 

@@ -28,6 +28,30 @@ CSS and shadcn/ui.
 
 ## Quick start
 
+With Docker Desktop or Docker Engine and Compose, use either launcher from the
+repository root. The app is available at <http://localhost:3000> once healthy.
+
+| Action | PowerShell | Bash |
+| --- | --- | --- |
+| Start development with live reload | `.\project.ps1 dev` | `bash project.sh dev` |
+| Check and build the production image | `.\project.ps1 build` | `bash project.sh build` |
+| Start production | `.\project.ps1 prod` | `bash project.sh prod` |
+| Run the project checks | `.\project.ps1 check` | `bash project.sh check` |
+| Show status | `.\project.ps1 status` | `bash project.sh status` |
+| Follow logs | `.\project.ps1 logs` | `bash project.sh logs` |
+| Restart the current mode | `.\project.ps1 restart` | `bash project.sh restart` |
+| Stop the app | `.\project.ps1 stop` | `bash project.sh stop` |
+| Remove containers, network and images | `.\project.ps1 clean` | `bash project.sh clean` |
+
+`dev` stays in the foreground to copy changes from `src/` and `public/` into
+the container (`docker compose watch`). Ctrl+C stops the sync, not the app.
+Set `APP_PORT` to change the host port. Use `dev` or `prod` again to switch
+modes. Both launchers manage the `app` service of the same Compose project.
+If Windows blocks local scripts, use `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\project.ps1 dev`. This applies to that invocation only.
+Details are in the [Docker guide](docs/deployment/docker.md).
+
+For local development with Node and Yarn, run the following commands.
+
 ```bash
 yarn install
 yarn dev          # http://localhost:3000

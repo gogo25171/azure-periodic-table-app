@@ -1,14 +1,12 @@
 resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     accessControl: {
       actions: {
@@ -18,7 +16,18 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
           }
         ]
         openAuthenticationPolicies: {
-          policies: {}
+          policies: {
+            {customized property}: {
+              claims: [
+                {
+                  name: 'string'
+                  value: 'string'
+                }
+              ]
+              type: 'string'
+            }
+          }
+        }
       }
       contents: {
         allowedCallerIpAddresses: [
@@ -27,7 +36,18 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
           }
         ]
         openAuthenticationPolicies: {
-          policies: {}
+          policies: {
+            {customized property}: {
+              claims: [
+                {
+                  name: 'string'
+                  value: 'string'
+                }
+              ]
+              type: 'string'
+            }
+          }
+        }
       }
       triggers: {
         allowedCallerIpAddresses: [
@@ -36,7 +56,18 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
           }
         ]
         openAuthenticationPolicies: {
-          policies: {}
+          policies: {
+            {customized property}: {
+              claims: [
+                {
+                  name: 'string'
+                  value: 'string'
+                }
+              ]
+              type: 'string'
+            }
+          }
+        }
       }
       workflowManagement: {
         allowedCallerIpAddresses: [
@@ -45,10 +76,21 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
           }
         ]
         openAuthenticationPolicies: {
-          policies: {}
+          policies: {
+            {customized property}: {
+              claims: [
+                {
+                  name: 'string'
+                  value: 'string'
+                }
+              ]
+              type: 'string'
+            }
+          }
+        }
       }
     }
-    definition: any()
+    definition: any(...)
     endpointsConfiguration: {
       connector: {
         accessEndpointIpAddresses: [
@@ -81,7 +123,17 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
     integrationServiceEnvironment: {
       id: 'string'
     }
-    parameters: {}
+    parameters: {
+      {customized property}: {
+        description: 'string'
+        metadata: any(...)
+        type: 'string'
+        value: any(...)
+      }
+    }
     state: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

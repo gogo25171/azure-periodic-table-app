@@ -49,7 +49,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang={DEFAULT_LANGUAGE} style={{ width: '100%' }}>
+    // next-themes sets the theme class and color-scheme on <html> before React
+    // hydrates, so these attributes differ from the server HTML on purpose.
+    <html
+      lang={DEFAULT_LANGUAGE}
+      style={{ width: '100%' }}
+      suppressHydrationWarning
+    >
       <Script
         async
         strategy="afterInteractive"

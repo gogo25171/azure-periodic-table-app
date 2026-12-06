@@ -6,7 +6,7 @@ to Azure on reload.
 
 | Provider | Id | Resources | Id prefix | Terraform provider |
 | --- | --- | --- | --- | --- |
-| Microsoft Azure | `azure` | 150+ | *(none, historical ids)* | `hashicorp/azurerm` |
+| Microsoft Azure | `azure` | 200 | *(none, historical ids)* | `hashicorp/azurerm` |
 | AWS | `aws` | 60 | `aws-` | `hashicorp/aws` |
 | Google Cloud | `google` | 36 | `gcp-` | `hashicorp/google` |
 | OVHcloud | `ovh` | 20 | `ovh-` | `ovh/ovh` |
@@ -25,13 +25,26 @@ Azure keeps its bare ids for backwards compatibility with existing links.
 
 Categories are shared across providers and declared in `src/app/constants.ts`:
 General, Networking, Compute & Web, Containers, Databases, Storage, AI & ML,
-Analytics & IoT, Virtual Desktop, Dev Tools, Integration, Migration and
-Management.
+Analytics & IoT, Virtual Desktop, Dev Tools, Integration, Migration, Security
+and Management.
 
 Each one is mapped to a colour in `categoryData`
 (`src/components/periodic-table.tsx`) and translated in
 `src/i18n/dictionaries.ts`. A category added to the enum without a colour
 renders its cells with no background.
+
+## Azure catalog imported from upstream
+
+On 2026-12-06 the Azure dataset took in the catalog review published upstream
+([jsoconno/azure-periodic-table-app](https://github.com/jsoconno/azure-periodic-table-app),
+commit `a275273`, December 4, 2026): 47 new resources, corrected names,
+descriptions, links, restrictions and lifecycle notices, the naming source of
+each entry (`namingSource`, `namingKey`) and the refreshed Terraform, Bicep and
+ARM files. The fork kept its own ids, prefixes, icons, private endpoint DNS,
+`hashicorp/azurerm` registry links and short name lengths (`1-63`), its column
+layout, and its own snippets wherever both sides had changed them or the upstream
+file has no API version. Bicep and ARM files that only read an existing resource
+were not imported.
 
 ## Icons
 
@@ -42,30 +55,29 @@ Icons are resolved from `public/<provider>/icons/<Category>/<file>` through the
 | Provider | Source |
 | --- | --- |
 | Azure | Microsoft Azure architecture icons, bundled in `public/azure/icons/` |
-| AWS, Google Cloud | [theSVG](https://github.com/glincker/thesvg), through the `vendor/thesvg` git submodule |
+| AWS, Google Cloud | Selected [theSVG](https://github.com/glincker/thesvg) files in `public/aws/icons/` and `public/google/icons/` |
 | OVHcloud, Scaleway | none yet: no open source product icon set was found |
 
-AWS and Google Cloud icons are mapped by hand in `scripts/icon-map.json`
-(resource id → theSVG slug; sub-resources such as a subnet use their parent
-service icon), then copied by:
+For new AWS and Google Cloud entries, look in theSVG first. Choose the
+provider's original service artwork, check its licence and verify that it is
+recognisable at tile size in both themes. A subnet can share its VPC icon.
+Record the resource id and upstream slug in `scripts/icon-map.json`.
+The app serves the checked-in SVG files during development and in production.
 
 ```bash
-yarn icons:sync             # copy the mapped icons, write the `icon` fields
-yarn icons:sync --dry-run   # show what would change
-yarn icons:sync --update    # first move the submodule to the latest theSVG
+yarn icons:sync                   # fetch missing mapped SVGs at the pinned commit and set icon paths
+yarn icons:sync --update --dry-run # preview changes from the current theSVG default branch
+yarn icons:sync --update          # refresh the selection and record the commit
 ```
 
-Only the copied files ship with the app. The submodule is checked out
-sparsely (the AWS and Google Cloud icons only, about 3 MB instead of 57 MB);
-the script sets that up itself on a fresh clone, so a plain
-`git submodule update --init` is not needed. Licences are listed in the
-[credits](../about/credits.md) and in `public/<provider>/icons/NOTICE.md`.
+Run these commands with Node 22.15 or later when maintaining icons. Inspect the SVG diff and
+commit the selected files together with the mapping. Keep provider attribution
+in the [credits](../about/credits.md) and `public/<provider>/icons/NOTICE.md`.
 
 ## Code snippets
 
 The resource route reads
 `public/<provider>/code/{terraform,bicep,arm}/<id>.{tf,bicep,json}` at request
 time and, when the file exists, it **overrides** the snippet stored in the
-dataset. Only `public/azure/code/` is populated today; those files are generated
-by `python/terraform-collector.py`, which is scheduled weekly by the
-`Update Code Snippets` workflow.
+dataset. All five providers have Terraform files. Azure also has Bicep and
+ARM files. The weekly `Update Code Snippets` workflow refreshes examples.

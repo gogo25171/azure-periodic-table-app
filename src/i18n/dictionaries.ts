@@ -127,6 +127,7 @@ const en = {
   [`category.${Categories.DEVTOOLS}`]: 'Dev Tools',
   [`category.${Categories.INTEGRATION}`]: 'Integration',
   [`category.${Categories.MIGRATION}`]: 'Migration',
+  [`category.${Categories.SECURITY}`]: 'Security',
   [`category.${Categories.MANAGEMENT}`]: 'Management',
 };
 
@@ -249,6 +250,7 @@ const fr: Dictionary = {
   [`category.${Categories.DEVTOOLS}`]: 'Outils de dev',
   [`category.${Categories.INTEGRATION}`]: 'Intégration',
   [`category.${Categories.MIGRATION}`]: 'Migration',
+  [`category.${Categories.SECURITY}`]: 'Sécurité',
   [`category.${Categories.MANAGEMENT}`]: 'Gestion',
 };
 

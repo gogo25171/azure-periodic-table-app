@@ -1,0 +1,21 @@
+services:
+  app:
+    image: ${COMPOSE_PROJECT_NAME:-periodic-table}-app-dev
+    build:
+      target: development
+    # No bind mounts: Docker Desktop cannot read some synced or virtual drives
+    # (Google Drive "G:\Mon Drive" shows up empty in the container). The code is
+    # copied into the image at build time, then `docker compose watch` copies
+    # each changed file into the running container.
+    develop:
+      watch:
+        - action: sync
+          path: ../src
+          target: /usr/src/app/src
+        - action: sync
+          path: ../public
+          target: /usr/src/app/public
+        - action: rebuild
+          path: ../package.json
+        - action: rebuild
+          path: ../yarn.lock

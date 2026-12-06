@@ -1,5 +1,4 @@
-# Node.js 20 is the version used by CI (Next.js 13 requires 18.17 or higher).
-FROM node:22-alpine
+FROM node:22-alpine AS development
 
 # Set the working directory inside the container
 WORKDIR /usr/src/app
@@ -13,11 +12,11 @@ RUN yarn install --frozen-lockfile
 # Copy the rest of the application code to the container's working directory
 COPY . .
 
-# Run the build step for your application
-RUN yarn build
-
-# Expose port 3000 for your Node.js application
 EXPOSE 3000
+CMD ["yarn", "dev", "--hostname", "0.0.0.0"]
+
+FROM development AS production
+RUN yarn verify && yarn build
 
 # Define the command to start your Node.js application using Yarn
 CMD ["yarn", "start"]

@@ -74,9 +74,11 @@ of `azure.ts`) rather than the generated file.
 
 ## 6. Icons
 
-- `yarn icons:sync --update` picks up the latest theSVG release; map new AWS
-  and Google Cloud resources in `scripts/icon-map.json` first (the script
-  lists the resources without an icon).
+- Prefer theSVG for new AWS and Google Cloud artwork and map the selected
+  slugs in `scripts/icon-map.json`. Run `yarn icons:sync` to fill missing files.
+- To review upstream changes, run `yarn icons:sync --update --dry-run`.
+  Apply with `yarn icons:sync --update`, inspect the changed SVGs and commit
+  them with their source revision. See [Provider icons](../features/providers.md).
 - OVHcloud and Scaleway have no icon pack yet: look again for an open source
   one.
 - Run `yarn validate:data` to catch broken paths.

@@ -5,14 +5,25 @@
 # Enable it once with:            yarn hooks:install
 # Skip it for a single commit:    git commit --no-verify
 #
+# Without Node.js on this machine, the checks run in Docker instead
+# (`bash project.sh check`, the same `yarn verify` as the launcher).
+#
 # Note: this hook runs on *every* commit. If you would rather check once per
 # push, rename this file to .githooks/pre-push - the command is the same.
 #
 
-echo "Running the pre-commit checks (yarn gh:check --local)..."
-
-node scripts/gh-check.mjs --local
-status=$?
+if command -v node >/dev/null 2>&1; then
+  echo "Running the pre-commit checks (yarn gh:check --local)..."
+  node scripts/gh-check.mjs --local
+  status=$?
+elif command -v docker >/dev/null 2>&1; then
+  echo "Node.js not found: running the pre-commit checks in Docker (project.sh check)..."
+  bash project.sh check
+  status=$?
+else
+  echo "Neither Node.js nor Docker was found: install one of them to run the checks."
+  status=1
+fi
 
 if [ $status -ne 0 ]; then
   echo ""

@@ -1,5 +1,6 @@
 {
-  "$comment": "Resource id -> theSVG icon slug (vendor/thesvg/public/icons/<slug>/default.svg). Sub-resources use their parent service icon. Read by scripts/sync-icons.mjs.",
+  "$comment": "Resource id -> theSVG icon slug. Shared services can use the same SVG. The revision pins the source for missing icons.",
+  "$revision": "d200e31f74448979f32698b3a2abe45e0f5832a1",
   "aws": {
     "aws-ec2-instance": "aws-amazon-ec2",
     "aws-lambda-function": "aws-aws-lambda",

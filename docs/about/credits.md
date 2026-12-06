@@ -30,8 +30,8 @@ Bot accounts (Dependabot, Renovate, the snippet collector) are filtered out.
 - Scaleway SVG icon: <https://github.com/simple-icons/simple-icons>
 - Azure resource icon pack: [Microsoft Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)
 - AWS and Google Cloud resource icons: [theSVG](https://github.com/glincker/thesvg)
-  (MIT), pulled as the `vendor/thesvg` git submodule and copied by
-  `yarn icons:sync`:
+  (MIT). The selected files are bundled locally. Each icon set retains its
+  provider licence.
     - [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/),
       © Amazon Web Services,
       [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/), copied
