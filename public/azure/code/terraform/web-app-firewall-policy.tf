@@ -59,6 +59,21 @@ resource "azurerm_web_application_firewall_policy" "main" {
   }
 
   managed_rules {
+    exception {
+      match_variable       = "RequestURI"
+      value_match_operator = "EndsWith"
+      values               = ["/login.php", "/logout.php"]
+
+      exception_rule_set {
+        type    = "OWASP"
+        version = "3.2"
+
+        rule_group {
+          rule_group_name = "REQUEST-942-APPLICATION-ATTACK-SQLI"
+        }
+      }
+    }
+
     exclusion {
       match_variable          = "RequestHeaderNames"
       selector                = "x-company-secret-header"
