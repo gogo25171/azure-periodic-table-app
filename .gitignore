@@ -68,3 +68,6 @@ __pycache__/
 
 # local agent settings
 .claude/settings.local.json
+
+# Parallel git worktrees (one per workstream), kept inside the project folder
+.worktrees/
