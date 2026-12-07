@@ -129,6 +129,22 @@ const en = {
   [`category.${Categories.MIGRATION}`]: 'Migration',
   [`category.${Categories.SECURITY}`]: 'Security',
   [`category.${Categories.MANAGEMENT}`]: 'Management',
+
+  // One-line subtitles, under each mindmap box and in the legend tooltips.
+  [`categorySubtitle.${Categories.GENERAL}`]: 'Organize and govern',
+  [`categorySubtitle.${Categories.NETWORKING}`]: 'Connect and deliver',
+  [`categorySubtitle.${Categories.COMPUTEANDWEB}`]: 'Run your code',
+  [`categorySubtitle.${Categories.CONTAINERS}`]: 'Package and orchestrate apps',
+  [`categorySubtitle.${Categories.DATABASES}`]: 'Store structured data',
+  [`categorySubtitle.${Categories.STORAGE}`]: 'Keep your files',
+  [`categorySubtitle.${Categories.AIANDML}`]: 'Build smart apps',
+  [`categorySubtitle.${Categories.ANALYTICSANDIOT}`]: 'Process data and connect devices',
+  [`categorySubtitle.${Categories.VIRTUALDESKTOP}`]: 'Stream desktops and apps',
+  [`categorySubtitle.${Categories.DEVTOOLS}`]: 'Build and deploy',
+  [`categorySubtitle.${Categories.INTEGRATION}`]: 'Pass messages between apps',
+  [`categorySubtitle.${Categories.MIGRATION}`]: 'Move workloads to the cloud',
+  [`categorySubtitle.${Categories.SECURITY}`]: 'Control access',
+  [`categorySubtitle.${Categories.MANAGEMENT}`]: 'Watch, audit and operate',
 };
 
 // `Extract<..., string>` keeps the union to string literals: the computed
@@ -252,6 +268,21 @@ const fr: Dictionary = {
   [`category.${Categories.MIGRATION}`]: 'Migration',
   [`category.${Categories.SECURITY}`]: 'Sécurité',
   [`category.${Categories.MANAGEMENT}`]: 'Gestion',
+
+  [`categorySubtitle.${Categories.GENERAL}`]: 'Organiser et gouverner',
+  [`categorySubtitle.${Categories.NETWORKING}`]: 'Connecter et distribuer',
+  [`categorySubtitle.${Categories.COMPUTEANDWEB}`]: 'Exécuter votre code',
+  [`categorySubtitle.${Categories.CONTAINERS}`]: 'Empaqueter et orchestrer vos applications',
+  [`categorySubtitle.${Categories.DATABASES}`]: 'Stocker des données structurées',
+  [`categorySubtitle.${Categories.STORAGE}`]: 'Conserver vos fichiers',
+  [`categorySubtitle.${Categories.AIANDML}`]: 'Créer des applications intelligentes',
+  [`categorySubtitle.${Categories.ANALYTICSANDIOT}`]: 'Traiter les données et connecter les objets',
+  [`categorySubtitle.${Categories.VIRTUALDESKTOP}`]: 'Diffuser postes de travail et applications',
+  [`categorySubtitle.${Categories.DEVTOOLS}`]: 'Construire et déployer',
+  [`categorySubtitle.${Categories.INTEGRATION}`]: 'Faire circuler les messages entre applications',
+  [`categorySubtitle.${Categories.MIGRATION}`]: 'Migrer vos charges de travail vers le cloud',
+  [`categorySubtitle.${Categories.SECURITY}`]: 'Contrôler les accès',
+  [`categorySubtitle.${Categories.MANAGEMENT}`]: 'Surveiller, auditer et exploiter',
 };
 
 export const dictionaries: Record<Language, Dictionary> = { en, fr };
