@@ -88,6 +88,11 @@ const en = {
   'sidebar.commercial': 'Commercial',
   'sidebar.government': 'Government',
   'sidebar.china': 'China',
+  'catalogNotes.lifecycle': 'Lifecycle notice',
+  'catalogNotes.retired': 'Retired service',
+  'catalogNotes.namingSource': 'Naming source',
+  'catalogNotes.namingKey': 'Key in the naming utility',
+  'catalogNotes.catalogAbbreviation': 'Abbreviation chosen by the catalog (no official source)',
 
   'admin.title': 'Data Health Dashboard',
   'admin.subtitle':
@@ -211,6 +216,11 @@ const fr: Dictionary = {
   'sidebar.commercial': 'Commercial',
   'sidebar.government': 'Gouvernement',
   'sidebar.china': 'Chine',
+  'catalogNotes.lifecycle': 'Cycle de vie',
+  'catalogNotes.retired': 'Service retiré',
+  'catalogNotes.namingSource': 'Source de la règle de nommage',
+  'catalogNotes.namingKey': "Clé dans l'outil de nommage",
+  'catalogNotes.catalogAbbreviation': 'Abréviation choisie par le catalogue (pas de source officielle)',
 
   'admin.title': 'Tableau de bord des données',
   'admin.subtitle':

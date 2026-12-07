@@ -15,6 +15,7 @@ import { Icons } from './ui/icons';
 import { ChatBox } from './chatbox';
 import { URLBox } from './ui/url-box';
 import { useTranslation } from '@/i18n/LanguageContext';
+import { LifecycleNotice, NamingSourceDetails } from './catalog-notes';
 import type { SnippetVersions } from '@/lib/snippet-versions';
 import {
   ApiVersionInfoBox,
@@ -172,6 +173,7 @@ ALWAYS return valid markdown.
           <h1 className="font-bold text-3xl">{toProperCase(activeElement.name)}</h1>
         </div>
       </SheetHeader>
+      <LifecycleNotice item={activeElement} />
 
 
 
@@ -273,6 +275,7 @@ ALWAYS return valid markdown.
                 <Label>{t('sidebar.scope')}</Label>
                 <p>{activeElement?.scope || 'N/A'}</p>
               </div>
+              <NamingSourceDetails item={activeElement} />
             </CardContent>
           </Card>
         </div>

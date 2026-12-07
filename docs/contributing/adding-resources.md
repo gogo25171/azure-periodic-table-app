@@ -74,6 +74,8 @@ cat resource.json | yarn add:resource --file -
 | `bicepCode`, `armCode` | Azure only; the extra tabs are hidden elsewhere. |
 | `pricingReferenceUrl` | Pricing page. |
 | `portalUrl` | Console or manager page. |
+| `lifecycle` | Retirement, preview or legacy notice, shown under the title (red when it starts with `Retired` or `Discontinued`). |
+| `namingSource`, `namingKey` | Where the naming prefix comes from (the Azure Verified Modules naming utility and its key, the Cloud Adoption Framework, or `Directory abbreviation` when the catalog chose it), shown in the Naming card with a link to the source. |
 | `dnsConfiguration` | Azure private endpoints (sub-resources and DNS zones). |
 
 !!! warning "Snippets can be overridden"
