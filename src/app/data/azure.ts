@@ -2241,7 +2241,7 @@ export const columns: ColumnType[] = [
       {
         id: 'cosmos-db-account',
         name: 'Azure Cosmos DB account',
-        slug: 'cosmos-',
+        slug: 'cosno-',
         description: 'Azure Cosmos DB is a globally distributed, multi-model database service that enables you to elastically and independently scale throughput and storage across any number of Azure regions worldwide.',
         length: '3-44',
         category: Categories.DATABASES,
@@ -4278,7 +4278,7 @@ export const columns: ColumnType[] = [
       {
         id: 'event-grid-subscription',
         name: 'Event Grid subscription',
-        slug: 'egst-',
+        slug: 'evgs-',
         description: 'Event Grid subscriptions represent the relationship between an event source and an endpoint. They define the events you want to track, and where to send the events.',
         length: '3-64',
         category: Categories.ANALYTICSANDIOT,

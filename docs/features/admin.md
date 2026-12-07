@@ -36,7 +36,7 @@ the page locks it again.
 | `empty-dataset` | error | The provider has no resource at all. |
 | `incomplete-field` | warning | `description`, `length`, `learnUrl`, `terraformUrl` or `restrictions` is empty. |
 | `id-prefix` | warning | The id does not start with the provider prefix. |
-| `duplicate-slug` | warning | Two resources of the same provider share a naming prefix. |
+| `duplicate-slug` | warning | Two resources of the same provider share a naming prefix, unless `SHARED_SLUGS` in `src/lib/data-audit.ts` lists them (one official abbreviation for one ARM type split into several tiles, such as the Windows and Linux scale sets). |
 | `length-format` | warning | `length` does not look like `3-24` or `N/A`. |
 | `url-scheme` | warning | A URL is not served over https. |
 | `foreign-content` | warning | The name or description mentions another cloud provider. |

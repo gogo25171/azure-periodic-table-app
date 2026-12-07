@@ -1,5 +1,5 @@
 resource "azurerm_eventgrid_event_subscription" "main" {
-  name  = "egst-${local.naming_suffix}"
+  name  = "evgs-${local.naming_suffix}"
   scope = azurerm_resource_group.main.id
 
   storage_queue_endpoint {

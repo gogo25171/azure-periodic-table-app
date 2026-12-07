@@ -97,6 +97,20 @@ const EXPECTED_FIELDS: (keyof Item)[] = [
 const KNOWN_CATEGORIES = new Set<string>(Object.values(Categories));
 
 /**
+ * Naming prefixes shared on purpose, per provider. The official abbreviation
+ * (Microsoft's Cloud Adoption Framework list for Azure) is given per resource
+ * type, and some tiles split one type in two: the Windows and Linux scale sets
+ * are both `Microsoft.Compute/virtualMachineScaleSets`, abbreviated `vmss`.
+ * The resource ids are listed so that a third resource taking the same prefix
+ * is still reported by the `duplicate-slug` rule.
+ */
+export const SHARED_SLUGS: Record<string, Record<string, string[]>> = {
+  azure: {
+    'vmss-': ['virtual-machine-scale-set-windows', 'virtual-machine-scale-set-linux'],
+  },
+};
+
+/**
  * Snippet directories under public/<provider>/code/ and the extension the
  * resource route reads there: public/<provider>/code/<language>/<id>.<ext>.
  */
@@ -324,7 +338,8 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
     }
 
     for (const [slug, owners] of Array.from(slugs.entries())) {
-      if (owners.length > 1) {
+      const shared = SHARED_SLUGS[provider]?.[slug] ?? [];
+      if (owners.length > 1 && !owners.every((owner) => shared.includes(owner))) {
         findings.push({
           severity: 'warning',
           rule: 'duplicate-slug',
