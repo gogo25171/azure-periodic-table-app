@@ -202,7 +202,8 @@
   > - `docs-and-i18n` : source unique en anglais, `*.fr.md` pour traduire, `mkdocs build --strict`, ne pas remettre de pied de page « Dernière mise à jour ».
   > **Attention** : une skill qui répète `CLAUDE.md` est du bruit. Le bon découpage est : `CLAUDE.md` = ce qui est vrai tout le temps (architecture, conventions), skills = les procédures pas-à-pas déclenchées par une tâche précise.
 
-- [ ] Planifier la montée de version des dépendances (voir `yarn check:deps`) : Next 15 → 16, Tailwind 3 → 4, ESLint 8 → 9 (flat config). Paliers faits : Next 13 → 14.2.35 → 15.5.28 et React 18 → 19 (plus aucune vulnérabilité critique). Les 5 hautes restantes viennent de `braces`, sans correctif, et ne servent qu'au build et au lint (Tailwind, ESLint).
+- [ ] **Tout passer en dernière version pour éviter les failles de sécurité** (demandé le 2026-12-07, à faire par un agent dédié **après** la fusion des chantiers en cours, qui touchent aussi `package.json`). Périmètre : dépendances npm (`yarn check:deps`, `yarn audit`), dépendances Python des collecteurs (`python/requirements.txt`) et de la doc (`docs/requirements.txt`), images Docker (`node:22-alpine`, `python:3.12`), versions des actions GitHub dans `.github/workflows/`. Une montée par commit, `yarn verify` et `yarn build` verts à chaque fois, et la liste de ce qui reste bloqué (sans correctif disponible) avec la raison.
+  > Montées majeures à planifier dans ce cadre (voir `yarn check:deps`) : Next 15 → 16, Tailwind 3 → 4, ESLint 8 → 9 (flat config). Paliers faits : Next 13 → 14.2.35 → 15.5.28 et React 18 → 19 (plus aucune vulnérabilité critique). Les 5 hautes restantes viennent de `braces`, sans correctif, et ne servent qu'au build et au lint (Tailwind, ESLint).
 
 - [ ] Vérifier si `jspdf`, `@tiptap/*`, `axios`, `shiki`, `react-markdown` sont encore utilisés : plusieurs semblent être des reliquats. Les retirer supprimerait une bonne partie des alertes de sécurité.
 
