@@ -68,6 +68,9 @@
 
 ### Reprises du dépôt de l'auteur (jsoconno/azure-periodic-table-app, commit `a275273`)
 
+> **Décision (2026-12-07) : on ne suit plus le fork.** Le projet prend une autre direction (multi-provider, admin, prix, mindmap…). On termine les reprises déjà lancées ci-dessous (serveur MCP, quotas, suivi d'usage, points de terminaison privés, suite de l'import), puis plus de synchronisation avec le dépôt d'origine : pas de script d'import automatique, retirer à terme le remote `upstream`.
+> **Garder le crédit** : citer explicitement le dépôt d'origine `jsoconno/azure-periodic-table-app` dans le README et dans `docs/about/credits.md` (aujourd'hui seule l'icône Azure y renvoie), et conserver la mention de copyright de sa licence dans `LICENSE`.
+
 > Le catalogue Azure (200 ressources) a été importé le 2026-12-06, voir `docs/features/providers.md`. Ne **pas** reprendre la marque Infracodebase : `infracodebaseUrl` dans `src/config.ts`, les logos `public/infracodebase-*`, le bouton « Start building with Infracodebase » et les titres « by Infracodebase ». Ne pas reprendre non plus son `package.json` (React 18.3.1) : ajouter seulement les paquets listés ci-dessous.
 
 - [ ] **Serveur MCP** : permettre à un agent de code (Claude Code, Codex…) d'interroger le catalogue.
@@ -88,7 +91,7 @@
   > - 13 longueurs gardées chez moi, car il les a remplacées par du texte (VM Windows/Linux, zones DNS, définitions de Policy…) : vérifier au cas par cas.
   > - Préfixes en double (avertissements de `yarn validate:data`) : `cosmos-` (compte et base Cosmos DB) et `egst-` (abonnement et topic système Event Grid) ; ils sont aussi en double chez lui.
   > - 19 extraits modifiés des deux côtés gardés dans ma version, et 70 fichiers Bicep/ARM pas repris car ils lisent seulement une ressource existante sans déclarer de version d'API : comparer avec `git diff upstream/main -- public/azure/code`.
-  > - Automatiser les prochains imports avec les mêmes règles (script `scripts/import-upstream-azure.mjs`).
+  > - ~~Automatiser les prochains imports avec les mêmes règles (script `scripts/import-upstream-azure.mjs`).~~ Abandonné le 2026-12-07 : on ne suit plus le fork (si l'agent l'a déjà écrit, ne pas le fusionner).
 
 - [ ] **Points de terminaison privés : reprendre les données de l'auteur, plus complètes** (demandé le 2026-12-06).
   > **Constat (comparaison du 2026-12-06 sur les 200 ressources Azure)** : j'ai des DNS pour 59 ressources, l'auteur a des informations pour 107. 53 ressources n'en ont que chez lui (ex. Application Gateway, load balancer interne, Front Door Standard/Premium, Function App, serveur Arc), 5 n'en ont que chez moi, et sur les 54 communes, les zones DNS du cloud public diffèrent pour 23. Il couvre aussi plus de clouds pour 6 ressources (ex. Databricks : public et Government chez lui, public seulement chez moi).
@@ -121,6 +124,10 @@
   > **À ajouter** : (1) un lien « Créer dans le portail » (`https://portal.azure.com/#create/<offre>`) quand l'offre existe ; (2) un petit formulaire facultatif (abonnement, groupe de ressources, nom) qui construit le lien vers **sa** ressource : `https://portal.azure.com/#@/resource/subscriptions/<sub>/resourceGroups/<rg>/providers/<resource>/<entity>/<nom>/overview`, valeurs gardées dans le navigateur seulement ; (3) des pages Learn propres à chaque ressource à la place des 23 liens partagés ; (4) l'équivalent pour les autres providers (liens de console AWS par région, Google Cloud par projet).
 
 ### Autres chantiers
+
+- [ ] **Espace admin : gérer le site, pas seulement auditer les données** (demandé le 2026-12-07, après la fusion des chantiers en cours car il dépend du serveur MCP et du chat).
+  > **Aujourd'hui** : `/admin` (protégé par `ADMIN_PASSWORD`) est un tableau de bord en lecture seule de l'audit des données ; la synchronisation, les tâches planifiées et les fiches providers arrivent avec la priorité 1.
+  > **À ajouter** : (1) **interrupteurs** sans redéploiement pour le serveur MCP, le chat et le suivi d'usage (petit stockage serveur, par exemple un fichier JSON sur un volume Docker, car les `NEXT_PUBLIC_*` sont figées au build) ; (2) **statistiques** : visites, appels MCP par outil, questions au chat et quotas atteints ; (3) **actions** : vider les caches (prix, registre Terraform), lancer un collecteur ou un workflow GitHub ; (4) plus tard, **édition des ressources** depuis l'admin, via une pull request créée par l'API GitHub (les données sont des fichiers `.ts` dans git), jamais par écriture directe.
 
 - [ ] **Thème « Système » en plus de clair et sombre** : un troisième choix qui suit le réglage de l'ordinateur (et change tout seul si l'OS passe en sombre le soir).
   > **État actuel** : `layout.tsx` configure déjà `ThemeProvider` avec `defaultTheme="system"` et `enableSystem`, donc une première visite suit l'OS. Mais le bouton de `src/components/header.tsx` (version mobile et version bureau) ne fait que basculer entre `themes.LIGHT` et `themes.DARK` : dès qu'on clique, le mode système est perdu sans moyen d'y revenir. Autre défaut : le bouton compare `theme` au lieu de `resolvedTheme`, il affiche donc le soleil et « mode clair » quand le thème vaut `system`, même si l'OS est en sombre.
@@ -158,6 +165,7 @@
   > Pour du vrai suivi d'erreurs en production, un logger maison ne suffira pas : Sentry (ou Vercel Log Drains) donnerait les stack traces côté client, ce que `console.*` ne remonte nulle part.
 
 - [ ] Voir comment je peux automatiser la récupération et l'ajout des nouvelles ressources avec leurs données pour chaque provider (via Terraform, les sites officiels de chaque provider, etc.).
+  > **Exigence (2026-12-07)** : quand un provider ajoute une ressource, ses informations doivent arriver **automatiquement** dans le tableau, pas seulement être signalées. Cible : le workflow hebdomadaire détecte la ressource, la pré-remplit (nom, `terraformUrl`, lien doc, catégorie proposée depuis la sous-catégorie du registre, extrait Terraform via le collecteur, icône via `icon-map.json`, champs de nommage depuis les sources officielles, IA en option) et **ouvre une pull request** prête à fusionner, avec `yarn validate:data` vert. La relecture humaine se limite à valider la PR (garde-fou contre une ressource mal classée). Le script de détection et l'issue hebdomadaire (en cours, agent « outillage ») sont la première étape.
   > **Note / avis** : à séparer en deux problèmes, parce qu'ils n'ont pas la même solution.
   > **1. La liste des ressources → automatisable à 100 %.** La doc des providers Terraform est sur GitHub dans un format stable (`docs/resources/*.md` pour ovh/scaleway, `website/docs/r/*.html.markdown` pour hashicorp/*). Un script peut lister tous les fichiers d'un provider, en retirer ceux déjà présents dans notre dataset, et sortir un JSON directement consommable par `yarn add:resource --file`. C'est l'extension naturelle de `python/terraform-collector.py` (déjà multi-namespace depuis les derniers changements). Un workflow hebdomadaire pourrait ouvrir une issue « 12 nouvelles ressources AWS détectées ».
   > **2. Les conventions de nommage (`slug`, `length`, `restrictions`) → pas automatisable de façon fiable.** Terraform ne les expose pas. Azure a une table officielle scrapable (« Naming rules and restrictions for Azure resources » + les abréviations CAF), AWS et GCP documentent ça service par service, en prose. Réalistement : génération assistée (LLM sur la page de doc du service) puis relecture humaine, avec `yarn validate:data` comme garde-fou.
