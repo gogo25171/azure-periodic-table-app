@@ -6,11 +6,11 @@ to Azure on reload.
 
 | Provider | Id | Resources | Id prefix | Terraform provider |
 | --- | --- | --- | --- | --- |
-| Microsoft Azure | `azure` | 200 | *(none, historical ids)* | `hashicorp/azurerm` |
-| AWS | `aws` | 60 | `aws-` | `hashicorp/aws` |
-| Google Cloud | `google` | 36 | `gcp-` | `hashicorp/google` |
-| OVHcloud | `ovh` | 20 | `ovh-` | `ovh/ovh` |
-| Scaleway | `scaleway` | 25 | `scaleway-` | `scaleway/scaleway` |
+| Microsoft Azure | `azure` | 209 | *(none, historical ids)* | `hashicorp/azurerm` |
+| AWS | `aws` | 84 | `aws-` | `hashicorp/aws` |
+| Google Cloud | `google` | 42 | `gcp-` | `hashicorp/google` |
+| OVHcloud | `ovh` | 25 | `ovh-` | `ovh/ovh` |
+| Scaleway | `scaleway` | 30 | `scaleway-` | `scaleway/scaleway` |
 
 ## Why ids are prefixed
 
@@ -31,6 +31,25 @@ another service has no cell of its own:
 - **Amazon Textract** (document text extraction) is called through its API with
   no resource to provision, like Comprehend's real-time analysis or Rekognition
   image detection.
+
+## Microsoft Foundry
+
+Microsoft Foundry (formerly Azure AI Foundry, which absorbed Azure AI Studio
+and Azure OpenAI) appears as several cells, one per resource to deploy:
+
+| Cell | Resource | Terraform |
+| --- | --- | --- |
+| Microsoft Foundry account | `Microsoft.CognitiveServices/accounts`, kind `AIServices` | `azapi_resource` |
+| Microsoft Foundry project | `Microsoft.CognitiveServices/accounts/projects` | `azapi_resource` |
+| Foundry model deployment | `Microsoft.CognitiveServices/accounts/deployments` | `azurerm_cognitive_deployment` |
+| Azure OpenAI in Foundry Models | `Microsoft.CognitiveServices/accounts`, kind `OpenAI` | `azurerm_cognitive_account` |
+| Microsoft Foundry hub (classic) | `Microsoft.MachineLearningServices/workspaces`, kind `Hub` | `azurerm_ai_foundry` |
+| Microsoft Foundry hub project (classic) | `Microsoft.MachineLearningServices/workspaces`, kind `Project` | `azurerm_ai_foundry_project` |
+
+The hub-based resources are the former Azure AI Studio hubs. Microsoft
+recommends a Foundry account and project for new work, and hub projects do not
+work with the new Foundry portal. The Azure OpenAI cell kept its `openai-service`
+id when it was renamed.
 
 ## Categories
 
