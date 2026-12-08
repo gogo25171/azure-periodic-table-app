@@ -24,6 +24,8 @@ const en = {
   'header.docs': 'Documentation',
   'header.darkMode': 'Dark Mode',
   'header.lightMode': 'Light Mode',
+  'header.systemMode': 'System Mode',
+  'header.theme': 'Theme',
   'header.menu': 'Menu',
   'header.provider': 'Cloud provider',
 
@@ -31,6 +33,7 @@ const en = {
   'table.subtitle':
     'Bringing together core {provider} content to supercharge your productivity.',
   'table.subtitleMobile': 'Supercharge your productivity in {provider}.',
+  'table.noMatch': 'No resource matches "{query}".',
 
   'topbar.share': 'Share',
   'topbar.download': 'Download',
@@ -169,6 +172,8 @@ const fr: Dictionary = {
   'header.docs': 'Documentation',
   'header.darkMode': 'Mode sombre',
   'header.lightMode': 'Mode clair',
+  'header.systemMode': 'Mode système',
+  'header.theme': 'Thème',
   'header.menu': 'Menu',
   'header.provider': 'Fournisseur cloud',
 
@@ -176,6 +181,7 @@ const fr: Dictionary = {
   'table.subtitle':
     'Toutes les ressources {provider} essentielles réunies pour booster votre productivité.',
   'table.subtitleMobile': 'Boostez votre productivité sur {provider}.',
+  'table.noMatch': 'Aucune ressource ne correspond à « {query} ».',
 
   'topbar.share': 'Partager',
   'topbar.download': 'Télécharger',

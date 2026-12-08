@@ -8,6 +8,7 @@ import { useLayoutEffect, useRef } from 'react';
 import useMobile from '@/custom-hooks/use-mobile';
 import { prefix } from '@/prefix';
 import ConditionalLink from '@/lib/ConditionalLink';
+import { matchesSearch } from '@/lib/search';
 
 export const Column: React.FC<ColumnProps> = ({
   items,
@@ -70,10 +71,7 @@ const Cell: React.FC<CellProps> = ({
   const isActiveCategory =
     activeCategory === null || activeCategory === item.category;
 
-  const isActiveSearch =
-    textSearch === '' ||
-    item.name.toLowerCase().includes(textSearch.toLowerCase()) ||
-    item.slug.toLowerCase().includes(textSearch.toLowerCase());
+  const isActiveSearch = matchesSearch(item, textSearch);
 
   // disable if there is a search and the item is not in the search
   // or if there is a category and the item is not in the category
@@ -84,7 +82,11 @@ const Cell: React.FC<CellProps> = ({
 
   const transparent = isDisabled ? 'opacity-50' : 'opacity-100';
 
-  const hoverScale = isDisabled ? '' : 'hover:scale-150';
+  // Hovered or keyboard-focused tiles grow and lift. With reduced motion asked
+  // by the system (`motion-reduce:` below) they still grow, without animation.
+  const hoverScale = isDisabled
+    ? ''
+    : 'hover:scale-150 hover:shadow-xl group-focus-visible:scale-150 group-focus-visible:shadow-xl group-focus-visible:z-10 group-focus-visible:ring-2 group-focus-visible:ring-ring';
 
   const isMobile = useMobile();
 
@@ -116,7 +118,7 @@ const Cell: React.FC<CellProps> = ({
 
   return (
     <ConditionalLink
-      className={`block hover:z-10 ${isDisabled ? 'cursor-auto' : 'cursor-pointer'
+      className={`group block hover:z-10 focus-visible:outline-none ${isDisabled ? 'cursor-auto' : 'cursor-pointer'
         }`}
       showLink={!isDisabled}
       href={`/resource/${item.id}`}
@@ -132,7 +134,7 @@ const Cell: React.FC<CellProps> = ({
         // }}
         className={`2xl:w-16 2xl:h-16 h-14 w-14 ${zoomLevel === 2 ? 'h-16 w-16' : ''
           } ${isDisabled ? 'cursor-auto' : 'cursor-pointer'
-          }  dark:border-white border-black border m-0.5 p-1 ${colorOption} ${transparent} justify-center items-center cursor-pointer transition-all ${hoverScale} z-0 hover:z-10 `}
+          }  dark:border-white border-black border m-0.5 p-1 ${colorOption} ${transparent} justify-center items-center cursor-pointer transition-all duration-200 ease-out motion-reduce:transition-none ${hoverScale} z-0 hover:z-10 `}
         aria-describedby={`${item.slug}-desc`}
       >
         <div className="flex flex-col  relative h-full w-full">

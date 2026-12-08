@@ -73,6 +73,7 @@ plugins:
             Features: Fonctionnalités
             Cloud providers: Fournisseurs cloud
             Table and mindmap views: Vues tableau et mindmap
+            Table display and theme: Affichage et thème
             Languages: Langues
             Admin dashboard: Interface admin
             Deployment: Déploiement
@@ -148,6 +149,7 @@ nav:
   - Features:
       - Cloud providers: features/providers.md
       - Table and mindmap views: features/views.md
+      - Table display and theme: features/display.md
       - Languages: features/languages.md
       - Admin dashboard: features/admin.md
   - Deployment:

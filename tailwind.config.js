@@ -16,6 +16,11 @@ module.exports = {
       },
     },
     extend: {
+      screens: {
+        // Short windows (a 768 or 900 px high laptop screen minus the browser
+        // bars): the page header gets compact so the table fits without scrolling.
+        short: { raw: '(max-height: 860px)' },
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
