@@ -1,9 +1,10 @@
 /* tests/pricing.test.mjs
  *
- * The price section reads the Azure Retail Prices API through
- * src/lib/pricing.ts. The network is always mocked here: these tests pin the
- * query the server sends, how the answer is cleaned up, the cache and the
- * status codes the route returns.
+ * The price card reads the Azure Retail Prices API through src/lib/pricing.ts.
+ * The network is always mocked here: these tests pin the query the server
+ * sends, how the answer is cleaned up, the cache and the status codes the
+ * route returns. The other providers are covered by
+ * tests/pricing-providers.test.mjs.
  */
 
 import test from 'node:test';
@@ -53,7 +54,11 @@ test('monthlyFactor turns time-based units into a monthly multiplier', () => {
   assert.equal(catalog.monthlyFactor('1/Day'), 30);
   assert.equal(catalog.monthlyFactor('1/Month'), 1);
   assert.equal(catalog.monthlyFactor('1 Month'), 1);
+  assert.equal(catalog.monthlyFactor('Hrs'), 730);
+  assert.equal(catalog.monthlyFactor('Mo'), 1);
   assert.equal(catalog.monthlyFactor('1 GB/Month'), undefined);
+  assert.equal(catalog.monthlyFactor('GB-Mo'), undefined);
+  assert.equal(catalog.monthlyFactor('LCU-Hrs'), undefined);
   assert.equal(catalog.monthlyFactor('10K'), undefined);
   assert.equal(catalog.monthlyFactor(''), undefined);
 });
@@ -129,17 +134,44 @@ test('startingAt picks the cheapest monthly amount and skips usage-based units',
   const best = pricing.startingAt(rows, ['Free tier', 'Per GB', 'Hourly', 'Monthly']);
   assert.equal(best.row.meter, 'Monthly');
   assert.equal(best.monthly, 50);
+  assert.equal(best.estimated, false, 'a monthly price is not an estimate');
 
-  assert.equal(pricing.startingAt(rows, 'all').row.meter, 'Add-on');
+  const hourly = pricing.startingAt(rows, 'all');
+  assert.equal(hourly.row.meter, 'Add-on');
+  assert.equal(hourly.estimated, true, 'an hourly price times 730 is an estimate');
   assert.equal(pricing.startingAt(rows, undefined), undefined, 'no base meter, no headline');
   assert.equal(pricing.startingAt([], 'all'), undefined);
 });
 
+test('isBaseMeter matches the meter or the code, with a trailing wildcard', () => {
+  const row = { product: 'P', sku: '', meter: 'Amazon EKS cluster usage in EU (Paris)', unit: '1 Hour', price: 0.1, tierMinimumUnits: 0, code: 'InstanceUsage:db.t4g.micro' };
+  assert.equal(catalog.isBaseMeter(row, 'all'), true);
+  assert.equal(catalog.isBaseMeter(row, ['Amazon EKS cluster usage*']), true);
+  assert.equal(catalog.isBaseMeter(row, ['InstanceUsage:*']), true);
+  assert.equal(catalog.isBaseMeter(row, ['InstanceUsage:db.t4g.micro']), true);
+  assert.equal(catalog.isBaseMeter(row, ['InstanceUsage']), false, 'no wildcard, exact match');
+  assert.equal(catalog.isBaseMeter({ ...row, code: undefined }, ['InstanceUsage:*']), false);
+});
+
+test('isRetailPricesUrl only accepts links back to the Retail Prices API', () => {
+  const next = (skip) => `https://prices.azure.com:443/api/retail/prices?$skip=${skip}`;
+  assert.equal(pricing.isRetailPricesUrl(next(1000)), true, 'the API writes :443 explicitly');
+  assert.equal(pricing.isRetailPricesUrl('https://prices.azure.com/api/retail/prices?x=1'), true);
+  assert.equal(pricing.isRetailPricesUrl('https://evil.example/api/retail/prices'), false);
+  assert.equal(pricing.isRetailPricesUrl('http://prices.azure.com/api/retail/prices'), false);
+  assert.equal(pricing.isRetailPricesUrl('https://prices.azure.com:8443/api/retail/prices'), false);
+  assert.equal(pricing.isRetailPricesUrl('https://prices.azure.com/other'), false);
+  assert.equal(pricing.isRetailPricesUrl(null), false);
+  assert.equal(pricing.isRetailPricesUrl('not a url'), false);
+});
+
+const nextPage = (skip) => `https://prices.azure.com:443/api/retail/prices?$skip=${skip}`;
+
 test('fetchAzurePriceRows follows NextPageLink, within a page limit', async () => {
   const { impl, calls } = fakeFetch([
-    { Items: [item({ meterName: 'One' })], NextPageLink: 'https://prices.azure.com/next1' },
-    { Items: [item({ meterName: 'Two' })], NextPageLink: 'https://prices.azure.com/next2' },
-    { Items: [item({ meterName: 'Three' })], NextPageLink: 'https://prices.azure.com/next3' },
+    { Items: [item({ meterName: 'One' })], NextPageLink: nextPage(1000) },
+    { Items: [item({ meterName: 'Two' })], NextPageLink: nextPage(2000) },
+    { Items: [item({ meterName: 'Three' })], NextPageLink: nextPage(3000) },
     { Items: [item({ meterName: 'Four' })], NextPageLink: null },
   ]);
   const rows = await pricing.fetchAzurePriceRows(
@@ -149,8 +181,17 @@ test('fetchAzurePriceRows follows NextPageLink, within a page limit', async () =
     impl
   );
   assert.equal(calls.length, 3);
-  assert.deepEqual(calls.slice(1), ['https://prices.azure.com/next1', 'https://prices.azure.com/next2']);
+  assert.deepEqual(calls.slice(1), [nextPage(1000), nextPage(2000)]);
   assert.deepEqual(rows.map((row) => row.meter).sort(), ['One', 'Three', 'Two']);
+});
+
+test('fetchAzurePriceRows stops at a NextPageLink pointing elsewhere', async () => {
+  const { impl, calls } = fakeFetch([
+    { Items: [item({ meterName: 'One' })], NextPageLink: 'https://evil.example/steal' },
+  ]);
+  const rows = await pricing.fetchAzurePriceRows({ serviceName: 'Test' }, 'westeurope', 'USD', impl);
+  assert.equal(calls.length, 1);
+  assert.equal(rows.length, 1);
 });
 
 test('fetchAzurePriceRows rejects an error status or an unexpected body', async () => {
@@ -183,6 +224,7 @@ test('resolvePriceRequest answers a price sheet and caches it', async () => {
   assert.equal(first.body.totalRows, 1);
   assert.equal(first.body.startingAt, undefined);
   assert.equal(first.body.fetchedAt, '2026-12-08T10:00:00.000Z');
+  assert.equal(first.body.source, 'Azure Retail Prices API');
   assert.match(new URL(calls[0]).searchParams.get('$filter'), /armRegionName eq 'francecentral'/);
 
   const second = await pricing.resolvePriceRequest(request, opts);
@@ -225,13 +267,15 @@ test('resolvePriceRequest validates its input before any network call', async ()
     (await pricing.resolvePriceRequest(request, { ...opts, ...extra })).body.error;
 
   assert.equal(await status({ resourceId: 'resource-group' }), 'no-mapping');
-  assert.equal(await status({ resourceId: 'aws-s3-bucket' }), 'no-mapping');
+  assert.equal(await status({ resourceId: 'constructor' }), 'no-mapping');
+  assert.equal(await status({ resourceId: '__proto__' }), 'no-mapping');
   assert.equal(await status({ resourceId: 'key-vault', region: 'mars' }), 'bad-region');
   assert.equal(
     await status({ resourceId: 'key-vault', region: "westeurope' or 1 eq 1" }),
     'bad-region'
   );
   assert.equal(await status({ resourceId: 'key-vault', currency: 'XYZ' }), 'bad-currency');
+  assert.equal(await status({ resourceId: 'key-vault', region: 'eu-west-3' }), 'bad-region');
   assert.equal(
     await status({ resourceId: 'key-vault' }, { env: { PRICING_ENABLED: 'false' } }),
     'disabled'
@@ -289,6 +333,8 @@ test('every Azure price mapping points to a catalogue resource', () => {
     assert.equal(catalog.hasPriceSource('azure', id), true);
   }
   assert.equal(catalog.hasPriceSource('azure', 'resource-group'), false);
+  assert.equal(catalog.priceSupport('azure', 'resource-group'), 'free');
+  assert.equal(catalog.priceSupport('azure', 'storsimple'), 'none');
   assert.equal(catalog.hasPriceSource('aws', 'key-vault'), false);
   assert.ok(catalog.AZURE_REGIONS[catalog.DEFAULT_AZURE_REGION]);
 });

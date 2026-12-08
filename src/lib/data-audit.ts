@@ -164,7 +164,7 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
           rule: 'orphan-price-mapping',
           provider,
           resourceId: id,
-          message: `The price mapping "${id}" in src/lib/price-catalog.ts matches no resource id.`,
+          message: `The price mapping "${id}" in src/lib/price-mappings/ (or FREE_RESOURCES in src/lib/price-catalog.ts) matches no resource id.`,
         });
       }
     }
@@ -324,7 +324,7 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
           'info',
           'no-price-mapping',
           item,
-          'No price mapping in src/lib/price-catalog.ts: the sheet only links to the pricing page.'
+          'No price mapping in src/lib/price-mappings/: the sheet only links to the pricing page.'
         );
       }
     }

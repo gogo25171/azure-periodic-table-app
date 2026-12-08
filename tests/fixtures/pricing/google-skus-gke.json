@@ -1,0 +1,32 @@
+{
+  "skus": [
+    {
+      "skuId": "B561-BFBD-1264",
+      "description": "Regional Kubernetes Clusters",
+      "category": { "serviceDisplayName": "Kubernetes Engine", "resourceFamily": "Compute", "resourceGroup": "Kubernetes Clusters", "usageType": "OnDemand" },
+      "serviceRegions": ["global"],
+      "pricingInfo": [{ "pricingExpression": { "usageUnit": "h", "usageUnitDescription": "hour", "tieredRates": [{ "startUsageAmount": 0, "unitPrice": { "currencyCode": "EUR", "units": "0", "nanos": 92000000 } }] } }]
+    },
+    {
+      "skuId": "1111-2222-3333",
+      "description": "Autopilot Pod mCPU Requests (europe-west1)",
+      "category": { "resourceGroup": "Autopilot", "usageType": "OnDemand" },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [{ "pricingExpression": { "usageUnit": "h", "usageUnitDescription": "hour", "tieredRates": [{ "startUsageAmount": 0, "unitPrice": { "currencyCode": "EUR", "units": "0", "nanos": 41000 } }] } }]
+    },
+    {
+      "skuId": "4444-5555-6666",
+      "description": "Autopilot Spot Pod mCPU Requests (europe-west1)",
+      "category": { "resourceGroup": "Autopilot", "usageType": "Preemptible" },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [{ "pricingExpression": { "usageUnit": "h", "tieredRates": [{ "startUsageAmount": 0, "unitPrice": { "units": "0", "nanos": 12000 } }] } }]
+    },
+    {
+      "skuId": "7777-8888-9999",
+      "description": "Autopilot Pod mCPU Requests (us-central1)",
+      "category": { "resourceGroup": "Autopilot", "usageType": "OnDemand" },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [{ "pricingExpression": { "usageUnit": "h", "tieredRates": [{ "startUsageAmount": 0, "unitPrice": { "units": "0", "nanos": 38000 } }] } }]
+    }
+  ]
+}

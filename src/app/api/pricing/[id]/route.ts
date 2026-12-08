@@ -5,13 +5,16 @@ import { resolvePriceRequest } from '@/lib/pricing';
 export const dynamic = 'force-dynamic';
 
 /**
- * Public list prices of one catalogue resource.
+ * Public list prices of one catalogue resource, from the official pricing API
+ * of its provider.
  *
  *   GET /api/pricing/key-vault?region=westeurope&currency=EUR
  *
  * 200 → PriceSheet (src/lib/price-catalog.ts); 404 → no mapping for this
- * resource, or PRICING_ENABLED=false; 400 → unknown region or currency;
- * 502 → the pricing API could not be read.
+ * resource (`no-mapping`), PRICING_ENABLED=false (`disabled`) or a source that
+ * needs a key the server does not have (`not-configured`); 400 → unknown region
+ * or currency; 502 → the pricing API could not be read (`upstream-error`) or
+ * its file is above the configured size (`too-large`).
  */
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
