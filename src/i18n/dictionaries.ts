@@ -115,6 +115,30 @@ const en = {
   'admin.severity': 'Severity',
   'admin.backToTable': 'Back to the table',
 
+  'pricing.title': 'Pricing',
+  'pricing.description':
+    'Pay-as-you-go list prices, read from the official pricing API of the provider.',
+  'pricing.region': 'Region',
+  'pricing.currency': 'Currency',
+  'pricing.loading': 'Loading the prices...',
+  'pricing.startingAt': 'From {amount} / month',
+  'pricing.startingAtDetail':
+    '{product} {sku}: {price} per {unit}, {hours} hours a month for hourly prices.',
+  'pricing.product': 'Product / SKU',
+  'pricing.meter': 'Meter',
+  'pricing.unit': 'Unit',
+  'pricing.price': 'Price',
+  'pricing.tierFrom': 'from {units} units',
+  'pricing.showAll': 'Show all {count} prices',
+  'pricing.showLess': 'Show fewer prices',
+  'pricing.truncated':
+    'Only the first {shown} of {total} prices are listed: the calculator has the others.',
+  'pricing.noPrices': 'No price is published for this resource in this region.',
+  'pricing.unavailable': 'The live prices are unavailable right now.',
+  'pricing.pricingPage': 'Pricing page',
+  'pricing.disclaimer': 'Public list prices, excluding discounts and taxes. Read on {date}.',
+  'pricing.calculator': 'Pricing calculator',
+
   [`category.${Categories.GENERAL}`]: 'General',
   [`category.${Categories.NETWORKING}`]: 'Networking',
   [`category.${Categories.COMPUTEANDWEB}`]: 'Compute & Web',
@@ -237,6 +261,30 @@ const fr: Dictionary = {
   'admin.allProviders': 'Tous les fournisseurs',
   'admin.severity': 'Sévérité',
   'admin.backToTable': 'Retour au tableau',
+
+  'pricing.title': 'Prix',
+  'pricing.description':
+    "Prix catalogue à l'usage, lus dans l'API tarifaire officielle du fournisseur.",
+  'pricing.region': 'Région',
+  'pricing.currency': 'Devise',
+  'pricing.loading': 'Chargement des prix...',
+  'pricing.startingAt': 'À partir de {amount} / mois',
+  'pricing.startingAtDetail':
+    '{product} {sku} : {price} par {unit}, {hours} heures par mois pour les prix horaires.',
+  'pricing.product': 'Produit / SKU',
+  'pricing.meter': 'Compteur',
+  'pricing.unit': 'Unité',
+  'pricing.price': 'Prix',
+  'pricing.tierFrom': 'à partir de {units} unités',
+  'pricing.showAll': 'Afficher les {count} prix',
+  'pricing.showLess': 'Afficher moins de prix',
+  'pricing.truncated':
+    'Seuls les {shown} premiers prix sur {total} sont listés : le calculateur donne les autres.',
+  'pricing.noPrices': "Aucun prix n'est publié pour cette ressource dans cette région.",
+  'pricing.unavailable': 'Les prix en direct sont indisponibles pour le moment.',
+  'pricing.pricingPage': 'Page des tarifs',
+  'pricing.disclaimer': 'Prix catalogue public, hors remises et taxes. Lus le {date}.',
+  'pricing.calculator': 'Calculateur de prix',
 
   [`category.${Categories.GENERAL}`]: 'Général',
   [`category.${Categories.NETWORKING}`]: 'Réseau',
