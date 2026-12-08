@@ -26,6 +26,10 @@ characters, documentation links and infrastructure as code snippets — for
 Built with [Next.js](https://nextjs.org/) 13 (App Router), TypeScript, Tailwind
 CSS and shadcn/ui.
 
+Forked from [jsoconno/azure-periodic-table-app](https://github.com/jsoconno/azure-periodic-table-app)
+by Justin O'Connor and Reilly O'Donnell, under the same AGPL-3.0 licence; see
+the [credits](docs/about/credits.md).
+
 ## Quick start
 
 With Docker Desktop or Docker Engine and Compose, use either launcher from the
