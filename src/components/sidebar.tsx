@@ -16,6 +16,7 @@ import { ChatBox } from './chatbox';
 import { URLBox } from './ui/url-box';
 import { useTranslation } from '@/i18n/LanguageContext';
 import type { SnippetVersions } from '@/lib/snippet-versions';
+import { ResourceCompatibilityBox } from './resource-compatibility';
 import {
   ApiVersionInfoBox,
   TerraformVersionInfoBox,
@@ -307,6 +308,9 @@ ALWAYS return valid markdown.
                   )}
                   {versions.terraform && (
                     <TerraformVersionInfoBox info={versions.terraform} />
+                  )}
+                  {versions.compatibility && (
+                    <ResourceCompatibilityBox info={versions.compatibility} />
                   )}
                   <CodeSnippet codeString={activeElement.terraformCode} language="hcl" />
                 </TabsContent>

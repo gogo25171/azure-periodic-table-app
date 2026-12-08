@@ -5,6 +5,8 @@
  * the tests and the server route share it.
  */
 
+import type { ResourceCompatibility } from '@/lib/provider-sync';
+
 /** Terraform provider and resource type, read from `terraformUrl`. */
 export type TerraformVersionInfo = {
   /** Registry address, e.g. `hashicorp/azurerm`. */
@@ -35,6 +37,8 @@ export type SnippetVersions = {
   terraform?: TerraformVersionInfo;
   bicep?: ApiVersionInfo;
   arm?: ApiVersionInfo;
+  /** What the collectors recorded about the Terraform snippet (sync.json, changelog.json). */
+  compatibility?: ResourceCompatibility;
 };
 
 const TERRAFORM_URL =
@@ -46,7 +50,8 @@ export function parseTerraformUrl(url: string | undefined): TerraformVersionInfo
   const [, namespace, name, version, resource] = match;
   return {
     source: `${namespace}/${name}`,
-    resourceType: `${name}_${resource}`,
+    // Some google pages are named after the full type (`google_service_account`).
+    resourceType: resource.startsWith(`${name}_`) ? resource : `${name}_${resource}`,
     pinnedVersion: version === 'latest' ? undefined : version,
     registryUrl: `https://registry.terraform.io/providers/${namespace}/${name}/latest`,
     // Every provider repository follows the terraform-provider-<name> convention.

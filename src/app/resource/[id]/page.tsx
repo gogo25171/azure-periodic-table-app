@@ -11,6 +11,8 @@ import {
   type SnippetVersions,
 } from '@/lib/snippet-versions';
 import { fetchLatestProviderRelease } from '@/lib/terraform-registry';
+import { resourceCompatibility } from '@/lib/provider-sync';
+import { readChangelogFile, readSyncFile } from '@/lib/provider-sync-files';
 import fs from 'fs';
 import path from 'path';
 
@@ -98,6 +100,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     },
     bicep: parseBicepApiVersion(bicepCodeSnippet),
     arm: parseArmApiVersion(armCodeSnippet),
+    compatibility: resourceCompatibility(
+      readSyncFile(cloud),
+      readChangelogFile(cloud),
+      paramsId
+    ),
   };
 
   return (
