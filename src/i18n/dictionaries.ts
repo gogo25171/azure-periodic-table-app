@@ -24,6 +24,8 @@ const en = {
   'header.docs': 'Documentation',
   'header.darkMode': 'Dark Mode',
   'header.lightMode': 'Light Mode',
+  'header.systemMode': 'System Mode',
+  'header.theme': 'Theme',
   'header.menu': 'Menu',
   'header.provider': 'Cloud provider',
 
@@ -146,6 +148,8 @@ const fr: Dictionary = {
   'header.docs': 'Documentation',
   'header.darkMode': 'Mode sombre',
   'header.lightMode': 'Mode clair',
+  'header.systemMode': 'Mode système',
+  'header.theme': 'Thème',
   'header.menu': 'Menu',
   'header.provider': 'Fournisseur cloud',
 

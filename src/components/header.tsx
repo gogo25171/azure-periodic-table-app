@@ -4,12 +4,11 @@ import { Icons } from './ui/icons';
 import Image from 'next/image';
 import { brandConfig, socialLinksConfig } from '@/config';
 import { prefix } from '@/prefix';
-import { useTheme } from 'next-themes';
-import { themes } from '@/lib/utils';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Sheet, SheetContent } from './ui/sheet';
 import CloudProviderSelector from './cloud-provider-selector';
 import LanguageSelector from './language-selector';
+import ThemeSelector from './theme-selector';
 import { useTranslation } from '@/i18n/LanguageContext';
 import type { TranslationKey } from '@/i18n/dictionaries';
 
@@ -31,14 +30,8 @@ const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export default function Header() {
-  const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const t = useTranslation();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const visibleLinks = SOCIAL_LINKS.filter(
     ({ key }) => socialLinksConfig[key].enabled
@@ -66,27 +59,7 @@ export default function Header() {
 
             <LanguageSelector variant="full" />
 
-            <Button
-              onClick={() =>
-                theme === themes.DARK
-                  ? setTheme(themes.LIGHT)
-                  : setTheme(themes.DARK)
-              }
-              variant={'ghost'}
-              className="w-full flex justify-start items-center my-2"
-            >
-              {theme === themes.DARK ? (
-                <div className="flex my-2 justify-start items-center">
-                  {!mounted ? <div className="h-6 w-6" /> : <Icons.Moon className="h-6 w-6 fill-current" />}
-                  <span className="px-4 font-bold text-lg">{t('header.darkMode')}</span>
-                </div>
-              ) : (
-                <div className="flex my-2 justify-start items-center">
-                  {!mounted ? <div className="h-6 w-6" /> : <Icons.Sun className="h-6 w-6 fill-current" />}
-                  <span className="px-4 font-bold text-lg">{t('header.lightMode')}</span>
-                </div>
-              )}
-            </Button>
+            <ThemeSelector variant="full" />
           </div>
         </SheetContent>
       </Sheet>
@@ -119,25 +92,7 @@ export default function Header() {
           </a>
         ))}
         <LanguageSelector />
-        <Button
-          onClick={() =>
-            theme === themes.DARK
-              ? setTheme(themes.LIGHT)
-              : setTheme(themes.DARK)
-          }
-          variant={'ghost'}
-          aria-label={
-            theme === themes.DARK ? t('header.lightMode') : t('header.darkMode')
-          }
-        >
-          {!mounted ? (
-            <div className="h-5 w-5" />
-          ) : theme === themes.DARK ? (
-            <Icons.Moon className="h-5 w-5 fill-current" />
-          ) : (
-            <Icons.Sun className="h-5 w-5 fill-current" />
-          )}
-        </Button>
+        <ThemeSelector />
       </div>
     </nav>
   );

@@ -10,6 +10,7 @@ export function cn(...inputs: ClassValue[]) {
 export const themes = {
   LIGHT: 'light',
   DARK: 'dark',
+  SYSTEM: 'system',
 };
 
 export const size = {
