@@ -54,6 +54,11 @@ the service.
 - Bicep and ARM snippets: the
   [Azure templates reference](https://learn.microsoft.com/en-us/azure/templates/)
   on Microsoft Learn.
+- Azure private endpoint DNS: Microsoft's
+  [private endpoint DNS page](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns),
+  refreshed weekly by `python/refresh-private-endpoint-dns.py`; the snapshot
+  format, the parent resources and the guidance notes come from the original
+  project, [jsoconno/azure-periodic-table-app](https://github.com/jsoconno/azure-periodic-table-app).
 - Latest provider releases: the public
   [Terraform registry](https://registry.terraform.io/) API.
 - Naming conventions: the documentation of each provider, and for Azure the

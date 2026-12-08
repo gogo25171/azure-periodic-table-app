@@ -1292,45 +1292,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/app-service/windows/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Web%2FhostingEnvironments',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurewebsites.net',
-              'scm.privatelink.azurewebsites.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurewebsites.net',
-              'scm.azurewebsites.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurewebsites.us',
-              'scm.privatelink.azurewebsites.us',
-            ],
-            publicDnsForwarderNames: [
-              'azurewebsites.us',
-              'scm.azurewebsites.us',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.chinacloudsites.cn',
-            ],
-            publicDnsForwarderNames: [
-              'chinacloudsites.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'hosting_environment_app_service_environment',
       },
@@ -1375,45 +1336,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/app-service/windows/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Web%2Fsites',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurewebsites.net',
-              'scm.privatelink.azurewebsites.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurewebsites.net',
-              'scm.azurewebsites.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurewebsites.us',
-              'scm.privatelink.azurewebsites.us',
-            ],
-            publicDnsForwarderNames: [
-              'azurewebsites.us',
-              'scm.azurewebsites.us',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.chinacloudsites.cn',
-            ],
-            publicDnsForwarderNames: [
-              'chinacloudsites.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'site_web_app',
       },
@@ -1480,20 +1402,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/azure-arc/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Kubernetes%2FconnectedClusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'management',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{regionName}.azmk8s.io',
-              '{subzone}.privatelink.{regionName}.azmk8s.io',
-            ],
-            publicDnsForwarderNames: [
-              '{regionName}.azmk8s.io',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'connected_cluster',
       },
@@ -1694,45 +1602,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/app-service/static/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Web%2FstaticSites',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurewebsites.net',
-              'scm.privatelink.azurewebsites.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurewebsites.net',
-              'scm.azurewebsites.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurewebsites.us',
-              'scm.privatelink.azurewebsites.us',
-            ],
-            publicDnsForwarderNames: [
-              'azurewebsites.us',
-              'scm.azurewebsites.us',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'sites',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.chinacloudsites.cn',
-            ],
-            publicDnsForwarderNames: [
-              'chinacloudsites.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'static_site',
       },
@@ -1867,50 +1736,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/batch/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Batch%2FbatchAccounts',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'batchAccount',
-              'nodeManagement',
-            ],
-            privateDnsZoneNames: [
-              '{regionName}.privatelink.batch.azure.com',
-              '{regionName}.service.privatelink.batch.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              '{regionName}.batch.azure.com',
-              '{regionName}.service.batch.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'batchAccount',
-              'nodeManagement',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.batch.usgovcloudapi.net',
-              'privatelink.batch.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              '{regionName}.batch.usgovcloudapi.net',
-              '{regionName}.service.batch.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'batchAccount',
-              'nodeManagement',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.batch.chinacloudapi.cn',
-              'privatelink.batch.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              '{region}.batch.chinacloudapi.cn',
-              '{region}.service.batch.chinacloudapi.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'batch_account',
       },
@@ -1979,20 +1804,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/kubernetes-service/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ContainerService%2FmanagedClusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'management',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{regionName}.azmk8s.io',
-              '{subzone}.privatelink.{regionName}.azmk8s.io',
-            ],
-            publicDnsForwarderNames: [
-              '{regionName}.azmk8s.io',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'container_service_managed_cluster',
       },
@@ -2015,21 +1826,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/container-registry/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ContainerRegistry%2Fregistries',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'registry',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurecr.io',
-              '{regionName}.privatelink.azurecr.io',
-            ],
-            publicDnsForwarderNames: [
-              'azurecr.io',
-              '{regionName}.azurecr.io',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'registry',
       },
@@ -2257,68 +2053,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cosmos-db/autoscale-provisioned/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DocumentDb%2FdatabaseAccounts',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'Sql',
-              'MongoDB',
-              'Cassandra',
-              'Gremlin',
-              'Table',
-              'coordinator',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.documents.azure.com',
-              'privatelink.mongo.cosmos.azure.com',
-              'privatelink.cassandra.cosmos.azure.com',
-              'privatelink.gremlin.cosmos.azure.com',
-              'privatelink.table.cosmos.azure.com',
-              'privatelink.postgres.cosmos.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'documents.azure.com',
-              'mongo.cosmos.azure.com',
-              'cassandra.cosmos.azure.com',
-              'gremlin.cosmos.azure.com',
-              'table.cosmos.azure.com',
-              'postgres.cosmos.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'Sql',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.redis.cache.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'documents.azure.us',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'Sql',
-              'MongoDB',
-              'Cassandra',
-              'Gremlin',
-              'Table',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.documents.azure.cn',
-              'privatelink.mongo.cosmos.azure.cn',
-              'privatelink.cassandra.cosmos.azure.cn',
-              'privatelink.gremlin.cosmos.azure.cn',
-              'privatelink.table.cosmos.azure.cn',
-            ],
-            publicDnsForwarderNames: [
-              'documents.azure.cn',
-              'mongo.cosmos.azure.cn',
-              'cassandra.cosmos.azure.cn',
-              'gremlin.cosmos.azure.cn',
-              'table.cosmos.azure.cn',
-            ],
-          },
-        },
         namingSource: 'Cloud Adoption Framework',
       },
       {
@@ -2340,41 +2074,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cache/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Cache%2FRedis',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'redisCache',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.redis.cache.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              'redis.cache.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'redisCache',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.redis.cache.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'redis.cache.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'redisCache',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.redis.cache.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              'redis.cache.chinacloudapi.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'redis',
         lifecycle: 'Retiring. Review the migration timeline for your tier and plan a move to Azure Managed Redis.',
@@ -2398,41 +2097,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/azure-sql-database/single/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Sql%2Fservers',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'sqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.database.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              'database.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'sqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.database.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'database.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'sqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.database.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              'database.chinacloudapi.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'sql_server',
       },
@@ -2541,30 +2205,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/azure-sql-managed-instance/single/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Sql%2FmanagedInstances',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'managedInstance',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{dnsPrefix}.database.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              '{instanceName}.{dnsPrefix}.database.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'managedInstance',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{dnsPrefix}.database.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              '{instanceName}.{dnsPrefix}.database.usgovcloudapi.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'managed_instance',
       },
@@ -2589,41 +2229,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DBforPostgreSQL%2FflexibleServers',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'flexible_server',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'postgresqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.postgres.database.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'postgres.database.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'postgresqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.postgres.database.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'postgres.database.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'postgresqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.postgres.database.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              'postgres.database.chinacloudapi.cn',
-            ],
-          },
-        },
       },
       {
         id: 'mysql-flexible-server',
@@ -2645,41 +2250,6 @@ export const columns: ColumnType[] = [
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/mysql/flexible-server/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DBforMySQL%2FflexibleServers',
         namingSource: 'Directory abbreviation',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'mysqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.mysql.database.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'mysql.database.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'mysqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.mysql.database.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'mysql.database.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'mysqlServer',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.mysql.database.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              'mysql.database.chinacloudapi.cn',
-            ],
-          },
-        },
       },
     ],
   },
@@ -2706,19 +2276,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Cache%2FredisEnterprise',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'redis_enterprise',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'redisEnterprise',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.redis.azure.net',
-            ],
-            publicDnsForwarderNames: [
-              '{region}.redis.azure.net',
-            ],
-          },
-        },
       },
       {
         id: 'sql-elastic-pool',
@@ -2808,99 +2365,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/storage/blobs/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FStorageAccounts',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'blob',
-              'blob_secondary',
-              'table',
-              'table_secondary',
-              'queue',
-              'queue_secondary',
-              'file',
-              'web',
-              'web_secondary',
-              'dfs',
-              'dfs_secondary',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.blob.core.windows.net',
-              'privatelink.table.core.windows.net',
-              'privatelink.queue.core.windows.net',
-              'privatelink.file.core.windows.net',
-              'privatelink.web.core.windows.net',
-              'privatelink.dfs.core.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              'blob.core.windows.net',
-              'table.core.windows.net',
-              'queue.core.windows.net',
-              'file.core.windows.net',
-              'web.core.windows.net',
-              'dfs.core.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'blob',
-              'blob_secondary',
-              'table',
-              'table_secondary',
-              'queue',
-              'queue_secondary',
-              'file',
-              'file_secondary',
-              'web',
-              'web_secondary',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.blob.core.usgovcloudapi.net',
-              'privatelink.table.core.usgovcloudapi.net',
-              'privatelink.queue.core.usgovcloudapi.net',
-              'privatelink.file.core.usgovcloudapi.net',
-              'privatelink.web.core.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'blob.core.usgovcloudapi.net',
-              'table.core.usgovcloudapi.net',
-              'queue.core.usgovcloudapi.net',
-              'file.core.usgovcloudapi.net',
-              'web.core.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'blob',
-              'blob_secondary',
-              'table',
-              'table_secondary',
-              'queue',
-              'queue_secondary',
-              'file',
-              'file_secondary',
-              'web',
-              'web_secondary',
-              'dfs',
-              'dfs_secondary',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.blob.core.chinacloudapi.cn',
-              'privatelink.table.core.chinacloudapi.cn',
-              'privatelink.queue.core.chinacloudapi.cn',
-              'privatelink.file.core.chinacloudapi.cn',
-              'privatelink.web.core.chinacloudapi.cn',
-              'privatelink.dfs.core.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              'blob.core.chinacloudapi.cn',
-              'table.core.chinacloudapi.cn',
-              'queue.core.chinacloudapi.cn',
-              'file.core.chinacloudapi.cn',
-              'web.core.chinacloudapi.cn',
-              'dfs.core.chinacloudapi.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'storage_account',
       },
@@ -3035,30 +2499,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.StorageSync%2FstorageSyncServices',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'storage_sync_service',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'afs',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.afs.azure.net',
-            ],
-            publicDnsForwarderNames: [
-              'afs.azure.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'afs',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.afs.azure.cn',
-            ],
-            publicDnsForwarderNames: [
-              'afs.azure.cn',
-            ],
-          },
-        },
       },
     ],
   },
@@ -3105,30 +2545,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/search/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/CognitiveSearch',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'searchService',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.search.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              'search.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'searchService',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.search.windows.us',
-            ],
-            publicDnsForwarderNames: [
-              'search.windows.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'search_service',
       },
@@ -3151,32 +2567,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/OpenAI',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'account_open_ai',
       },
@@ -3199,32 +2589,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/SpeechServices',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'account_speech_services',
       },
@@ -3247,32 +2611,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/language-service/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/TextAnalytics',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'account_text_analytics',
       },
@@ -3295,32 +2633,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/translator/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/TextTranslation',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Directory abbreviation',
       },
       {
@@ -3342,32 +2654,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/computer-vision/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/ComputerVision',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Directory abbreviation',
       },
       {
@@ -3389,32 +2675,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/face-api/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/Face',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'account_face',
       },
@@ -3437,32 +2697,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/anomaly-detector/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/AnomalyDetector',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Directory abbreviation',
         lifecycle: 'Retired October 1, 2026.',
       },
@@ -3485,32 +2719,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/content-safety/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/ContentSafety',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'account_content_safety',
       },
@@ -3537,32 +2745,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/cognitive-services/personalizer/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/Personalizer',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Directory abbreviation',
         lifecycle: 'Retired October 1, 2026.',
       },
@@ -3585,32 +2767,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/bot-services/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.BotService%2FbotServices',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'bot_service_azurebot',
       },
@@ -3633,32 +2789,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/form-recognizer/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/FormRecognizer',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Directory abbreviation',
       },
       {
@@ -3680,32 +2810,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/metrics-advisor/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/MetricsAdvisor',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Directory abbreviation',
         lifecycle: 'Retired October 1, 2026.',
       },
@@ -3728,32 +2832,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/video-indexer/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.VideoIndexer%2Faccounts',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Directory abbreviation',
       },
       {
@@ -3775,32 +2853,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/immersive-reader/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/ImmersiveReader',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'account_immersive_reader',
       },
@@ -3824,34 +2876,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.CognitiveServices%2Faccounts',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'account_ai_services',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.com',
-              'privatelink.openai.azure.com',
-              'privatelink.services.ai.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.com',
-              'openai.azure.com',
-              'services.ai.azure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'account',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.cognitiveservices.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'cognitiveservices.azure.us',
-            ],
-          },
-        },
       },
       {
         id: 'microsoft-foundry-project',
@@ -3940,20 +2964,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/databricks/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Databricks%2Fworkspaces',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'databricks_ui_api',
-              'browser_authentication',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azuredatabricks.net',
-            ],
-            publicDnsForwarderNames: [
-              'azuredatabricks.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'databricks_workspace',
       },
@@ -3998,30 +3008,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/data-explorer/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Kusto%2Fclusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'cluster',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{regionName}.kusto.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              '{regionName}.kusto.windows.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'cluster',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{regionName}.kusto.windows.cn',
-            ],
-            publicDnsForwarderNames: [
-              '{regionName}.kusto.windows.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'kusto_cluster',
       },
@@ -4066,36 +3052,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/',
         portalUrl: 'https://portal.azure.com/#browse/Microsoft.DataFactory%2Ffactories',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'dataFactory',
-              'portal',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.datafactory.azure.net',
-              'privatelink.adf.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'datafactory.azure.net',
-              'adf.azure.com',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'dataFactory',
-              'portal',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.datafactory.azure.cn',
-              'privatelink.adf.azure.cn',
-            ],
-            publicDnsForwarderNames: [
-              'datafactory.azure.cn',
-              'adf.azure.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'factory',
       },
@@ -4164,41 +3120,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/event-hubs/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.EventHub%2Fnamespaces',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'namespace',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.servicebus.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              'servicebus.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'namespace',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.servicebus.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'servicebus.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'namespace',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.servicebus.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              'servicebus.chinacloudapi.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'event_hub_namespace',
       },
@@ -4247,30 +3168,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/event-grid/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_EventGrid/EventGridCentralMenuBlade/~/overview',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'domain',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.eventgrid.azure.net',
-            ],
-            publicDnsForwarderNames: [
-              'eventgrid.azure.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'domain',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.eventgrid.azure.cn',
-            ],
-            publicDnsForwarderNames: [
-              'eventgrid.azure.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'domain',
       },
@@ -4335,19 +3232,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/hdinsight/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.HDInsight%2Fclusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'N/A',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurehdinsight.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurehdinsight.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'cluster_hadoop',
       },
@@ -4370,19 +3254,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/hdinsight/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.HDInsight%2Fclusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'N/A',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurehdinsight.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurehdinsight.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'cluster_h_base',
       },
@@ -4405,19 +3276,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/hdinsight/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.HDInsight%2Fclusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'N/A',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurehdinsight.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurehdinsight.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'cluster_kafka',
       },
@@ -4440,19 +3298,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/hdinsight/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.HDInsight%2Fclusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'N/A',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurehdinsight.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurehdinsight.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'cluster_spark',
       },
@@ -4475,19 +3320,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/hdinsight/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.HDInsight%2Fclusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'N/A',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurehdinsight.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurehdinsight.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'cluster_storm',
         lifecycle: 'Legacy cluster type. Check the HDInsight version matrix before planning a migration. The supported HDInsight 5.1 distribution does not list this cluster type.',
@@ -4511,19 +3343,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/hdinsight/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.HDInsight%2Fclusters',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'N/A',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azurehdinsight.net',
-            ],
-            publicDnsForwarderNames: [
-              'azurehdinsight.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'cluster_ml_services',
         lifecycle: 'Legacy cluster type. Check the HDInsight version matrix before planning a migration. The supported HDInsight 5.1 distribution does not list this cluster type.',
@@ -4551,42 +3370,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/iot-hub/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Devices%2FIotHubs',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'iotHub',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-devices.netprivatelink.servicebus.windows.net1',
-            ],
-            publicDnsForwarderNames: [
-              'azure-devices.netservicebus.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'iotHub',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-devices.usprivatelink.servicebus.windows.us1',
-            ],
-            publicDnsForwarderNames: [
-              'azure-devices.usservicebus.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'iotHub',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-devices.cn',
-              'privatelink.servicebus.chinacloudapi.cn 1',
-            ],
-            publicDnsForwarderNames: [
-              'azure-devices.cnservicebus.chinacloudapi.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'iot_hub',
       },
@@ -4609,41 +3392,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/iot-hub/',
         portalUrl: 'https://portal.azure.com/#browse/Microsoft.Devices%2FprovisioningServices',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'iotDps',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-devices-provisioning.net',
-            ],
-            publicDnsForwarderNames: [
-              'azure-devices-provisioning.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'iotDps',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-devices-provisioning.us',
-            ],
-            publicDnsForwarderNames: [
-              'azure-devices-provisioning.us',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'iotDps',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-devices-provisioning.cn',
-            ],
-            publicDnsForwarderNames: [
-              'azure-devices-provisioning.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'provisioning_service',
       },
@@ -4755,25 +3503,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/synapse-analytics/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Synapse%2Fworkspaces',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'Sql',
-              'SqlOnDemand',
-              'Dev',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.sql.azuresynapse.net',
-              'privatelink.sql.azuresynapse.net',
-              'privatelink.dev.azuresynapse.net',
-            ],
-            publicDnsForwarderNames: [
-              'sql.azuresynapse.net',
-              '{workspaceName}-ondemand.sql.azuresynapse.net',
-              'dev.azuresynapse.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'synapse_workspace',
       },
@@ -4868,21 +3597,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.EventGrid%2Fnamespaces',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'event_grid_namespace',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'topic',
-              'topicSpace',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.eventgrid.azure.net',
-              'privatelink.ts.eventgrid.azure.net',
-            ],
-            publicDnsForwarderNames: [
-              'eventgrid.azure.net',
-            ],
-          },
-        },
       },
       {
         id: 'event-grid-system-topic',
@@ -4991,41 +3705,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/virtual-desktop/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_WVD/WvdManagerMenuBlade/~/overview',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'global',
-            ],
-            privateDnsZoneNames: [
-              'privatelink-global.wvd.microsoft.com',
-            ],
-            publicDnsForwarderNames: [
-              'wvd.microsoft.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'global',
-            ],
-            privateDnsZoneNames: [
-              'privatelink-global.wvd.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'wvd.azure.us',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'global',
-            ],
-            privateDnsZoneNames: [
-              'privatelink-global.wvd.azure.cn',
-            ],
-            publicDnsForwarderNames: [
-              'wvd.azure.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'desktop_virtualization_workspace',
       },
@@ -5074,30 +3753,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/app-configuration/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.AppConfiguration%2FconfigurationStores',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'configurationStores',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azconfig.io',
-            ],
-            publicDnsForwarderNames: [
-              'azconfig.io',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'configurationStores',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azconfig.azure.us',
-            ],
-            publicDnsForwarderNames: [
-              'azconfig.azure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'configuration_store',
       },
@@ -5120,30 +3775,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/signalr-service/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.SignalRService%2FSignalR',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'signalR',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.service.signalr.net',
-            ],
-            publicDnsForwarderNames: [
-              'service.signalr.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'signalR',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.signalr.azure.cn',
-            ],
-            publicDnsForwarderNames: [
-              'service.signalr.azure.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'signal_r',
       },
@@ -5190,19 +3821,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.SignalRService%2FwebPubSub',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'web_pub_sub',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'webpubsub',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.webpubsub.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              'webpubsub.azure.com',
-            ],
-          },
-        },
       },
       {
         id: 'managed-devops-pool',
@@ -5248,19 +3866,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/api-management/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ApiManagement%2Fservice',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'gateway',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-api.net',
-            ],
-            publicDnsForwarderNames: [
-              'azure-api.net',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'api_management_service',
       },
@@ -5327,41 +3932,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/service-bus/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ServiceBus%2Fnamespaces',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'namespace',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.servicebus.windows.net',
-            ],
-            publicDnsForwarderNames: [
-              'servicebus.windows.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'namespace',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.servicebus.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'servicebus.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'namespace',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.servicebus.chinacloudapi.cn',
-            ],
-            publicDnsForwarderNames: [
-              'servicebus.chinacloudapi.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'service_bus_namespace',
       },
@@ -5520,36 +4090,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/site-recovery/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.RecoveryServices%2Fvaults',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'AzureBackup',
-              'AzureSiteRecovery',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{regionCode}.backup.windowsazure.com',
-              'privatelink.siterecovery.windowsazure.com',
-            ],
-            publicDnsForwarderNames: [
-              '{regionCode}.backup.windowsazure.com',
-              '{regionCode}.siterecovery.windowsazure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'AzureBackup',
-              'AzureSiteRecovery',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{regionCode}.backup.windowsazure.us',
-              'privatelink.siterecovery.windowsazure.us',
-            ],
-            publicDnsForwarderNames: [
-              '{regionCode}.backup.windowsazure.us',
-              '{regionCode}.siterecovery.windowsazure.us',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'recovery_services_vault',
       },
@@ -5573,30 +4113,6 @@ export const columns: ColumnType[] = [
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/azure-migrate/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Migrate%2FmigrateProjects',
         namingSource: 'Directory abbreviation',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'Default',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.prod.migration.windowsazure.com',
-            ],
-            publicDnsForwarderNames: [
-              'prod.migration.windowsazure.com',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'Default',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.prod.migration.windowsazure.us',
-            ],
-            publicDnsForwarderNames: [
-              'prod.migration.windowsazure.us',
-            ],
-          },
-        },
       },
       {
         id: 'managed-identity',
@@ -5639,43 +4155,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/key-vault/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.KeyVault%2Fvaults',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'vault',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.vaultcore.azure.net',
-            ],
-            publicDnsForwarderNames: [
-              'vault.azure.net',
-              'vaultcore.azure.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'vault',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.vaultcore.usgovcloudapi.net',
-            ],
-            publicDnsForwarderNames: [
-              'vault.usgovcloudapi.net',
-              'vaultcore.usgovcloudapi.net',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'vault',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.vaultcore.azure.cn',
-            ],
-            publicDnsForwarderNames: [
-              'vaultcore.azure.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'key_vault_vault',
       },
@@ -5763,19 +4242,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.KeyVault%2FmanagedHSMs',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'managed_hsm',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'managedhsm',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.managedhsm.azure.net',
-            ],
-            publicDnsForwarderNames: [
-              'managedhsm.azure.net',
-            ],
-          },
-        },
       },
     ],
   },
@@ -5800,44 +4266,6 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/automation/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Automation%2FAutomationAccounts',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'Webhook',
-              'DSCAndHybridWorker',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-automation.net',
-            ],
-            publicDnsForwarderNames: [
-              'azure-automation.net',
-            ],
-          },
-          government: {
-            subresourceNames: [
-              'Webhook',
-              'DSCAndHybridWorker',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-automation.us',
-            ],
-            publicDnsForwarderNames: [
-              'azure-automation.us',
-            ],
-          },
-          china: {
-            subresourceNames: [
-              'Webhook',
-              'DSCAndHybridWorker',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.azure-automation.cn',
-            ],
-            publicDnsForwarderNames: [
-              'azure-automation.cn',
-            ],
-          },
-        },
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'automation_account',
       },
@@ -6064,19 +4492,6 @@ export const columns: ColumnType[] = [
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Monitor%2Faccounts',
         namingSource: 'Azure Verified Modules naming utility v0.3.0',
         namingKey: 'monitor_workspace',
-        dnsConfiguration: {
-          commercial: {
-            subresourceNames: [
-              'prometheusMetrics',
-            ],
-            privateDnsZoneNames: [
-              'privatelink.{region}.prometheus.monitor.azure.com',
-            ],
-            publicDnsForwarderNames: [
-              '{region}.prometheus.monitor.azure.com',
-            ],
-          },
-        },
       },
       {
         id: 'metric-alert',

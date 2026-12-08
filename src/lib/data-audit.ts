@@ -7,6 +7,11 @@ import * as googleData from '@/app/data/google';
 import * as ovhData from '@/app/data/ovh';
 import * as scalewayData from '@/app/data/scaleway';
 import type { Item } from '@/app/data/azure';
+import {
+  GUIDANCE as PRIVATE_ENDPOINT_GUIDANCE,
+  RELATED_TARGETS,
+  getPrivateEndpoints,
+} from '@/lib/private-endpoints';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -313,6 +318,33 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
 
       if (!item.portalUrl) {
         push('info', 'missing-portal', item, 'No portal/console URL.');
+      }
+    }
+
+    // Private endpoints: the Microsoft snapshot wins over `dnsConfiguration`,
+    // and the parent targets and notes are keyed by id.
+    if (provider === 'azure') {
+      for (const item of items) {
+        const info = getPrivateEndpoints(item);
+        if (item.dnsConfiguration && info?.source === 'microsoft') {
+          push(
+            'warning',
+            'superseded-dns-configuration',
+            item,
+            `\`dnsConfiguration\` is ignored: the Microsoft DNS snapshot covers ${info.target ?? 'this resource'}. ` +
+              'Remove the field.'
+          );
+        }
+      }
+      const ids = new Set(items.map((item) => item.id));
+      for (const id of [...Object.keys(RELATED_TARGETS), ...Object.keys(PRIVATE_ENDPOINT_GUIDANCE)]) {
+        if (ids.has(id)) continue;
+        push(
+          'warning',
+          'stale-private-endpoint-mapping',
+          null,
+          `src/lib/private-endpoints.ts maps "${id}", which matches no Azure resource id: renamed or deleted resource?`
+        );
       }
     }
 

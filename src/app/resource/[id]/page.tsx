@@ -11,6 +11,7 @@ import {
   type SnippetVersions,
 } from '@/lib/snippet-versions';
 import { fetchLatestProviderRelease } from '@/lib/terraform-registry';
+import { getPrivateEndpoints } from '@/lib/private-endpoints';
 import fs from 'fs';
 import path from 'path';
 
@@ -100,7 +101,15 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     arm: parseArmApiVersion(armCodeSnippet),
   };
 
+  // Resolved here so the DNS snapshot stays on the server.
+  const privateEndpoints = cloud === 'azure' ? getPrivateEndpoints(activeElement) : undefined;
+
   return (
-    <Sidebar activeElement={elementWithCodeSnippet} provider={cloud} versions={versions} />
+    <Sidebar
+      activeElement={elementWithCodeSnippet}
+      provider={cloud}
+      versions={versions}
+      privateEndpoints={privateEndpoints}
+    />
   );
 }

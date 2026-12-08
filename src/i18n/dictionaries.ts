@@ -82,12 +82,20 @@ const en = {
   'sidebar.privateEndpoints': 'Private Endpoints',
   'sidebar.privateEndpointsDescription':
     'Details to successfully deploy private endpoints on Azure.',
-  'sidebar.subResourceNames': 'Sub-Resource Names',
+  'sidebar.subResourceNames': 'Target sub-resources (group IDs)',
   'sidebar.privateDnsZoneNames': 'Private DNS Zone Names',
   'sidebar.publicDnsForwarders': 'Public DNS Zone Forwarders',
   'sidebar.commercial': 'Commercial',
   'sidebar.government': 'Government',
   'sidebar.china': 'China',
+  'privateEndpoints.target': 'Private endpoint target',
+  'privateEndpoints.relatedTarget': 'Create the private endpoint on the parent resource',
+  'privateEndpoints.groupHint':
+    'Pick the group ID of the connection you need. The groups and DNS records available depend on the cloud, the region, the SKU and the enabled features.',
+  'privateEndpoints.guidance': 'Service networking guidance',
+  'privateEndpoints.reference': 'Microsoft private endpoint DNS reference and exceptions',
+  'privateEndpoints.catalogSource':
+    'This resource is not listed on the Microsoft page: these values are maintained in the catalog.',
   'catalogNotes.lifecycle': 'Lifecycle notice',
   'catalogNotes.retired': 'Retired service',
   'catalogNotes.namingSource': 'Naming source',
@@ -210,12 +218,20 @@ const fr: Dictionary = {
   'sidebar.privateEndpoints': 'Points de terminaison privés',
   'sidebar.privateEndpointsDescription':
     'Informations nécessaires au déploiement des points de terminaison privés sur Azure.',
-  'sidebar.subResourceNames': 'Noms de sous-ressources',
+  'sidebar.subResourceNames': 'Sous-ressources cibles (ID de groupe)',
   'sidebar.privateDnsZoneNames': 'Noms de zones DNS privées',
   'sidebar.publicDnsForwarders': 'Redirecteurs DNS publics',
   'sidebar.commercial': 'Commercial',
   'sidebar.government': 'Gouvernement',
   'sidebar.china': 'Chine',
+  'privateEndpoints.target': 'Cible du point de terminaison privé',
+  'privateEndpoints.relatedTarget': 'Créer le point de terminaison privé sur la ressource parente',
+  'privateEndpoints.groupHint':
+    "Choisissez l'ID de groupe de la connexion voulue. Les groupes et les enregistrements DNS disponibles dépendent du cloud, de la région, de la SKU et des fonctionnalités activées.",
+  'privateEndpoints.guidance': 'Conseils réseau du service',
+  'privateEndpoints.reference': 'Référence Microsoft des DNS de points de terminaison privés et exceptions',
+  'privateEndpoints.catalogSource':
+    'Cette ressource ne figure pas sur la page Microsoft : ces valeurs sont tenues à jour dans le catalogue.',
   'catalogNotes.lifecycle': 'Cycle de vie',
   'catalogNotes.retired': 'Service retiré',
   'catalogNotes.namingSource': 'Source de la règle de nommage',

@@ -76,7 +76,7 @@ cat resource.json | yarn add:resource --file -
 | `portalUrl` | Console or manager page. |
 | `lifecycle` | Retirement, preview or legacy notice, shown under the title (red when it starts with `Retired` or `Discontinued`). |
 | `namingSource`, `namingKey` | Where the naming prefix comes from (the Azure Verified Modules naming utility and its key, the Cloud Adoption Framework, or `Directory abbreviation` when the catalog chose it), shown in the Naming card with a link to the source. |
-| `dnsConfiguration` | Azure private endpoints (sub-resources and DNS zones). |
+| `dnsConfiguration` | Azure private endpoints (sub-resources and DNS zones), **only** for a resource type that Microsoft's [private endpoint DNS page](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns) does not list. Everything else comes from the snapshot of that page, see [Private endpoints](../features/providers.md#azure-private-endpoints); `yarn validate:data` warns when the field is redundant. |
 
 !!! warning "Snippets can be overridden"
     If `public/<provider>/code/terraform/<id>.tf` exists, its content replaces
