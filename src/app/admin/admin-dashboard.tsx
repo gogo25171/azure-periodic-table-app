@@ -16,7 +16,9 @@ import {
 import { Icons } from '@/components/ui/icons';
 import { useTranslation } from '@/i18n/LanguageContext';
 import { logger } from '@/lib/logger';
-import type { AuditReport, Severity } from '@/lib/data-audit';
+import type { Severity } from '@/lib/data-audit';
+import type { AdminReport } from '@/lib/admin-sync';
+import { SchedulesSection, SyncSection } from './sync-sections';
 
 const SEVERITY_STYLES: Record<Severity, string> = {
   error: 'bg-red-500 hover:bg-red-500',
@@ -28,7 +30,7 @@ const SEVERITY_STYLES: Record<Severity, string> = {
 export default function AdminDashboard() {
   const t = useTranslation();
   const [password, setPassword] = useState('');
-  const [report, setReport] = useState<AuditReport | null>(null);
+  const [report, setReport] = useState<AdminReport | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const [errorKey, setErrorKey] = useState<
     'admin.wrongPassword' | 'admin.notConfigured' | null
@@ -58,7 +60,7 @@ export default function AdminDashboard() {
         return;
       }
 
-      setReport((await response.json()) as AuditReport);
+      setReport((await response.json()) as AdminReport);
       setStatus('idle');
     } catch (error) {
       logger.error('admin', 'The audit request failed', error);
@@ -130,6 +132,12 @@ export default function AdminDashboard() {
           </Card>
         ) : (
           <>
+            <SyncSection providers={report.sync} />
+            <SchedulesSection
+              schedules={report.schedules}
+              tokenConfigured={report.github.tokenConfigured}
+            />
+
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <SummaryCard
                 label={t('admin.resources')}
