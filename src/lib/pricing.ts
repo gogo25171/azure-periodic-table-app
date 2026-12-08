@@ -123,10 +123,18 @@ export function normalizeAzureItems(items: AzureRetailItem[], query: AzurePriceQ
   );
 }
 
-/** Cheapest non-free row billed per hour, day or month, as a monthly amount. */
-export function startingAt(rows: PriceRow[]): PriceSheet['startingAt'] {
+/**
+ * Cheapest non-free row billed per hour, day or month, as a monthly amount,
+ * among the base meters of the mapping (none declared: no headline).
+ */
+export function startingAt(
+  rows: PriceRow[],
+  baseMeters: AzurePriceQuery['startingAt']
+): PriceSheet['startingAt'] {
+  if (!baseMeters) return undefined;
   let best: PriceSheet['startingAt'];
   for (const row of rows) {
+    if (baseMeters !== 'all' && !baseMeters.includes(row.meter)) continue;
     const factor = monthlyFactor(row.unit);
     if (factor === undefined || row.price <= 0) continue;
     const monthly = row.price * factor;
@@ -244,7 +252,7 @@ export async function resolvePriceRequest(
           currency,
           rows: rows.slice(0, MAX_PRICE_ROWS),
           totalRows: rows.length,
-          startingAt: startingAt(rows),
+          startingAt: startingAt(rows, query.startingAt),
           fetchedAt: now().toISOString(),
           calculatorUrl: AZURE_CALCULATOR_URL,
         };

@@ -121,13 +121,18 @@ test('startingAt picks the cheapest monthly amount and skips usage-based units',
       item({ meterName: 'Per GB', retailPrice: 0.01, unitOfMeasure: '1 GB/Month' }),
       item({ meterName: 'Hourly', retailPrice: 0.1, unitOfMeasure: '1 Hour' }),
       item({ meterName: 'Monthly', retailPrice: 50, unitOfMeasure: '1/Month' }),
+      item({ meterName: 'Add-on', retailPrice: 0.001, unitOfMeasure: '1 Hour' }),
     ],
     { serviceName: 'Test' }
   );
-  const best = pricing.startingAt(rows);
+
+  const best = pricing.startingAt(rows, ['Free tier', 'Per GB', 'Hourly', 'Monthly']);
   assert.equal(best.row.meter, 'Monthly');
   assert.equal(best.monthly, 50);
-  assert.equal(pricing.startingAt([]), undefined);
+
+  assert.equal(pricing.startingAt(rows, 'all').row.meter, 'Add-on');
+  assert.equal(pricing.startingAt(rows, undefined), undefined, 'no base meter, no headline');
+  assert.equal(pricing.startingAt([], 'all'), undefined);
 });
 
 test('fetchAzurePriceRows follows NextPageLink, within a page limit', async () => {
@@ -275,6 +280,12 @@ test('every Azure price mapping points to a catalogue resource', () => {
   for (const [id, query] of Object.entries(catalog.AZURE_PRICE_QUERIES)) {
     assert.ok(ids.has(id), `price mapping "${id}" matches no Azure resource`);
     assert.ok(query.serviceName, `price mapping "${id}" has no serviceName`);
+    assert.ok(
+      query.startingAt === undefined ||
+        query.startingAt === 'all' ||
+        (Array.isArray(query.startingAt) && query.startingAt.length > 0),
+      `price mapping "${id}" has an empty startingAt list`
+    );
     assert.equal(catalog.hasPriceSource('azure', id), true);
   }
   assert.equal(catalog.hasPriceSource('azure', 'resource-group'), false);

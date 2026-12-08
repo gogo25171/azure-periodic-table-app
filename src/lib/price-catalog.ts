@@ -94,6 +94,14 @@ export type AzurePriceQuery = {
   excludeMeters?: string[];
   /** The service is not priced per region: its rows use armRegionName 'Global'. */
   global?: boolean;
+  /**
+   * Meters (exact `meterName`) that price running the resource itself, from
+   * which the "from X / month" headline is computed; 'all' when every
+   * hourly, daily or monthly row qualifies (VM sizes). Without it the sheet
+   * shows the table only: the cheapest meter of a service is often an add-on
+   * (a capacity unit, a disk mount, a relay hour) and would mislead.
+   */
+  startingAt?: 'all' | string[];
 };
 
 /** A handful of common sizes, so a VM sheet stays readable. */
@@ -118,6 +126,7 @@ const linuxVm: AzurePriceQuery = {
   armSkuNames: COMMON_VM_SIZES,
   excludeProducts: ['Windows'],
   excludeMeters: EVICTABLE,
+  startingAt: 'all',
 };
 
 const windowsVm: AzurePriceQuery = {
@@ -125,6 +134,7 @@ const windowsVm: AzurePriceQuery = {
   armSkuNames: COMMON_VM_SIZES,
   productNameContains: 'Windows',
   excludeMeters: EVICTABLE,
+  startingAt: 'all',
 };
 
 const managedDisks: AzurePriceQuery = {
@@ -132,10 +142,22 @@ const managedDisks: AzurePriceQuery = {
   productNameContains: 'Managed Disks',
 };
 
+const blockBlob: AzurePriceQuery = { serviceName: 'Storage', productNames: ['General Block Blob v2'] };
 const containerApps: AzurePriceQuery = { serviceName: 'Azure Container Apps' };
-const vpnGateway: AzurePriceQuery = { serviceName: 'VPN Gateway' };
-const loadBalancer: AzurePriceQuery = { serviceName: 'Load Balancer', global: true };
-const eventGrid: AzurePriceQuery = { serviceName: 'Event Grid' };
+const vpnGateway: AzurePriceQuery = {
+  serviceName: 'VPN Gateway',
+  startingAt: ['Basic Gateway', 'VpnGw1', 'VpnGw1AZ'],
+};
+const loadBalancer: AzurePriceQuery = {
+  serviceName: 'Load Balancer',
+  global: true,
+  startingAt: ['Standard Included LB Rules and Outbound Rules'],
+};
+const flexibleServer = (serviceName: string): AzurePriceQuery => ({
+  serviceName,
+  productNameContains: 'Flexible Server',
+  startingAt: ['B1MS'],
+});
 
 /** Catalogue id (src/app/data/azure.ts) → Retail Prices API query. */
 export const AZURE_PRICE_QUERIES: Record<string, AzurePriceQuery> = {
@@ -147,22 +169,38 @@ export const AZURE_PRICE_QUERIES: Record<string, AzurePriceQuery> = {
       'Application Gateway Standard v2',
       'Application Gateway WAF v2',
     ],
+    startingAt: ['Basic Fixed Cost', 'Standard Fixed Cost'],
   },
-  bastion: { serviceName: 'Azure Bastion' },
-  firewall: { serviceName: 'Azure Firewall' },
+  bastion: {
+    serviceName: 'Azure Bastion',
+    startingAt: ['Basic Gateway', 'Standard Gateway', 'Premium Gateway'],
+  },
+  firewall: {
+    serviceName: 'Azure Firewall',
+    startingAt: ['Basic Deployment', 'Standard Deployment', 'Premium Deployment'],
+  },
   'load-balancer-external': loadBalancer,
   'load-balancer-internal': loadBalancer,
   'private-endpoint': {
     serviceName: 'Virtual Network',
     productNames: ['Virtual Network Private Link'],
     global: true,
+    startingAt: ['Standard Private Endpoint'],
   },
-  'public-ip-address': { serviceName: 'Virtual Network', productNames: ['IP Addresses'] },
+  'public-ip-address': {
+    serviceName: 'Virtual Network',
+    productNames: ['IP Addresses'],
+    startingAt: ['Standard IPv4 Static Public IP'],
+  },
   'virtual-network-gateway': vpnGateway,
   'vpn-gateway': vpnGateway,
 
   // Compute and web
-  'app-service-plan': { serviceName: 'Azure App Service', productNameContains: 'Plan' },
+  'app-service-plan': {
+    serviceName: 'Azure App Service',
+    productNameContains: 'Plan',
+    startingAt: ['B1', 'B1 App'],
+  },
   'function-app': { serviceName: 'Functions' },
   'managed-disk-data': managedDisks,
   'managed-disk-os': managedDisks,
@@ -175,76 +213,125 @@ export const AZURE_PRICE_QUERIES: Record<string, AzurePriceQuery> = {
   'container-app': containerApps,
   'container-app-environment': containerApps,
   'container-apps-job': containerApps,
-  'container-instance': { serviceName: 'Container Instances', productNames: ['Container Instances'] },
+  'container-instance': {
+    serviceName: 'Container Instances',
+    productNames: ['Container Instances'],
+    excludeMeters: EVICTABLE,
+  },
   'container-kubernetes-service': {
     serviceName: 'Azure Kubernetes Service',
     productNames: ['Azure Kubernetes Service'],
   },
-  'container-registry': { serviceName: 'Container Registry' },
+  'container-registry': {
+    serviceName: 'Container Registry',
+    startingAt: ['Basic Registry Unit', 'Standard Registry Unit', 'Premium Registry Unit'],
+  },
 
   // Databases
-  'azure-managed-redis': { serviceName: 'Redis Cache', productNameContains: 'Azure Managed Redis' },
-  'cache-for-redis': { serviceName: 'Redis Cache', productNameContains: 'Azure Redis Cache' },
+  'azure-managed-redis': {
+    serviceName: 'Redis Cache',
+    productNameContains: 'Azure Managed Redis',
+    startingAt: 'all',
+  },
+  'cache-for-redis': {
+    serviceName: 'Redis Cache',
+    productNameContains: 'Azure Redis Cache',
+    startingAt: ['C0 Cache'],
+  },
   'cosmos-db-account': {
     serviceName: 'Azure Cosmos DB',
     productNames: ['Azure Cosmos DB', 'Azure Cosmos DB autoscale'],
   },
-  'mysql-flexible-server': {
-    serviceName: 'Azure Database for MySQL',
-    productNameContains: 'Flexible Server',
+  'mysql-flexible-server': flexibleServer('Azure Database for MySQL'),
+  'postgresql-flexible-server': flexibleServer('Azure Database for PostgreSQL'),
+  'sql-database': {
+    serviceName: 'SQL Database',
+    productNameContains: 'SQL Database Single',
+    startingAt: ['B DTU'],
   },
-  'postgresql-flexible-server': {
-    serviceName: 'Azure Database for PostgreSQL',
-    productNameContains: 'Flexible Server',
-  },
-  'sql-database': { serviceName: 'SQL Database', productNameContains: 'SQL Database Single' },
 
   // Storage
-  'storage-account': { serviceName: 'Storage', productNames: ['General Block Blob v2'] },
-  'blob-container': { serviceName: 'Storage', productNames: ['General Block Blob v2'] },
+  'storage-account': blockBlob,
+  'blob-container': blockBlob,
   'azure-files-share': { serviceName: 'Storage', productNames: ['Files v2'] },
   'storage-queue': { serviceName: 'Storage', productNames: ['Queues v2'] },
   'storage-table': { serviceName: 'Storage', productNames: ['Tables'] },
 
   // AI and analytics
-  'search-service': { serviceName: 'Azure Cognitive Search' },
+  'search-service': {
+    serviceName: 'Azure Cognitive Search',
+    startingAt: ['Basic Unit', 'Standard S1 Unit'],
+  },
   'data-factory': { serviceName: 'Azure Data Factory v2', productNames: ['Azure Data Factory v2'] },
   'databricks-workspace': { serviceName: 'Azure Databricks' },
   'digital-twins-instance': { serviceName: 'Digital Twins' },
-  'event-grid-namespace': eventGrid,
-  'event-grid-topic': eventGrid,
-  'event-hub-namespace': { serviceName: 'Event Hubs' },
+  'event-grid-namespace': { serviceName: 'Event Grid', startingAt: ['Standard Throughput Unit'] },
+  'event-grid-topic': { serviceName: 'Event Grid' },
+  'event-hub-namespace': {
+    serviceName: 'Event Hubs',
+    startingAt: ['Basic Throughput Unit', 'Standard Throughput Unit', 'Premium Processing Unit'],
+  },
   'iot-device-provisioning-services': {
     serviceName: 'IoT Hub',
     productNames: ['IoT Hub Device Provisioning'],
   },
-  'iot-hub': { serviceName: 'IoT Hub', productNames: ['IoT Hub'] },
+  'iot-hub': { serviceName: 'IoT Hub', productNames: ['IoT Hub'], startingAt: 'all' },
   'microsoft-fabric': { serviceName: 'Microsoft Fabric', productNames: ['Fabric Capacity'] },
-  'stream-analytics': { serviceName: 'Stream Analytics', productNames: ['Stream Analytics'] },
+  'stream-analytics': {
+    serviceName: 'Stream Analytics',
+    productNames: ['Stream Analytics'],
+    startingAt: ['Standard Streaming Unit'],
+  },
   'synapse-analytics-sql-dedicated-pool': {
     serviceName: 'Azure Synapse Analytics',
     productNames: ['Azure Synapse Analytics Dedicated SQL Pool'],
+    startingAt: 'all',
   },
 
   // Integration
-  'api-management': { serviceName: 'API Management' },
-  'app-configuration-store': { serviceName: 'App Configuration' },
-  'azure-web-pubsub': { serviceName: 'Web PubSub' },
+  'api-management': {
+    serviceName: 'API Management',
+    startingAt: [
+      'Developer Unit',
+      'Basic Unit',
+      'Basic v2 Unit',
+      'Standard Unit',
+      'Standard v2 Unit',
+      'Premium Unit',
+      'Premium v2 Unit',
+    ],
+  },
+  'app-configuration-store': {
+    serviceName: 'App Configuration',
+    startingAt: ['Developer Instance', 'Standard Instance', 'Premium Instance'],
+  },
+  'azure-web-pubsub': { serviceName: 'Web PubSub', startingAt: ['Standard Unit', 'Premium Unit'] },
   'integration-account': {
     serviceName: 'Logic Apps',
     productNames: ['Logic Apps Integration Account'],
+    startingAt: 'all',
   },
   'logic-apps': { serviceName: 'Logic Apps', productNames: ['Logic Apps'] },
   'maps-account': { serviceName: 'Azure Maps' },
-  'notification-hubs-namespace': { serviceName: 'Notification Hubs' },
-  'service-bus-namespace': { serviceName: 'Service Bus' },
-  signalr: { serviceName: 'SignalR' },
+  'notification-hubs-namespace': {
+    serviceName: 'Notification Hubs',
+    startingAt: ['Basic Unit', 'Standard Unit'],
+  },
+  'service-bus-namespace': {
+    serviceName: 'Service Bus',
+    startingAt: ['Standard Base Unit', 'Premium Messaging Unit'],
+  },
+  signalr: { serviceName: 'SignalR', startingAt: ['Standard Unit', 'Premium Unit'] },
 
   // Security and management
   'app-insights': { serviceName: 'Application Insights' },
   'automation-account': { serviceName: 'Automation' },
   'key-vault': { serviceName: 'Key Vault', productNames: ['Key Vault'] },
-  'key-vault-managed-hsm': { serviceName: 'Key Vault', productNames: ['Key Vault HSM Pool'] },
+  'key-vault-managed-hsm': {
+    serviceName: 'Key Vault',
+    productNames: ['Key Vault HSM Pool'],
+    startingAt: 'all',
+  },
   'log-analytics-workspace': { serviceName: 'Log Analytics' },
   'recovery-services-vault': { serviceName: 'Backup' },
 };
