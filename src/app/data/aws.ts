@@ -2405,7 +2405,7 @@ resource "aws_kms_alias" "main" {
           'Serverless distributed SQL database compatible with PostgreSQL, with active-active writes across Regions and no instances to size or patch.',
         length: 'N/A',
         category: Categories.DATABASES,
-        learnUrl: 'https://docs.aws.amazon.com/aurora-dsql/',
+        learnUrl: 'https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html',
         terraformUrl:
           'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dsql_cluster',
         restrictions:
@@ -2432,7 +2432,7 @@ resource "aws_kms_alias" "main" {
           'Serverless runtime of Bedrock AgentCore that hosts an agent or MCP server packaged as a container, whatever its framework or model, with isolated sessions.',
         length: '1-48',
         category: Categories.AIANDML,
-        learnUrl: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html',
+        learnUrl: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html',
         terraformUrl:
           'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/bedrockagentcore_agent_runtime',
         restrictions:
