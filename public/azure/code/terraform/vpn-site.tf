@@ -6,7 +6,7 @@ resource "azurerm_vpn_site" "main" {
   address_cidrs       = ["10.0.0.0/24"]
 
   link {
-    name       = "vst-${local.naming_suffix}"
+    name       = "link1"
     ip_address = "10.0.0.1"
   }
 }

@@ -66,10 +66,10 @@ resource "aws_codepipeline" "codepipeline" {
   }
 
   stage {
-    name = "cp-${local.naming_suffix}"
+    name = "Source"
 
     action {
-      name             = "cp-${local.naming_suffix}"
+      name             = "Source"
       category         = "Source"
       owner            = "AWS"
       provider         = "CodeStarSourceConnection"
@@ -85,10 +85,10 @@ resource "aws_codepipeline" "codepipeline" {
   }
 
   stage {
-    name = "cp-${local.naming_suffix}"
+    name = "Build"
 
     action {
-      name             = "cp-${local.naming_suffix}"
+      name             = "Build"
       category         = "Build"
       owner            = "AWS"
       provider         = "CodeBuild"
@@ -103,10 +103,10 @@ resource "aws_codepipeline" "codepipeline" {
   }
 
   stage {
-    name = "cp-${local.naming_suffix}"
+    name = "Deploy"
 
     action {
-      name            = "cp-${local.naming_suffix}"
+      name            = "Deploy"
       category        = "Deploy"
       owner           = "AWS"
       provider        = "CloudFormation"

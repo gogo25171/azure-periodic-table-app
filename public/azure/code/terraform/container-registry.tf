@@ -5,15 +5,15 @@ resource "azurerm_container_registry" "acr" {
   sku                 = "Premium"
   admin_enabled       = false
   georeplications {
-    location                        = var.location
+    location                        = "East US"
     global_endpoint_routing_enabled = true
     zone_redundancy_enabled         = true
-    tags                            = var.tags
+    tags                            = {}
   }
   georeplications {
-    location                        = var.location
+    location                        = "North Europe"
     global_endpoint_routing_enabled = true
     zone_redundancy_enabled         = true
-    tags                            = var.tags
+    tags                            = {}
   }
 }

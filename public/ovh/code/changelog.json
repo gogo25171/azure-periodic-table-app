@@ -1,0 +1,924 @@
+{
+  "source": "ovh/ovh",
+  "ref": "v2.26.0",
+  "files": [
+    "https://github.com/ovh/terraform-provider-ovh/blob/v2.26.0/CHANGELOG.md"
+  ],
+  "resources": {
+    "ovh_cloud_project_containerregistry": {
+      "since": "0.12.0",
+      "firstSeen": "0.12.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_containerregistry`, `d/ovh_cloud_project_containerregistry`, `d/ovh_cloud_project_containerregistries`: Add the computed `oidc_callback_uri` attribute, the callback URI to register on the OIDC provider"
+        },
+        {
+          "version": "2.11.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_containerregistry`: Add additional pending state + replace deprecated functions"
+        },
+        {
+          "version": "2.4.0",
+          "date": "2025-06-06",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_containerregistry`: Add `iam_enabled` field"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2022-09-08",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_containerregistry`: updating a container registry now will no longer trigger error on terraform side"
+        },
+        {
+          "version": "0.12.0",
+          "date": "2021-05-07",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_cloud_project_database": {
+      "since": "0.19.0",
+      "firstSeen": "0.19.0",
+      "total": 34,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_database`: Changing the `region` of the nodes now replaces the cluster. Before, the plan showed an update that left the nodes in their region. Nodes in different regions or networks are now refused at plan time"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_database`: `advanced_configuration` only keeps the keys set in the configuration, so the default values returned by the API no longer show as a change on every plan. The full advanced configuration can be read with `d/ovh_cloud_project_database`"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_database`: When the creation fails with `NoMatchingCompute`, the error now names the first value of the configuration (engine, version, plan, region, flavor, network, number of nodes or disk size) that matches no available configuration, with the available v…"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_database`: Explain that the number of `nodes` blocks sets the number of nodes, list the capabilities guide of each engine, and update the examples to plans, flavors and versions that are still available"
+        },
+        {
+          "version": "2.22.0",
+          "date": "2026-10-02",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_database`: Document `maintenance_time`"
+        },
+        {
+          "version": "2.21.0",
+          "date": "2026-09-24",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_database`: Update `network_id` and `subnet_id` in place instead of recreating the cluster, so a service can be switched between public and private networks with a simple `apply`"
+        },
+        {
+          "version": "2.17.0",
+          "date": "2026-07-15",
+          "kind": "other",
+          "text": "`r/ovh_cloud_project_database`: The `engine` attribute is now validated client-side against the list of supported engines (`clickhouse`, `grafana`, `kafka`, `kafkaConnect`, `kafkaMirrorMaker`, `mongodb`, `mysql`, `opensearch`, `postgresql`, `valkey`); the deprecated `cassandra`,…"
+        },
+        {
+          "version": "2.17.0",
+          "date": "2026-07-15",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_database`: Use the correct camelCase engine names (`kafkaConnect`, `kafkaMirrorMaker`) when determining which engines do not support `backup_time`"
+        },
+        {
+          "version": "2.14.0",
+          "date": "2026-06-12",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_database`: Scale nodes in place, keep region and network changes as ForceNew"
+        },
+        {
+          "version": "2.12.0",
+          "date": "2026-03-11",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_database`: Add ClickHouse engine support"
+        }
+      ]
+    },
+    "ovh_cloud_project_failover_ip_attach": {
+      "firstSeen": "1.2.0",
+      "total": 4,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.6.0",
+          "date": "2025-07-25",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`: Correctly check errors and improve error messages"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2024-12-17",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`: Retry attach if IP is not allocated yet"
+        }
+      ]
+    },
+    "ovh_cloud_project_gateway": {
+      "since": "0.40.0",
+      "firstSeen": "0.40.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.3.0",
+          "date": "2025-05-22",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_gateway`: Update docomentation of import"
+        },
+        {
+          "version": "0.44.0",
+          "date": "2024-05-06",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_gateway`: Add fields `external_information` and `interfaces`"
+        },
+        {
+          "version": "0.44.0",
+          "date": "2024-05-06",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_gateway`: Fix resource import"
+        },
+        {
+          "version": "0.40.0",
+          "date": "2024-03-19",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_cloud_project_instance": {
+      "since": "1.5.0",
+      "firstSeen": "1.5.0",
+      "total": 10,
+      "changes": [
+        {
+          "version": "2.26.0",
+          "date": "2026-11-24",
+          "kind": "docs",
+          "text": "Public Cloud resources migration guide: Map the `replication` block of `ovh_cloud_project_storage` to `ovh_cloud_storage_object_bucket_replication`, `ovh_cloud_project_storage_replication_job` to `ovh_cloud_storage_object_bucket_replication_job`, `ovh_cloud_project_storage_objec…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.7.0",
+          "date": "2025-08-25",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_instance`: Ensure resource is correctly deleted"
+        },
+        {
+          "version": "2.3.0",
+          "date": "2025-05-22",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_instance`: Add customizable creation timeout"
+        },
+        {
+          "version": "2.3.0",
+          "date": "2025-05-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_instance`: Use the right API parameter for `floating_ip` field"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2025-04-30",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_instance`: Allow instance creation on a private network"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2025-03-04",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_instance`: Add `availability_zone` field"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2025-03-04",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_instance`: Correctly handle SSH keys"
+        },
+        {
+          "version": "1.5.0",
+          "date": "2025-01-24",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_cloud_project_kube": {
+      "since": "0.11.0",
+      "firstSeen": "0.11.0",
+      "total": 24,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube`: `kube_proxy_mode` on a `standard` cluster, which does not use kube-proxy, no longer shows as drift or plans a replacement, and is removed from the state. Setting it on a new `standard` cluster is now refused at plan time"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube`: Removing `load_balancers_subnet_id` now unsets it on the cluster"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_kube`: Use the v2 network resources in the examples, and document how to get the egress IPs of the nodes"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_kube`, `d/ovh_cloud_project_kube`: Add `disable_public_networking` and `private_network_configuration.use_user_gateway`, to create a `standard` cluster without public networking that uses its own gateway. Both can only be set at creation: changing them repla…"
+        },
+        {
+          "version": "2.15.0",
+          "date": "2026-06-25",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_kube`: Add `ip_allocation_policy` and `customization_cilium` parameters"
+        },
+        {
+          "version": "2.15.0",
+          "date": "2026-06-25",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube`: Accept `UPDATING` as a valid pending state when waiting for the cluster to be ready"
+        },
+        {
+          "version": "2.7.0",
+          "date": "2025-08-25",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_kube`: Add `plan` attribute"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2025-03-04",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube`: Increase update timeout"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2024-12-17",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_kube`: Clean example on resource with private network"
+        },
+        {
+          "version": "0.51.0",
+          "date": "2024-10-11",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_kube`: Add details on `nodes_subnet_id` and `load_balancers_subnet_id`"
+        }
+      ]
+    },
+    "ovh_cloud_project_kube_nodepool": {
+      "since": "0.11.0",
+      "firstSeen": "0.11.0",
+      "total": 17,
+      "changes": [
+        {
+          "version": "2.21.0",
+          "date": "2026-09-24",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Accept every transient node pool state while waiting for deletion, instead of failing when the pool is in any state other than `DELETING`"
+        },
+        {
+          "version": "2.14.0",
+          "date": "2026-06-12",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Cap `desired_nodes` when reducing `max_nodes`"
+        },
+        {
+          "version": "2.13.0",
+          "date": "2026-04-10",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Add `attach_floating_ips` field"
+        },
+        {
+          "version": "2.4.0",
+          "date": "2025-06-06",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Add missing field `availability_zones`"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2025-04-30",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Add new field `availability_zones`"
+        },
+        {
+          "version": "0.46.1",
+          "date": "2024-07-08",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Increased default timeouts"
+        },
+        {
+          "version": "0.37.0",
+          "date": "2024-02-14",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Add autoscaling settings"
+        },
+        {
+          "version": "0.37.0",
+          "date": "2024-02-14",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Fix validation of the given taints"
+        },
+        {
+          "version": "0.37.0",
+          "date": "2024-02-14",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Nodepool are now created with the correct desired_nodes"
+        },
+        {
+          "version": "0.29.0",
+          "date": "2023-03-24",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Add acceptance tests for all Managed Kubernetes Service resources"
+        }
+      ]
+    },
+    "ovh_cloud_project_network_private": {
+      "firstSeen": "0.20.0",
+      "total": 7,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.10.0",
+          "date": "2025-11-27",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_network_private`: Use correct route to delete regional networks"
+        },
+        {
+          "version": "2.5.0",
+          "date": "2025-07-01",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_network_private`: Add field `regions_openstack_ids`"
+        },
+        {
+          "version": "1.6.0",
+          "date": "2025-02-06",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_network_private`: Update documentation"
+        },
+        {
+          "version": "0.44.0",
+          "date": "2024-05-06",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_network_private`: Add possibility to update regions of a private network"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2022-09-08",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_network_private`: region_attributes now contains all the regions not only one"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2022-09-08",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_network_private`: Update documentation page"
+        }
+      ]
+    },
+    "ovh_cloud_project_network_private_subnet": {
+      "firstSeen": "0.23.0",
+      "total": 3,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "1.6.0",
+          "date": "2025-02-06",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_network_private_subnet`: Update documentation"
+        },
+        {
+          "version": "0.23.0",
+          "date": "2022-11-22",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_network_private_subnet`: Update documentation page"
+        }
+      ]
+    },
+    "ovh_cloud_project_rancher": {
+      "since": "2.0.0",
+      "firstSeen": "2.0.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.8.0",
+          "date": "2025-09-25",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_rancher` Add property `iam_auth_enabled`"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2025-04-30",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_rancher`: Fix version in tests"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2025-03-24",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_rancher`: Make sure `bootstrap_password` is saved on creation"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2025-03-04",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_cloud_project_ssh_key": {
+      "since": "2.2.0",
+      "firstSeen": "2.2.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_alerting`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance_snapshot`, `r/ovh_cloud_project_loadbalancer`, `r/ovh_cloud_project_region`, `r/ovh_cloud_project_region_network`, `r/ovh_cloud_project_ssh_key`, `r/ovh_cloud_project_storage`,…"
+        },
+        {
+          "version": "2.22.0",
+          "date": "2026-10-02",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_ssh_key`: Keep the configured `public_key` when the API trims surrounding whitespace, instead of failing with an inconsistent result when the key is read with `file()`"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2025-04-30",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_cloud_project_storage": {
+      "since": "2.0.0",
+      "firstSeen": "2.0.0",
+      "total": 19,
+      "changes": [
+        {
+          "version": "2.26.0",
+          "date": "2026-11-24",
+          "kind": "docs",
+          "text": "Public Cloud resources migration guide: Map the `replication` block of `ovh_cloud_project_storage` to `ovh_cloud_storage_object_bucket_replication`, `ovh_cloud_project_storage_replication_job` to `ovh_cloud_storage_object_bucket_replication_job`, `ovh_cloud_project_storage_objec…"
+        },
+        {
+          "version": "2.25.0",
+          "date": "2026-11-06",
+          "kind": "docs",
+          "text": "Public Cloud resources migration guide: Map `subnet.host_routes` of `ovh_cloud_project_region_network` and `host_route` of `ovh_cloud_project_network_private_subnet_v2` to `host_routes` of `ovh_cloud_network_private_vrack_subnet`, and update the `object_lock` mapping of `ovh_clo…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_alerting`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance_snapshot`, `r/ovh_cloud_project_loadbalancer`, `r/ovh_cloud_project_region`, `r/ovh_cloud_project_region_network`, `r/ovh_cloud_project_ssh_key`, `r/ovh_cloud_project_storage`,…"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_storage`: Add a replication example"
+        },
+        {
+          "version": "2.19.0",
+          "date": "2026-08-07",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_storage`: Accept `DEEP_ARCHIVE`, `GLACIER`, `GLACIER_IR`, `INTELLIGENT_TIERING` and `ONEZONE_IA` as replication rule `storage_class` values"
+        },
+        {
+          "version": "2.19.0",
+          "date": "2026-08-07",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_storage`, `r/ovh_cloud_project_storage_object_bucket_lifecycle_configuration`: Document the accepted `storage_class` values"
+        },
+        {
+          "version": "2.14.0",
+          "date": "2026-06-12",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_storage`: Add `tags` attribute"
+        },
+        {
+          "version": "2.11.0",
+          "date": "2026-01-28",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_storage`: Add `object_lock` support"
+        },
+        {
+          "version": "2.11.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_storage`: Handle 404 errors in Read function"
+        }
+      ]
+    },
+    "ovh_cloud_project_user_s3_credential": {
+      "since": "0.20.0",
+      "firstSeen": "0.20.0",
+      "total": 4,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.10.0",
+          "date": "2025-11-27",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_user_s3_credential`: Do not remove ID in case of read error"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2022-09-08",
+          "kind": "feature",
+          "text": "New resource"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2022-09-08",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_user_s3_credential` : Add documentation page"
+        }
+      ]
+    },
+    "ovh_cloud_project_volume": {
+      "since": "1.3.0",
+      "firstSeen": "1.3.0",
+      "total": 10,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_alerting`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance_snapshot`, `r/ovh_cloud_project_loadbalancer`, `r/ovh_cloud_project_region`, `r/ovh_cloud_project_region_network`, `r/ovh_cloud_project_ssh_key`, `r/ovh_cloud_project_storage`,…"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_volume`: Renaming a volume created without `availability_zone` no longer replaces it"
+        },
+        {
+          "version": "2.15.0",
+          "date": "2026-06-25",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_volume`: Add ability to create CMK encrypted volumes through the `encryption` attribute"
+        },
+        {
+          "version": "2.10.0",
+          "date": "2025-11-27",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project_volume`: Fix available volume types list"
+        },
+        {
+          "version": "2.8.0",
+          "date": "2025-09-25",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_volume`: Add import capability"
+        },
+        {
+          "version": "1.5.0",
+          "date": "2025-01-24",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_volume`: Allow size edition"
+        },
+        {
+          "version": "1.4.0",
+          "date": "2024-12-26",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_volume`: Update documentation"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2024-12-20",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_cloud_project_workflow_backup": {
+      "since": "0.28.0",
+      "firstSeen": "0.28.0",
+      "total": 2,
+      "changes": [
+        {
+          "version": "0.29.0",
+          "date": "2023-03-24",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_workflow_backup`: Update documentation page"
+        },
+        {
+          "version": "0.28.0",
+          "date": "2023-02-22",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_dedicated_server_update": {
+      "since": "0.6.0",
+      "firstSeen": "0.6.0",
+      "total": 9,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.6.0",
+          "date": "2025-07-25",
+          "kind": "deprecation",
+          "text": "`r/ovh_dedicated_server_update`: Resource is now deprecated"
+        },
+        {
+          "version": "2.6.0",
+          "date": "2025-07-25",
+          "kind": "bugfix",
+          "text": "`r/ovh_dedicated_server_update`: Changing `service_name` forces recreation of the resource"
+        },
+        {
+          "version": "1.6.0",
+          "date": "2025-02-06",
+          "kind": "enhancement",
+          "text": "`r/ovh_dedicated_server_update`: Add new field `efi_bootloader_path`"
+        },
+        {
+          "version": "0.47.0",
+          "date": "2024-07-19",
+          "kind": "enhancement",
+          "text": "`r/ovh_dedicated_server_update`: Added property `display_name`"
+        },
+        {
+          "version": "0.37.0",
+          "date": "2024-02-14",
+          "kind": "enhancement",
+          "text": "`r/ovh_dedicated_server_update`: Add ability to update boot script"
+        },
+        {
+          "version": "0.23.0",
+          "date": "2022-11-22",
+          "kind": "docs",
+          "text": "`r/ovh_dedicated_server_update`: Update documentation page"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2022-09-08",
+          "kind": "docs",
+          "text": "`r/ovh_dedicated_server_update`: Update documentation page"
+        },
+        {
+          "version": "0.6.0",
+          "date": "2020-01-15",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_domain_zone_record": {
+      "since": "0.2.0",
+      "firstSeen": "0.2.0",
+      "total": 15,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "`r/ovh_domain_zone_record`: Long `TXT` records split by the API in 255-character strings no longer show as drift"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2026-10-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_domain_zone_record`, `r/ovh_domain_zone_redirection`: A failed zone refresh now fails the apply, instead of reporting success while the change is not served by the DNS servers. Credentials without the `dnsZone:apiovh:refresh` permission now get an error"
+        },
+        {
+          "version": "2.13.0",
+          "date": "2026-04-10",
+          "kind": "bugfix",
+          "text": "`r/ovh_domain_zone_record`: Ignore unquoted TXT changes"
+        },
+        {
+          "version": "0.46.1",
+          "date": "2024-07-08",
+          "kind": "bugfix",
+          "text": "`r/ovh_domain_zone_record`: Use correct default value for TTL"
+        },
+        {
+          "version": "0.38.0",
+          "date": "2024-03-08",
+          "kind": "bugfix",
+          "text": "`r/ovh_domain_zone_record`: Resource is now recreated when zone is modified"
+        },
+        {
+          "version": "0.33.0",
+          "date": "2023-08-24",
+          "kind": "docs",
+          "text": "`r/ovh_domain_zone_record`: Update documentation page"
+        },
+        {
+          "version": "0.30.0",
+          "date": "2023-05-03",
+          "kind": "docs",
+          "text": "`r/ovh_domain_zone_record`: Update documentation page"
+        },
+        {
+          "version": "0.29.0",
+          "date": "2023-03-24",
+          "kind": "enhancement",
+          "text": "`r/ovh_domain_zone_record`: Validate zone_record TTL is >=60"
+        },
+        {
+          "version": "0.29.0",
+          "date": "2023-03-24",
+          "kind": "docs",
+          "text": "`r/ovh_domain_zone_record`: Update documentation page"
+        },
+        {
+          "version": "0.26.0",
+          "date": "2023-01-09",
+          "kind": "docs",
+          "text": "`r/ovh_domain_zone_record`: Update documentation page"
+        }
+      ]
+    },
+    "ovh_iploadbalancing": {
+      "firstSeen": "0.29.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2024-10-21",
+          "kind": "breaking",
+          "text": "`r/ovh_iploadbalancing`: BREAKING CHANGE Fix resource import and use `service_name` as ID. This is a breaking change because the ID of the resource has been modified, but already existing resources will continue working."
+        },
+        {
+          "version": "0.32.0",
+          "date": "2023-07-18",
+          "kind": "enhancement",
+          "text": "`r/ovh_iploadbalancing`: Add computed identity URN"
+        },
+        {
+          "version": "0.32.0",
+          "date": "2023-07-18",
+          "kind": "docs",
+          "text": "`r/ovh_iploadbalancing`: Update documentation page"
+        },
+        {
+          "version": "0.31.0",
+          "date": "2023-06-19",
+          "kind": "enhancement",
+          "text": "`r/ovh_iploadbalancing`: Fix typos"
+        },
+        {
+          "version": "0.29.0",
+          "date": "2023-03-24",
+          "kind": "docs",
+          "text": "`r/ovh_iploadbalancing`: Update documentation page"
+        }
+      ]
+    },
+    "ovh_iploadbalancing_http_frontend": {
+      "firstSeen": "0.29.0",
+      "total": 2,
+      "changes": [
+        {
+          "version": "0.41.0",
+          "date": "2024-04-04",
+          "kind": "bugfix",
+          "text": "`r/ovh_iploadbalancing_http_frontend`: Use type Set for fields `allowed_source` and `dedicated_ipfo`"
+        },
+        {
+          "version": "0.29.0",
+          "date": "2023-03-24",
+          "kind": "docs",
+          "text": "`r/ovh_iploadbalancing_http_frontend`: Update documentation page"
+        }
+      ]
+    },
+    "ovh_vrack_cloudproject": {
+      "since": "0.3.0",
+      "firstSeen": "0.3.0",
+      "total": 4,
+      "changes": [
+        {
+          "version": "0.44.0",
+          "date": "2024-05-06",
+          "kind": "docs",
+          "text": "`r/ovh_vrack_cloudproject`: Fix import documentation"
+        },
+        {
+          "version": "0.23.0",
+          "date": "2022-11-22",
+          "kind": "docs",
+          "text": "`r/ovh_vrack_cloudproject`: Update documentation page"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2022-09-08",
+          "kind": "docs",
+          "text": "`r/ovh_vrack_cloudproject`: Update documentation page"
+        },
+        {
+          "version": "0.3.0",
+          "date": "2018-07-11",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    }
+  }
+}

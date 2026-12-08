@@ -32,14 +32,14 @@ resource "aws_bedrock_guardrail" "main" {
       input_enabled  = true
       output_enabled = false
       description    = "example regex"
-      name           = "brg-${local.naming_suffix}"
+      name           = "regex_example"
       pattern        = "^\\d{3}-\\d{2}-\\d{4}$"
     }
   }
 
   topic_policy_config {
     topics_config {
-      name       = "brg-${local.naming_suffix}"
+      name       = "investment_topic"
       examples   = ["Where should I invest my money ?"]
       type       = "DENY"
       definition = "Investment advice refers to inquiries, guidance, or recommendations regarding the management or allocation of funds or assets with the goal of generating returns ."

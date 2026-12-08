@@ -7,13 +7,13 @@ resource "azurerm_container_group" "main" {
   os_type             = "Linux"
 
   container {
-    name   = "ci${local.naming_suffix}"
+    name   = "hello-world"
     image  = "mcr.microsoft.com/azuredocs/aci-helloworld:latest"
     cpu    = "0.5"
     memory = "1.5"
 
     ports {
-      port     = 80
+      port     = 443
       protocol = "TCP"
     }
   }

@@ -7,13 +7,13 @@ resource "azurerm_monitor_action_group" "main" {
   short_name          = "p0action"
 
   arm_role_receiver {
-    name                    = "ag-${local.naming_suffix}"
+    name                    = "armroleaction"
     role_id                 = "de139f84-1756-47ae-9be6-808fbbe84772"
     use_common_alert_schema = true
   }
 
   automation_runbook_receiver {
-    name                    = "ag-${local.naming_suffix}"
+    name                    = "action_name_1"
     automation_account_id   = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-runbooks/providers/Microsoft.Automation/automationAccounts/aaa001"
     runbook_name            = "my runbook"
     webhook_resource_id     = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-runbooks/providers/Microsoft.Automation/automationAccounts/aaa001/webHooks/webhook_alert"
@@ -23,12 +23,12 @@ resource "azurerm_monitor_action_group" "main" {
   }
 
   azure_app_push_receiver {
-    name          = "ag-${local.naming_suffix}"
+    name          = "pushtoadmin"
     email_address = "admin@contoso.com"
   }
 
   azure_function_receiver {
-    name                     = "ag-${local.naming_suffix}"
+    name                     = "funcaction"
     function_app_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-funcapp/providers/Microsoft.Web/sites/funcapp"
     function_name            = "myfunc"
     http_trigger_url         = "https://example.com/trigger"
@@ -36,18 +36,18 @@ resource "azurerm_monitor_action_group" "main" {
   }
 
   email_receiver {
-    name          = "ag-${local.naming_suffix}"
+    name          = "sendtoadmin"
     email_address = "admin@contoso.com"
   }
 
   email_receiver {
-    name                    = "ag-${local.naming_suffix}"
+    name                    = "sendtodevops"
     email_address           = "devops@contoso.com"
     use_common_alert_schema = true
   }
 
   event_hub_receiver {
-    name                    = "ag-${local.naming_suffix}"
+    name                    = "sendtoeventhub"
     event_hub_namespace     = "eventhubnamespace"
     event_hub_name          = "eventhub1"
     subscription_id         = "00000000-0000-0000-0000-000000000000"
@@ -55,7 +55,7 @@ resource "azurerm_monitor_action_group" "main" {
   }
 
   itsm_receiver {
-    name                 = "ag-${local.naming_suffix}"
+    name                 = "createorupdateticket"
     workspace_id         = "${data.azurerm_client_config.current.subscription_id}|${azurerm_log_analytics_workspace.main.workspace_id}"
     connection_id        = "53de6956-42b4-41ba-be3c-b154cdf17b13"
     ticket_configuration = "{\"PayloadRevision\":0,\"WorkItemType\":\"Incident\",\"UseTemplate\":false,\"WorkItemData\":\"{}\",\"CreateOneWIPerCI\":false}"
@@ -63,26 +63,26 @@ resource "azurerm_monitor_action_group" "main" {
   }
 
   logic_app_receiver {
-    name                    = "ag-${local.naming_suffix}"
+    name                    = "logicappaction"
     resource_id             = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-logicapp/providers/Microsoft.Logic/workflows/logicapp"
     callback_url            = "https://logicapptriggerurl/..."
     use_common_alert_schema = true
   }
 
   sms_receiver {
-    name         = "ag-${local.naming_suffix}"
+    name         = "oncallmsg"
     country_code = "1"
     phone_number = "1231231234"
   }
 
   voice_receiver {
-    name         = "ag-${local.naming_suffix}"
+    name         = "remotesupport"
     country_code = "86"
     phone_number = "13888888888"
   }
 
   webhook_receiver {
-    name                    = "ag-${local.naming_suffix}"
+    name                    = "callmyapiaswell"
     service_uri             = "http://example.com/alert"
     use_common_alert_schema = true
   }

@@ -1,0 +1,4351 @@
+{
+  "source": "hashicorp/aws",
+  "ref": "v6.75.0",
+  "files": [
+    "https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/CHANGELOG.md",
+    "https://github.com/hashicorp/terraform-provider-aws/blob/main/CHANGELOG.md",
+    "https://github.com/hashicorp/terraform-provider-aws/blob/release/5.x/CHANGELOG.md",
+    "https://github.com/hashicorp/terraform-provider-aws/blob/release/4.x/CHANGELOG.md",
+    "https://github.com/hashicorp/terraform-provider-aws/blob/release/3.x/CHANGELOG.md",
+    "https://github.com/hashicorp/terraform-provider-aws/blob/release/2.x/CHANGELOG.md"
+  ],
+  "resources": {
+    "aws_acm_certificate": {
+      "since": "1.9.0",
+      "firstSeen": "1.9.0",
+      "total": 34,
+      "changes": [
+        {
+          "version": "6.51.0",
+          "date": "2026-06-17",
+          "kind": "bugfix",
+          "text": "resource/aws_acm_certificate: Correctly updates `subject_alternative_names` for Imported certificates"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Add `private_key_wo` write-only argument and `private_key_wo_version` argument"
+        },
+        {
+          "version": "6.4.0",
+          "date": "2025-07-17",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Support `options.export` argument to issue an exportable certificate"
+        },
+        {
+          "version": "4.58.0",
+          "date": "2023-03-10",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Change `options` to `Computed`"
+        },
+        {
+          "version": "4.58.0",
+          "date": "2023-03-10",
+          "kind": "bugfix",
+          "text": "resource/aws_acm_certificate: Update `options.certificate_transparency_logging_preference` in place rather than replacing the resource"
+        },
+        {
+          "version": "4.40.0",
+          "date": "2022-11-17",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Add `key_algorithm` argument in support of ECDSA TLS certificates"
+        },
+        {
+          "version": "4.33.0",
+          "date": "2022-09-29",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Add `early_renewal_duration`, `pending_renewal`, `renewal_eligibility`, `renewal_summary` and `type` attributes"
+        },
+        {
+          "version": "4.27.0",
+          "date": "2022-08-19",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Add `not_after` argument"
+        },
+        {
+          "version": "4.27.0",
+          "date": "2022-08-19",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Add `not_before` argument"
+        },
+        {
+          "version": "4.12.0",
+          "date": "2022-04-28",
+          "kind": "enhancement",
+          "text": "resource/aws_acm_certificate: Add `validation_option` argument"
+        }
+      ]
+    },
+    "aws_apigatewayv2_api": {
+      "since": "2.53.0",
+      "firstSeen": "2.53.0",
+      "total": 7,
+      "changes": [
+        {
+          "version": "6.41.0",
+          "date": "2026-04-15",
+          "kind": "enhancement",
+          "text": "resource/aws_apigatewayv2_api: Add resource identity support"
+        },
+        {
+          "version": "5.96.0",
+          "date": "2025-04-24",
+          "kind": "enhancement",
+          "text": "resource/aws_apigatewayv2_api: Add `ip_address_type` argument to support dual-stack (IPv4 and IPv6) endpoints"
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "bugfix",
+          "text": "resource/aws_apigatewayv2_api: Don't overwrite the configured values of `description`, `name` or `version` if they are not present in the OpenAPI definition `body`"
+        },
+        {
+          "version": "3.8.0",
+          "date": "2020-09-24",
+          "kind": "other",
+          "text": "resource/aws_apigatewayv2_api: Add `disable_execute_api_endpoint` attribute"
+        },
+        {
+          "version": "3.3.0",
+          "date": "2020-08-20",
+          "kind": "other",
+          "text": "resource/aws_apigatewayv2_api: Add `body` argument"
+        },
+        {
+          "version": "2.59.0",
+          "date": "2020-04-23",
+          "kind": "enhancement",
+          "text": "resource/aws_apigatewayv2_api: Add `cors_configuration`, `credentials_arn`, `route_key` and `target` attributes"
+        },
+        {
+          "version": "2.53.0",
+          "date": "2020-03-12",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_apprunner_service": {
+      "since": "3.41.0",
+      "firstSeen": "3.41.0",
+      "total": 16,
+      "changes": [
+        {
+          "version": "6.21.0",
+          "date": "2025-11-13",
+          "kind": "bugfix",
+          "text": "resource/aws_apprunner_service: Prevents error when upgrading from provider pre-v6.0 without refreshing"
+        },
+        {
+          "version": "5.27.0",
+          "date": "2023-11-27",
+          "kind": "enhancement",
+          "text": "resource/aws_apprunner_service: Add `network_configuration.ip_address_type` argument"
+        },
+        {
+          "version": "5.27.0",
+          "date": "2023-11-27",
+          "kind": "enhancement",
+          "text": "resource/aws_apprunner_service: Add `source_configuration.code_repository.source_directory` argument to support monorepos"
+        },
+        {
+          "version": "5.27.0",
+          "date": "2023-11-27",
+          "kind": "enhancement",
+          "text": "resource/aws_apprunner_service: Allow `health_check_configuration` to be updated in-place"
+        },
+        {
+          "version": "5.27.0",
+          "date": "2023-11-27",
+          "kind": "bugfix",
+          "text": "resource/aws_apprunner_service: Correctly set `service_url` for private services"
+        },
+        {
+          "version": "4.65.0",
+          "date": "2023-04-27",
+          "kind": "bugfix",
+          "text": "resource/aws_apprunner_service: Allow additional `instance_configuration.cpu` and `instance_configuration.memory` values"
+        },
+        {
+          "version": "4.51.0",
+          "date": "2023-01-19",
+          "kind": "enhancement",
+          "text": "resource/aws_apprunner_service: Add `source_configuration.code_repository.code_configuration.runtime_environment_secrets` and `source_configuration.image_repository.image_configuration.runtime_environment_secrets` argument"
+        },
+        {
+          "version": "4.50.0",
+          "date": "2023-01-13",
+          "kind": "bugfix",
+          "text": "resource/aws_apprunner_service: `observability_configuration_arn` is optional"
+        },
+        {
+          "version": "4.38.0",
+          "date": "2022-11-03",
+          "kind": "enhancement",
+          "text": "resource/aws_apprunner_service: Add `ingress_configuration` argument block."
+        },
+        {
+          "version": "4.22.0",
+          "date": "2022-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_apprunner_service: Add `observability_configuration` argument configuration block"
+        }
+      ]
+    },
+    "aws_athena_workgroup": {
+      "since": "2.19.0",
+      "firstSeen": "2.19.0",
+      "total": 14,
+      "changes": [
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `configuration.query_results_s3_access_grants_configuration` argument"
+        },
+        {
+          "version": "6.32.0",
+          "date": "2026-02-11",
+          "kind": "bugfix",
+          "text": "resource/aws_athena_workgroup: Allows unsetting `configuration.result_configuration` or child attributes."
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_athena_workgroup: Fix error when removing `configuration.result_configuration.encryption_configuration` argument"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `customer_content_encryption_configuration` argument"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `enable_minimum_encryption_configuration` argument"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `monitoring_configuration` argument"
+        },
+        {
+          "version": "6.25.0",
+          "date": "2025-12-04",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `configuration.managed_query_results_configuration` block"
+        },
+        {
+          "version": "6.7.0",
+          "date": "2025-07-31",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `configuration.identity_center_configuration` argument"
+        },
+        {
+          "version": "4.49.0",
+          "date": "2023-01-05",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `configuration.execution_role` argument"
+        },
+        {
+          "version": "4.7.0",
+          "date": "2022-03-24",
+          "kind": "enhancement",
+          "text": "resource/aws_athena_workgroup: Add `acl_configuration` and `expected_bucket_owner` arguments to the `configuration.result_configuration` block"
+        }
+      ]
+    },
+    "aws_autoscaling_group": {
+      "firstSeen": "0.1.3",
+      "total": 85,
+      "changes": [
+        {
+          "version": "6.67.0",
+          "date": "2026-09-30",
+          "kind": "bugfix",
+          "text": "resource/aws_autoscaling_group: Fix `interface conversion: interface {} is nil, not map[string]interface {}` panics when `capacity_reservation_target` is empty"
+        },
+        {
+          "version": "6.57.1",
+          "date": "2026-07-29",
+          "kind": "enhancement",
+          "text": "resource/aws_autoscaling_group: Add `reservations-then-balanced` valid value for `availability_zone_distribution.capacity_distribution_strategy`"
+        },
+        {
+          "version": "6.56.0",
+          "date": "2026-07-22",
+          "kind": "enhancement",
+          "text": "resource/aws_autoscaling_group: Add `instance_lifecycle_policy` configuration block"
+        },
+        {
+          "version": "6.41.0",
+          "date": "2026-04-15",
+          "kind": "enhancement",
+          "text": "resource/aws_autoscaling_group: Add Resource Identity support"
+        },
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "bugfix",
+          "text": "resource/aws_autoscaling_group: Fix `couldn't find resource (21 retries)` errors updating `load_balancers`, `target_group_arns`, and `traffic_source`"
+        },
+        {
+          "version": "6.32.1",
+          "date": "2026-02-13",
+          "kind": "bugfix",
+          "text": "resource/aws_autoscaling_group: Fix `couldn't find resource` error during creation when waiting for capacity to be satisfied"
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "enhancement",
+          "text": "resource/aws_autoscaling_group: Add `capacity_reservation_specification` argument"
+        },
+        {
+          "version": "5.82.1",
+          "date": "2024-12-19",
+          "kind": "enhancement",
+          "text": "resource/aws_autoscaling_group: Add `availability_zone_distribution` argument"
+        },
+        {
+          "version": "5.76.0",
+          "date": "2024-11-14",
+          "kind": "bugfix",
+          "text": "resource/aws_autoscaling_group: Handle eventual consistency issues that occur when using a `launch_template` that is updated causing `ValidationError: You must use a valid fully-formed launch template.`"
+        },
+        {
+          "version": "5.55.0",
+          "date": "2024-06-20",
+          "kind": "enhancement",
+          "text": "resource/aws_autoscaling_group: Add `mixed_instances_policy.launch_template.override.instance_requirements.max_spot_price_as_percentage_of_optimal_on_demand_price` argument"
+        }
+      ]
+    },
+    "aws_backup_vault": {
+      "since": "1.58.0",
+      "firstSeen": "1.58.0",
+      "total": 7,
+      "changes": [
+        {
+          "version": "6.59.0",
+          "date": "2026-08-12",
+          "kind": "enhancement",
+          "text": "resource/aws_backup_vault: Add resource identity support"
+        },
+        {
+          "version": "5.71.0",
+          "date": "2024-10-11",
+          "kind": "bugfix",
+          "text": "resource/aws_backup_vault: Fix `empty result` errors reading vaults in certain Regions"
+        },
+        {
+          "version": "4.26.0",
+          "date": "2022-08-12",
+          "kind": "enhancement",
+          "text": "resource/aws_backup_vault: Add `force_destroy` argument"
+        },
+        {
+          "version": "2.54.0",
+          "date": "2020-03-19",
+          "kind": "bugfix",
+          "text": "resource/aws_backup_vault: Remove resource from Terraform state when deleted outside Terraform"
+        },
+        {
+          "version": "2.16.0",
+          "date": "2019-06-20",
+          "kind": "enhancement",
+          "text": "resource/aws_backup_vault: Support resource import"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2019-03-15",
+          "kind": "enhancement",
+          "text": "resource/aws_backup_vault: Support `tags` updates"
+        },
+        {
+          "version": "1.58.0",
+          "date": "2019-02-08",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_batch_job_queue": {
+      "since": "1.1.0",
+      "firstSeen": "1.1.0",
+      "total": 17,
+      "changes": [
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_batch_job_queue: Remove deprecated parameter `compute_environments` in place of `compute_environment_order`"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "bugfix",
+          "text": "resource/aws_batch_job_queue: Fixes error in schema migration function."
+        },
+        {
+          "version": "5.63.1",
+          "date": "2024-08-20",
+          "kind": "enhancement",
+          "text": "resource/aws_batch_job_queue: Add `job_state_time_limit_action` argument"
+        },
+        {
+          "version": "5.40.0",
+          "date": "2024-03-07",
+          "kind": "enhancement",
+          "text": "resource/aws_batch_job_queue: added parameter `compute_environment_order` which conflicts with `compute_environments` but aligns with AWS API. `compute_environments` has been deprecated."
+        },
+        {
+          "version": "5.19.0",
+          "date": "2023-09-29",
+          "kind": "bugfix",
+          "text": "resource/aws_batch_job_queue: Correctly validates elements of `compute_environments` as ARNs"
+        },
+        {
+          "version": "3.71.0",
+          "date": "2022-01-06",
+          "kind": "enhancement",
+          "text": "resource/aws_batch_job_queue: Add `scheduling_policy_arn` attribute"
+        },
+        {
+          "version": "3.65.0",
+          "date": "2021-11-11",
+          "kind": "enhancement",
+          "text": "resource/aws_batch_job_queue: Remove limit of 3 items from the `compute_environments` argument"
+        },
+        {
+          "version": "3.38.0",
+          "date": "2021-04-30",
+          "kind": "bugfix",
+          "text": "resource/aws_batch_job_queue: Recreate batch job queue if the `name` changes"
+        },
+        {
+          "version": "3.10.0",
+          "date": "2020-10-09",
+          "kind": "other",
+          "text": "resource/aws_batch_job_queue: Add `tags` argument"
+        },
+        {
+          "version": "2.60.0",
+          "date": "2020-05-01",
+          "kind": "bugfix",
+          "text": "resource/aws_batch_job_queue: Prevent panic when `ComputeEnvironmentOrder` is updated outside Terraform"
+        }
+      ]
+    },
+    "aws_bedrock_guardrail": {
+      "since": "5.63.0",
+      "firstSeen": "5.63.0",
+      "total": 11,
+      "changes": [
+        {
+          "version": "6.55.0",
+          "date": "2026-07-15",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrock_guardrail: Add `updated_at` attribute"
+        },
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrock_guardrail: Prevents \"inconsistent result\" error when adding `content_policy_config` block."
+        },
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrock_guardrail: Prevents \"inconsistent result\" error when adding `topic_policy_config` block."
+        },
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrock_guardrail: Prevents \"inconsistent result\" error with multiple `content_policy_config.filters_config.input_modalities` values."
+        },
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrock_guardrail: Prevents \"inconsistent result\" error with multiple `content_policy_config.filters_config.output_modalities` values."
+        },
+        {
+          "version": "6.42.0",
+          "date": "2026-04-22",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrock_guardrail: Update maximum length of `topic_policy_config.topics_config.definition` from 200 to 1000 to support standard tier."
+        },
+        {
+          "version": "6.22.0",
+          "date": "2025-11-20",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrock_guardrail: Add `input_action`, `input_enabled`, `input_modalities`, `output_action`, `output_enabled`, and `output_modalities` arguments to the `content_policy_config.filters_config` block"
+        },
+        {
+          "version": "6.13.0",
+          "date": "2025-09-11",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrock_guardrail: Add `input_action`, `output_action`, `input_enabled`, and `output_enabled` arguments to `word_policy_config.managed_word_lists_config` and `word_policy_config.words_config` configuration blocks"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrock_guardrail: Add `input_action`, `output_action`, `input_enabled`, and `output_enabled` attributes to `sensitive_information_policy_config.pii_entities_config` and `sensitive_information_policy_config.regexes_config` configuration blocks"
+        },
+        {
+          "version": "5.78.0",
+          "date": "2024-11-26",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrock_guardrail: Fix perpetual diff if multiple `content_policy_config.filters_config`s are specified."
+        }
+      ]
+    },
+    "aws_cloudfront_distribution": {
+      "firstSeen": "0.1.2",
+      "total": 72,
+      "changes": [
+        {
+          "version": "6.75.0",
+          "date": "2026-12-03",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudfront_distribution: Fix `hosted_zone_id` in the AWS European Sovereign Cloud (aws-eusc) partition"
+        },
+        {
+          "version": "6.51.0",
+          "date": "2026-06-17",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudfront_distribution: Add `origin.custom_origin_config.origin_mtls_config` argument"
+        },
+        {
+          "version": "6.46.0",
+          "date": "2026-05-20",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudfront_distribution: Add `cache_tag_config` configuration block"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudfront_distribution: Fix `runtime error: invalid memory address or nil pointer dereference` panic when mistakenly importing a multi-tenant distribution"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudfront_distribution: Prevent mistakenly importing a multi-tenant distribution"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudfront_distribution: Add `connection_function_association` and `viewer_mtls_config` arguments"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudfront_distribution: Add `owner_account_id` argument to `vpc_origin_config` for cross-account VPC origin support"
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-11-06",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudfront_distribution: Add `logging_v1_enabled` attribute"
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-11-06",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudfront_distribution: Change `logging_config.bucket` argument from `Required` to `Optional`"
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-11-06",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudfront_distribution: Fix inability to configure `logging_config.include_cookies` argument while keeping V1 logging disabled"
+        }
+      ]
+    },
+    "aws_cloudtrail": {
+      "firstSeen": "0.1.4",
+      "total": 23,
+      "changes": [
+        {
+          "version": "6.72.0",
+          "date": "2026-11-04",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudtrail: Add `recursive_logging` argument"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudtrail: Support `errorCode`, `eventType`, `sessionCredentialFromConsole`, and `vpcEndpointId` as valid values for `advanced_event_selector.field_selector.field`"
+        },
+        {
+          "version": "5.86.1",
+          "date": "2025-02-11",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudtrail: Fix regression issue where `sns_topic_name` shows perpectual diff when an ARN of a SNS topic from a different region is specified"
+        },
+        {
+          "version": "5.85.0",
+          "date": "2025-02-03",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudtrail : Add `sns_topic_arn` attribute"
+        },
+        {
+          "version": "5.84.0",
+          "date": "2025-01-16",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudtrail: Add `userIdentity.arn` to advanced_event_selector.field_selector"
+        },
+        {
+          "version": "5.25.0",
+          "date": "2023-11-10",
+          "kind": "note",
+          "text": "resource/aws_cloudtrail: The resource's import ID has changed from `name` to `arn`"
+        },
+        {
+          "version": "5.25.0",
+          "date": "2023-11-10",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudtrail: Change the `id` attribute from the trail's name to its ARN to support organization trails"
+        },
+        {
+          "version": "3.69.0",
+          "date": "2021-12-09",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudtrail: Add plan time validations for `cloud_watch_logs_group_arn`, `cloud_watch_logs_role_arn`, `name`, `s3_key_prefix`."
+        },
+        {
+          "version": "3.67.0",
+          "date": "2021-11-25",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudtrail: Add `exclude_management_event_sources` argument"
+        },
+        {
+          "version": "3.59.0",
+          "date": "2021-09-16",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudtrail: Add `advanced_event_selector` argument"
+        }
+      ]
+    },
+    "aws_cloudwatch_event_bus": {
+      "since": "3.12.0",
+      "firstSeen": "3.12.0",
+      "total": 10,
+      "changes": [
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_event_bus: Add Resource Identity support"
+        },
+        {
+          "version": "6.6.0",
+          "date": "2025-07-28",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_event_bus: Add `log_config` argument"
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_event_bus: Add `dead_letter_config` argument"
+        },
+        {
+          "version": "5.75.1",
+          "date": "2024-11-11",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_event_bus: Add `description` argument"
+        },
+        {
+          "version": "5.60.0",
+          "date": "2024-07-25",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_event_bus: Add `kms_key_identifier` argument"
+        },
+        {
+          "version": "4.20.0",
+          "date": "2022-06-23",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_event_bus: Prevent ISO-partition tagging precautions from eating legit errors"
+        },
+        {
+          "version": "3.74.0",
+          "date": "2022-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_event_bus: Further refine tag error handling for ISO regions"
+        },
+        {
+          "version": "3.72.0",
+          "date": "2022-01-13",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_event_bus: Attempt `tags`-on-create, fallback to tag after create, and allow some `tags` errors to be non-fatal to support non-standard AWS partitions (i.e., ISO)"
+        },
+        {
+          "version": "3.39.0",
+          "date": "2021-05-06",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_event_bus: Support partner event bus creation"
+        },
+        {
+          "version": "3.12.0",
+          "date": "2020-10-22",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_cloudwatch_log_group": {
+      "firstSeen": "1.1.0",
+      "total": 18,
+      "changes": [
+        {
+          "version": "6.25.0",
+          "date": "2025-12-04",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_log_group: Add `deletion_protection_enabled` argument"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_log_group: Add resource identity support"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_log_group: Support `DELIVERY` as a valid value for `log_group_class`"
+        },
+        {
+          "version": "5.100.0",
+          "date": "2025-06-12",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_log_group: Fix to return the first matched group name during the read operation. This fixes a regression introduced in v5.83.0"
+        },
+        {
+          "version": "5.53.0",
+          "date": "2024-06-07",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_log_group: Correctly handles tag updates with empty string tags"
+        },
+        {
+          "version": "5.31.0",
+          "date": "2023-12-15",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_log_group: Fix `invalid new value for .skip_destroy: was cty.False, but now null` errors"
+        },
+        {
+          "version": "5.31.0",
+          "date": "2023-12-15",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_log_group: Remove default value (`STANDARD`) for `log_group_class` argument and mark as Computed. This fixes `InvalidParameterException: Only Standard log class is supported` errors in AWS Regions other than AWS Commercial"
+        },
+        {
+          "version": "5.30.0",
+          "date": "2023-12-07",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_log_group: Add `log_group_class` argument"
+        },
+        {
+          "version": "4.55.0",
+          "date": "2023-02-16",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_log_group: Allow `retention_in_days` attribute to accept a three year retention period (1096 days)"
+        },
+        {
+          "version": "4.54.0",
+          "date": "2023-02-09",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_log_group: Fix IAM eventual consistency error when setting a retention policy"
+        }
+      ]
+    },
+    "aws_codebuild_project": {
+      "firstSeen": "0.1.2",
+      "total": 77,
+      "changes": [
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_codebuild_project: Add `host_kernel` argument to the `environment` configuration block"
+        },
+        {
+          "version": "6.27.0",
+          "date": "2025-12-17",
+          "kind": "enhancement",
+          "text": "resource/aws_codebuild_project: Add `cache.cache_namespace` argument"
+        },
+        {
+          "version": "6.16.0",
+          "date": "2025-10-09",
+          "kind": "enhancement",
+          "text": "resource/aws_codebuild_project: Add `auto_retry_limit` argument"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "enhancement",
+          "text": "resource/aws_codebuild_project: Add `environment.docker_server` configuration block"
+        },
+        {
+          "version": "5.91.0",
+          "date": "2025-03-13",
+          "kind": "enhancement",
+          "text": "resource/aws_codebuild_project: Add `secondary_sources.auth` configuration block"
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "bugfix",
+          "text": "resource/aws_codebuild_project: Allow `file_system_locations` to be removed on Update"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "enhancement",
+          "text": "resource/aws_codebuild_project: Add `fleet` attribute in `environment` configuration block"
+        },
+        {
+          "version": "5.59.0",
+          "date": "2024-07-19",
+          "kind": "bugfix",
+          "text": "resource/aws_codebuild_project: Fix unsetting `concurrent_build_limit`"
+        },
+        {
+          "version": "5.54.1",
+          "date": "2024-06-14",
+          "kind": "bugfix",
+          "text": "resource/aws_codebuild_project: Increase maximum values of `build_batch_config.timeout_in_mins` and `build_timeout` from `480` (8 hours) to `2160` (36 hours)"
+        },
+        {
+          "version": "5.46.0",
+          "date": "2024-04-18",
+          "kind": "enhancement",
+          "text": "resource/aws_codebuild_project: Add GitLab and GitLab Self Managed support to the `report_build_status` and `build_status_config` arguments"
+        }
+      ]
+    },
+    "aws_codepipeline": {
+      "firstSeen": "1.7.0",
+      "total": 21,
+      "changes": [
+        {
+          "version": "6.57.1",
+          "date": "2026-07-29",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Add `stage.action.commands` and `stage.action.output_artifacts_for_compute_action` arguments to support Compute action types"
+        },
+        {
+          "version": "6.57.1",
+          "date": "2026-07-29",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: `stage.action.output_artifacts_for_compute_action` and `stage.action.output_artifacts` now conflict"
+        },
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Add resource identity support"
+        },
+        {
+          "version": "5.93.0",
+          "date": "2025-03-27",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Adds `trigger_all` attribute"
+        },
+        {
+          "version": "5.93.0",
+          "date": "2025-03-27",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Removal of `trigger` argument now properly removes custom trigger definitions"
+        },
+        {
+          "version": "5.90.1",
+          "date": "2025-03-10",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Add `stage.before_entry`, `stage.on_success` and `stage.on_failure` configuration blocks"
+        },
+        {
+          "version": "5.59.0",
+          "date": "2024-07-19",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Add `timeout_in_minutes` argument to the `action` configuration block"
+        },
+        {
+          "version": "5.59.0",
+          "date": "2024-07-19",
+          "kind": "bugfix",
+          "text": "resource/aws_codepipeline: Mark `trigger` as Computed"
+        },
+        {
+          "version": "5.39.0",
+          "date": "2024-02-29",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Add `trigger` configuration block"
+        },
+        {
+          "version": "5.38.0",
+          "date": "2024-02-22",
+          "kind": "enhancement",
+          "text": "resource/aws_codepipeline: Add `execution_mode` argument"
+        }
+      ]
+    },
+    "aws_cognito_user_pool": {
+      "since": "1.3.0",
+      "firstSeen": "1.3.0",
+      "total": 55,
+      "changes": [
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "bugfix",
+          "text": "resource/aws_cognito_user_pool: Fixed to accept an empty `email_mfa_configuration` block"
+        },
+        {
+          "version": "6.6.0",
+          "date": "2025-07-28",
+          "kind": "enhancement",
+          "text": "resource/aws_cognito_user_pool: Allow `name` to be updated in-place"
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "enhancement",
+          "text": "resource/aws_cognito_user_pool: Add `email_mfa_configuration` argument"
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "enhancement",
+          "text": "resource/aws_cognito_user_pool: Add `sign_in_policy` and `web_authn_configuration` arguments"
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "enhancement",
+          "text": "resource/aws_cognito_user_pool: Add `user_pool_tier` argument"
+        },
+        {
+          "version": "5.77.0",
+          "date": "2024-11-21",
+          "kind": "bugfix",
+          "text": "resource/aws_cognito_user_pool: Fix crash when hashing nil `schema` element"
+        },
+        {
+          "version": "5.72.1",
+          "date": "2024-10-16",
+          "kind": "bugfix",
+          "text": "resource/aws_cognito_user_pool: Properly handles ignored tags."
+        },
+        {
+          "version": "5.72.0",
+          "date": "2024-10-15",
+          "kind": "bugfix",
+          "text": "resource/aws_cognito_user_pool: Fixes error when `schema` has empty `string_attribute_constraints` or `number_attribute_constraints`"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "bugfix",
+          "text": "resource/aws_cognito_user_pool: Correctly unsets tags."
+        },
+        {
+          "version": "5.65.0",
+          "date": "2024-08-29",
+          "kind": "enhancement",
+          "text": "resource/aws_cognito_user_pool: Add `password_policy.password_history_size` argument"
+        }
+      ]
+    },
+    "aws_comprehend_document_classifier": {
+      "since": "4.35.0",
+      "firstSeen": "4.35.0",
+      "total": 1,
+      "changes": [
+        {
+          "version": "4.35.0",
+          "date": "2022-10-17",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_db_instance": {
+      "firstSeen": "0.1.4",
+      "total": 121,
+      "changes": [
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "enhancement",
+          "text": "resource/aws_db_instance: Add `replicate_source_db_cluster` argument to create a read replica from a Multi-AZ DB cluster"
+        },
+        {
+          "version": "6.71.0",
+          "date": "2026-10-28",
+          "kind": "enhancement",
+          "text": "resource/aws_db_instance: Add `multi_tenant` argument"
+        },
+        {
+          "version": "6.71.0",
+          "date": "2026-10-28",
+          "kind": "bugfix",
+          "text": "resource/aws_db_instance: Fix `db_name` and `username` forcing replacement after an RDS for Oracle CDB instance is converted to the multi-tenant configuration outside of Terraform"
+        },
+        {
+          "version": "6.64.0",
+          "date": "2026-09-09",
+          "kind": "enhancement",
+          "text": "resource/aws_db_instance: Add `warning_event_categories` argument. When set, surface a warning diagnostic for each matching RDS event reported during create or update. Requires the `rds:DescribeEvents` IAM permission"
+        },
+        {
+          "version": "6.64.0",
+          "date": "2026-09-09",
+          "kind": "bugfix",
+          "text": "resource/aws_db_instance: Fix error when restoring multi-az SQL Server from snapshot."
+        },
+        {
+          "version": "6.62.0",
+          "date": "2026-08-26",
+          "kind": "note",
+          "text": "resource/aws_db_instance: When `manage_master_user_password` is enabled, the managed secret's automatic rotation can now be disabled using `aws_secretsmanager_secret_rotation` with `rotation_enabled = false`"
+        },
+        {
+          "version": "6.62.0",
+          "date": "2026-08-26",
+          "kind": "enhancement",
+          "text": "resource/aws_db_instance: Add resource identity support"
+        },
+        {
+          "version": "6.26.0",
+          "date": "2025-12-10",
+          "kind": "enhancement",
+          "text": "resource/aws_db_instance: Add `upgrade_rollout_order` attribute"
+        },
+        {
+          "version": "6.22.0",
+          "date": "2025-11-20",
+          "kind": "bugfix",
+          "text": "resource/aws_db_instance: Fix blue/green deployments failing with \"not in available state\" by improving stability and handling `storage-config-upgrade` and `storage-initialization` statuses"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "bugfix",
+          "text": "resource/aws_db_instance: Fixes the behavior when modifying `database_insights_mode` when using custom KMS key"
+        }
+      ]
+    },
+    "aws_dms_replication_instance": {
+      "firstSeen": "0.1.3",
+      "total": 6,
+      "changes": [
+        {
+          "version": "6.5.0",
+          "date": "2025-07-24",
+          "kind": "enhancement",
+          "text": "resource/aws_dms_replication_instance: Add `dns_name_servers` attribute and `kerberos_authentication_settings` configuration block for Kerberos authentication settings"
+        },
+        {
+          "version": "5.14.0",
+          "date": "2023-08-24",
+          "kind": "enhancement",
+          "text": "resource/aws_dms_replication_instance: Add `network_type` argument"
+        },
+        {
+          "version": "4.64.0",
+          "date": "2023-04-20",
+          "kind": "enhancement",
+          "text": "resource/aws_dms_replication_instance: Increase default timeout for `create`"
+        },
+        {
+          "version": "3.3.0",
+          "date": "2020-08-20",
+          "kind": "other",
+          "text": "resource/aws_dms_replication_instance: Add `allow_major_version_upgrade` argument"
+        },
+        {
+          "version": "1.38.0",
+          "date": "2018-09-26",
+          "kind": "bugfix",
+          "text": "resource/aws_dms_replication_instance: Properly handle `engine_version` updates"
+        },
+        {
+          "version": "0.1.3",
+          "date": "2017-07-25",
+          "kind": "bugfix",
+          "text": "resource/aws_dms_replication_instance: Add modifying as a pending creation state"
+        }
+      ]
+    },
+    "aws_docdb_cluster": {
+      "since": "1.58.0",
+      "firstSeen": "1.58.0",
+      "total": 20,
+      "changes": [
+        {
+          "version": "6.68.0",
+          "date": "2026-10-07",
+          "kind": "breaking",
+          "text": "resource/aws_docdb_cluster: `availability_zones` now validates that at most 3 items are provided at plan time. This is acceptable in a minor version because AWS would always reject requests with more than 3 availability zones at apply time."
+        },
+        {
+          "version": "6.68.0",
+          "date": "2026-10-07",
+          "kind": "enhancement",
+          "text": "resource/aws_docdb_cluster: Add validation that `availability_zones` contains at most 3 items, failing at plan time instead of forcing a destructive replacement"
+        },
+        {
+          "version": "6.33.0",
+          "date": "2026-02-18",
+          "kind": "bugfix",
+          "text": "resource/aws_docdb_cluster: Allow adding and modifying `serverless_v2_scaling_configuration` without forcing cluster replacement"
+        },
+        {
+          "version": "6.23.0",
+          "date": "2025-11-26",
+          "kind": "enhancement",
+          "text": "resource/aws_docdb_cluster: Add `network_type` argument"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_docdb_cluster: Add `serverless_v2_scaling_configuration` argument in support of Amazon DocumentDB serverless"
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "enhancement",
+          "text": "resource/aws_docdb_cluster: Add `manage_master_user_password` argument and `master_user_secret` attribute"
+        },
+        {
+          "version": "5.89.0",
+          "date": "2025-02-27",
+          "kind": "enhancement",
+          "text": "resource/aws_docdb_cluster: Add `RequiredWith` validation `master_password_wo` and `master_password_wo_version`. Remove `PreferWriteOnlyAttribute` validation"
+        },
+        {
+          "version": "5.88.0",
+          "date": "2025-02-20",
+          "kind": "enhancement",
+          "text": "resource/aws_docdb_cluster: Add `master_password_wo` write-only attribute"
+        },
+        {
+          "version": "5.74.0",
+          "date": "2024-10-31",
+          "kind": "bugfix",
+          "text": "resource/aws_docdb_cluster: Use `master_password` on resource Create when `snapshot_identifier` is configured"
+        },
+        {
+          "version": "5.55.0",
+          "date": "2024-06-20",
+          "kind": "enhancement",
+          "text": "resource/aws_docdb_cluster: Add `restore_to_point_in_time` argument"
+        }
+      ]
+    },
+    "aws_dx_connection": {
+      "since": "1.3.0",
+      "firstSeen": "1.3.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "6.71.0",
+          "date": "2026-10-28",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add configurable `update` timeout. Defaults to the previously hard-coded value of `10m`."
+        },
+        {
+          "version": "6.63.0",
+          "date": "2026-09-03",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add `prefix_pool_size_ipv4`, `prefix_pool_size_ipv6`, `prefix_pool_unallocated_count_ipv4`, and `prefix_pool_unallocated_count_ipv6` attributes"
+        },
+        {
+          "version": "6.63.0",
+          "date": "2026-09-03",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add `rate_limiter_status` attribute"
+        },
+        {
+          "version": "6.58.0",
+          "date": "2026-08-05",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add `state` attribute"
+        },
+        {
+          "version": "5.89.0",
+          "date": "2025-02-27",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add `25Gbps` and `400Gbps` as supported `bandwidth` values"
+        },
+        {
+          "version": "5.2.0",
+          "date": "2023-06-09",
+          "kind": "bugfix",
+          "text": "resource/aws_dx_connection: Convert `vlan_id` from `TypeString` to `TypeInt` in Terraform state for existing resources. This fixes a regression introduced in v5.1.0 causing `a number is required` errors"
+        },
+        {
+          "version": "5.1.0",
+          "date": "2023-06-01",
+          "kind": "bugfix",
+          "text": "resource/aws_dx_connection: Fix the `vlan_id` being returned as null"
+        },
+        {
+          "version": "4.63.0",
+          "date": "2023-04-14",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add `partner_name` attribute"
+        },
+        {
+          "version": "4.48.0",
+          "date": "2022-12-19",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add `encryption_mode` and `request_macsec` arguments and `macsec_capable` and `port_encryption_status` attributes in support of MACsec"
+        },
+        {
+          "version": "4.48.0",
+          "date": "2022-12-19",
+          "kind": "enhancement",
+          "text": "resource/aws_dx_connection: Add `skip_destroy` argument"
+        }
+      ]
+    },
+    "aws_dynamodb_table": {
+      "firstSeen": "1.3.0",
+      "total": 92,
+      "changes": [
+        {
+          "version": "6.57.1",
+          "date": "2026-07-29",
+          "kind": "bugfix",
+          "text": "resource/aws_dynamodb_table: No longer replace resource when decreasing `warm_throughput` values"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "bugfix",
+          "text": "resource/aws_dynamodb_table: Ensure diffs are shown for GSI hash key type changes"
+        },
+        {
+          "version": "6.41.0",
+          "date": "2026-04-15",
+          "kind": "enhancement",
+          "text": "resource/aws_dynamodb_table: Add Resource Identity support"
+        },
+        {
+          "version": "6.41.0",
+          "date": "2026-04-15",
+          "kind": "bugfix",
+          "text": "resource/aws_dynamodb_table: Prevents validation error when global secondary index `range_key` is set to empty string"
+        },
+        {
+          "version": "6.39.0",
+          "date": "2026-04-01",
+          "kind": "bugfix",
+          "text": "resource/aws_dynamodb_table: Fix `Error: waiting for creation AWS DynamoDB Table (xxxxx): couldn't find resource` in highly active accounts by restoring `5s` delay before polling for table status. This fixes a regression introduced in v6.28.0."
+        },
+        {
+          "version": "6.38.0",
+          "date": "2026-03-25",
+          "kind": "enhancement",
+          "text": "resource/aws_dynamodb_table: Add `restore_backup_arn` argument"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_dynamodb_table: Fix GSI removal with `key_schema` syntax deleting all GSIs"
+        },
+        {
+          "version": "6.32.1",
+          "date": "2026-02-13",
+          "kind": "bugfix",
+          "text": "resource/aws_dynamodb_table: Fix perpetual diff when using `key_schema` with a single range key on a global secondary index"
+        },
+        {
+          "version": "6.30.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_dynamodb_table: Fix panic when `global_secondary_index` or `global_secondary_index.key_schema` are `dynamic`"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "enhancement",
+          "text": "resource/aws_dynamodb_table: Add support for multi-attribute keys in global secondary indexes. Introduces hash_keys and range_keys to the gsi block and makes hash_key optional for backwards compatibility."
+        }
+      ]
+    },
+    "aws_ebs_volume": {
+      "firstSeen": "0.1.2",
+      "total": 17,
+      "changes": [
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "enhancement",
+          "text": "resource/aws_ebs_volume: Update `throughput` maximum validation from 1000 to 2000 MiB/s for gp3 volumes"
+        },
+        {
+          "version": "6.7.0",
+          "date": "2025-07-31",
+          "kind": "enhancement",
+          "text": "resource/aws_ebs_volume: Add `volume_initialization_rate` argument"
+        },
+        {
+          "version": "5.92.0",
+          "date": "2025-03-20",
+          "kind": "enhancement",
+          "text": "resource/aws_ebs_volume: Add `create_time` attribute"
+        },
+        {
+          "version": "4.18.0",
+          "date": "2022-06-10",
+          "kind": "enhancement",
+          "text": "resource/aws_ebs_volume: Add `final_snapshot` argument"
+        },
+        {
+          "version": "4.17.0",
+          "date": "2022-06-03",
+          "kind": "bugfix",
+          "text": "resource/aws_ebs_volume: Fix to preserve `iops` when changing EBS volume type (`io1`, `io2`, `gp3`)"
+        },
+        {
+          "version": "4.14.0",
+          "date": "2022-05-13",
+          "kind": "enhancement",
+          "text": "resource/aws_ebs_volume: Add support for `multi_attach_enabled` with `io2` volumes"
+        },
+        {
+          "version": "4.14.0",
+          "date": "2022-05-13",
+          "kind": "bugfix",
+          "text": "resource/aws_ebs_volume: Add configurable timeouts"
+        },
+        {
+          "version": "3.29.0",
+          "date": "2021-02-19",
+          "kind": "bugfix",
+          "text": "resource/aws_ebs_volume: Only specify throughput on update for `gp3` volumes"
+        },
+        {
+          "version": "3.26.0",
+          "date": "2021-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_ebs_volume: Allow both `size` and `snapshot_id` attributes to be specified"
+        },
+        {
+          "version": "3.25.0",
+          "date": "2021-01-22",
+          "kind": "other",
+          "text": "resource/aws_ebs_volume: Add `throughput` argument"
+        }
+      ]
+    },
+    "aws_ec2_transit_gateway": {
+      "since": "1.49.0",
+      "firstSeen": "1.49.0",
+      "total": 11,
+      "changes": [
+        {
+          "version": "6.26.0",
+          "date": "2025-12-10",
+          "kind": "bugfix",
+          "text": "resource/aws_ec2_transit_gateway: Fix potential crash when setting `encryption_support`. This addresses a regression introduced in v6.25.0."
+        },
+        {
+          "version": "6.25.0",
+          "date": "2025-12-04",
+          "kind": "enhancement",
+          "text": "resource/aws_ec2_transit_gateway: Add `encryption_support` argument"
+        },
+        {
+          "version": "5.69.0",
+          "date": "2024-09-26",
+          "kind": "enhancement",
+          "text": "resource/aws_ec2_transit_gateway: Add `security_group_referencing_support` argument"
+        },
+        {
+          "version": "4.37.0",
+          "date": "2022-10-27",
+          "kind": "enhancement",
+          "text": "resource/aws_ec2_transit_gateway: Add support to modify `amazon_side_asn` argument"
+        },
+        {
+          "version": "4.22.0",
+          "date": "2022-07-08",
+          "kind": "bugfix",
+          "text": "resource/aws_ec2_transit_gateway: Fix MaxItems and subnet size validation in `transit_gateway_cidr_blocks`"
+        },
+        {
+          "version": "4.4.0",
+          "date": "2022-03-04",
+          "kind": "enhancement",
+          "text": "resource/aws_ec2_transit_gateway: Add custom `timeouts` block"
+        },
+        {
+          "version": "4.4.0",
+          "date": "2022-03-04",
+          "kind": "enhancement",
+          "text": "resource/aws_ec2_transit_gateway: Add `transit_gateway_cidr_blocks` argument"
+        },
+        {
+          "version": "4.3.0",
+          "date": "2022-02-28",
+          "kind": "enhancement",
+          "text": "resource/aws_ec2_transit_gateway: Add `multicast_support` argument"
+        },
+        {
+          "version": "3.15.0",
+          "date": "2020-11-12",
+          "kind": "other",
+          "text": "resource/aws_ec2_transit_gateway: Support in-place updates for most arguments"
+        },
+        {
+          "version": "2.12.0",
+          "date": "2019-05-24",
+          "kind": "enhancement",
+          "text": "resource/aws_ec2_transit_gateway: Handle deletion of transit gateways with DirectConnect Attachments"
+        }
+      ]
+    },
+    "aws_ecr_repository": {
+      "firstSeen": "1.35.0",
+      "total": 19,
+      "changes": [
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "enhancement",
+          "text": "resource/aws_ecr_repository: Add resource identity support"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_ecr_repository: Add `image_tag_mutability_exclusion_filter` argument"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_ecr_repository: Support `IMMUTABLE_WITH_EXCLUSION` and `MUTABLE_WITH_EXCLUSION` as valid values for `image_tag_mutability`"
+        },
+        {
+          "version": "4.59.0",
+          "date": "2023-03-16",
+          "kind": "bugfix",
+          "text": "resource/aws_ecr_repository: Fix unhandled errors and nil output on read"
+        },
+        {
+          "version": "4.22.0",
+          "date": "2022-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_ecr_repository: Add `force_delete` parameter."
+        },
+        {
+          "version": "4.20.0",
+          "date": "2022-06-23",
+          "kind": "bugfix",
+          "text": "resource/aws_ecr_repository: Prevent ISO-partition tagging precautions from eating legit errors"
+        },
+        {
+          "version": "3.74.0",
+          "date": "2022-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_ecr_repository: Further refine tag error handling in ISO partitions"
+        },
+        {
+          "version": "3.72.0",
+          "date": "2022-01-13",
+          "kind": "enhancement",
+          "text": "resource/aws_ecr_repository: Attempt `tags`-on-create, fallback to tag after create, and allow some `tags` errors to be non-fatal to support non-standard AWS partitions (i.e., ISO)"
+        },
+        {
+          "version": "3.36.0",
+          "date": "2021-04-09",
+          "kind": "bugfix",
+          "text": "resource/aws_ecr_repository: Handle read-after-create eventual consistency"
+        },
+        {
+          "version": "3.2.0",
+          "date": "2020-08-14",
+          "kind": "other",
+          "text": "resource/aws_ecr_repository: Prevent panic with missing `EncryptionConfiguration` attribute in API response"
+        }
+      ]
+    },
+    "aws_ecs_cluster": {
+      "firstSeen": "1.6.0",
+      "total": 28,
+      "changes": [
+        {
+          "version": "6.62.0",
+          "date": "2026-08-26",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_cluster: Add resource identity support"
+        },
+        {
+          "version": "5.69.0",
+          "date": "2024-09-26",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_cluster: Fix validation error with `name` attribute."
+        },
+        {
+          "version": "5.59.0",
+          "date": "2024-07-19",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_cluster: Add `configuration.managed_storage_configuration` argument"
+        },
+        {
+          "version": "5.41.0",
+          "date": "2024-03-14",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_cluster: Add default value (`DEFAULT`) for `configuration.execute_command_configuration.logging`"
+        },
+        {
+          "version": "5.41.0",
+          "date": "2024-03-14",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_cluster: Fix `panic: interface conversion: interface {} is nil, not map[string]interface {}` when `configuration`, `configuration.execute_command_configuration`, or `configuration.execute_command_configuration.log_configuration` are empty"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "breaking",
+          "text": "resource/aws_ecs_cluster: The `capacity_providers` and `default_capacity_provider_strategy` attributes have been removed"
+        },
+        {
+          "version": "4.43.0",
+          "date": "2022-11-29",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_cluster: Add `service_connect_defaults` argument"
+        },
+        {
+          "version": "4.20.0",
+          "date": "2022-06-23",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_cluster: Prevent ISO-partition tagging precautions from eating legit errors"
+        },
+        {
+          "version": "4.3.0",
+          "date": "2022-02-28",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_cluster: Fix bug preventing describing clusters in ISO regions"
+        },
+        {
+          "version": "4.0.0",
+          "date": "2022-02-10",
+          "kind": "note",
+          "text": "resource/aws_ecs_cluster: The `capacity_providers` and `default_capacity_provider_strategy` arguments have been deprecated. Use the `aws_ecs_cluster_capacity_providers` resource instead."
+        }
+      ]
+    },
+    "aws_ecs_service": {
+      "firstSeen": "0.1.3",
+      "total": 111,
+      "changes": [
+        {
+          "version": "6.66.0",
+          "date": "2026-09-21",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_service: Add `target_type` and `timeout_configuration` arguments to the `lifecycle_hook` configuration block to support ECS `PAUSE` deployment hooks. `hook_target_arn` and `role_arn` are now Optional (still required for `AWS_LAMBDA` hooks)."
+        },
+        {
+          "version": "6.58.0",
+          "date": "2026-08-05",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_service: Fix `sigint_rollback` falsely rolling back healthy deployments during `wait_for_steady_state`"
+        },
+        {
+          "version": "6.58.0",
+          "date": "2026-08-05",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_service: Prevent non-EBS deployment volume configurations from being written to state"
+        },
+        {
+          "version": "6.42.0",
+          "date": "2026-04-22",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_service: Excludes Express-Mode Services from listing."
+        },
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_service: Add `service_connect_configuration.access_log_configuration` argument"
+        },
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_service: Add resource identity support"
+        },
+        {
+          "version": "6.21.0",
+          "date": "2025-11-13",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_service: Add support for `LINEAR` and `CANARY` deployment strategies with `deployment_configuration.linear_configuration` and `deployment_configuration.canary_configuration` blocks"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "breaking",
+          "text": "resource/aws_ecs_service: Fix behavior when updating `capacity_provider_strategy` to avoid ECS service recreation after recent AWS changes"
+        },
+        {
+          "version": "6.14.0",
+          "date": "2025-09-18",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_service: Add `deployment_configuration.lifecycle_hook.hook_details` argument"
+        },
+        {
+          "version": "6.12.0",
+          "date": "2025-09-04",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_service: Remove Terraform default for `availability_zone_rebalancing` and change the attribute to Optional and Computed. This allow ECS to default to `ENABLED` for new resources compatible with *AvailabilityZoneRebalancing* and maintain an existing service's `av…"
+        }
+      ]
+    },
+    "aws_ecs_task_definition": {
+      "firstSeen": "1.3.0",
+      "total": 49,
+      "changes": [
+        {
+          "version": "6.41.0",
+          "date": "2026-04-15",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_task_definition: Add `volume.s3files_volume_configuration` argument"
+        },
+        {
+          "version": "6.33.0",
+          "date": "2026-02-18",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_task_definition: Add resource identity support"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_ecs_task_definition: Remove `inference_accelerator` attribute. Amazon Elastic Inference reached end of life on April, 2024."
+        },
+        {
+          "version": "5.85.0",
+          "date": "2025-02-03",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_task_definition: Add `enable_fault_injection` argument"
+        },
+        {
+          "version": "5.84.0",
+          "date": "2025-01-16",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_task_definition: Correctly detect differences in `volume.configure_at_launch` and `volume.docker_volume_configuration`"
+        },
+        {
+          "version": "5.77.0",
+          "date": "2024-11-21",
+          "kind": "enhancement",
+          "text": "resource/aws_ecs_task_definition: Add `versionConsistency` argument to `container_definitions`"
+        },
+        {
+          "version": "5.63.0",
+          "date": "2024-08-15",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_task_definition: Fix perpetual `container_definitions` diffs on `healthCheck`'s default values"
+        },
+        {
+          "version": "5.63.0",
+          "date": "2024-08-15",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_task_definition: Prevent lowercasing of the first character of JSON keys in `container_definitions.dockerLabels`"
+        },
+        {
+          "version": "5.63.0",
+          "date": "2024-08-15",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_task_definition: Remove `null`s from `container_definition` array fields"
+        },
+        {
+          "version": "5.61.0",
+          "date": "2024-08-01",
+          "kind": "bugfix",
+          "text": "resource/aws_ecs_task_definition: Ensure that JSON keys in `container_definitions` start with a lowercase letter"
+        }
+      ]
+    },
+    "aws_efs_file_system": {
+      "firstSeen": "1.0.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "6.75.0",
+          "date": "2026-12-03",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: List tags with `ListTagsForResource` instead of the deprecated `DescribeTags` API. Requires the `elasticfilesystem:ListTagsForResource` IAM permission"
+        },
+        {
+          "version": "6.73.0",
+          "date": "2026-11-11",
+          "kind": "note",
+          "text": "resource/aws_efs_file_system: Until AWS roll out the service change supporting the new default encryption setting, changing `encrypted = true` to `encrypted = false` will seem to have succeeded without modifying anything on the AWS side. In this scenario you will need to manuall…"
+        },
+        {
+          "version": "6.73.0",
+          "date": "2026-11-11",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: Support new default of `encrypted = true` for new file systems. `kms_key_id` no longer requires `encrypted` to be set explicitly to `true`, and setting `encrypted = false` no longer forces resource replacement"
+        },
+        {
+          "version": "6.66.0",
+          "date": "2026-09-21",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: Add Resource Identity support"
+        },
+        {
+          "version": "5.35.0",
+          "date": "2024-02-02",
+          "kind": "bugfix",
+          "text": "resource/aws_efs_file_system: Increase `lifecycle_policy` maximum item limit to 3"
+        },
+        {
+          "version": "5.32.0",
+          "date": "2024-01-11",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: Add `lifecycle_policy.transition_to_archive` argument"
+        },
+        {
+          "version": "5.32.0",
+          "date": "2024-01-11",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: Add `protection` configuration block"
+        },
+        {
+          "version": "5.15.0",
+          "date": "2023-08-31",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: Add `name` attribute"
+        },
+        {
+          "version": "4.42.0",
+          "date": "2022-11-28",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: Add support for `AFTER_1_DAY` `lifecycle_policy.transition_to_ia` argument"
+        },
+        {
+          "version": "4.42.0",
+          "date": "2022-11-28",
+          "kind": "enhancement",
+          "text": "resource/aws_efs_file_system: Add support for `elastic` `throughput_mode` argument"
+        }
+      ]
+    },
+    "aws_eks_cluster": {
+      "since": "1.22.0",
+      "firstSeen": "1.22.0",
+      "total": 56,
+      "changes": [
+        {
+          "version": "6.63.0",
+          "date": "2026-09-03",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Add `pod_gc_controller_config` argument to the `kube_controller_manager_config` configuration block"
+        },
+        {
+          "version": "6.59.0",
+          "date": "2026-08-12",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Add `kube_api_server_config`, `kube_controller_manager_config`, and `kube_scheduler_config` arguments"
+        },
+        {
+          "version": "6.52.0",
+          "date": "2026-06-24",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Add `control_plane_egress_mode` argument to `vpc_config` block"
+        },
+        {
+          "version": "6.51.0",
+          "date": "2026-06-17",
+          "kind": "note",
+          "text": "resource/aws_eks_cluster: Because we cannot easily test the behavior of `outpost_config`, the changes are best effort and we ask for community help in testing"
+        },
+        {
+          "version": "6.51.0",
+          "date": "2026-06-17",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Add `outpost_config.control_plane_placement.spread_level`, `outpost_config.etcd_instance_type`, and `outpost_config.etcd_placement` arguments"
+        },
+        {
+          "version": "6.51.0",
+          "date": "2026-06-17",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Change `outpost_config.control_plane_placement.group_name` to Optional"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Add CGNAT IP address ranges as valid private range"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Make `remote_node_networks` field in `remote_network_config` optional"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_cluster: Remove conflict between `outpost_config` and `remote_network_config`"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "bugfix",
+          "text": "resource/aws_eks_cluster: Change `securityGroupIds` logic in `flattenVPCConfigResponse()` for Outpost clusters"
+        }
+      ]
+    },
+    "aws_eks_node_group": {
+      "since": "2.38.0",
+      "firstSeen": "2.38.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "6.56.0",
+          "date": "2026-07-22",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group: Add `warm_pool_config` configuration block"
+        },
+        {
+          "version": "6.42.0",
+          "date": "2026-04-22",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group: Add Resource Identity support"
+        },
+        {
+          "version": "6.26.0",
+          "date": "2025-12-10",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group : Add `update_config.update_strategy` attribute"
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-11-06",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group: Add `max_parallel_nodes_repaired_count`, `max_parallel_nodes_repaired_percentage`, `max_unhealthy_node_threshold_count`, `max_unhealthy_node_threshold_percentage`, and `node_repair_config_overrides` to the `node_repair_config` schema"
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group: Add `node_repair_config` configuration block"
+        },
+        {
+          "version": "5.38.0",
+          "date": "2024-02-22",
+          "kind": "bugfix",
+          "text": "resource/aws_eks_node_group: Fix `cluster_name` plan-time validation, allowing single-character names"
+        },
+        {
+          "version": "4.64.0",
+          "date": "2023-04-20",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group: Add plan time validation to `node_group_name` and `node_group_name_prefix` arguments"
+        },
+        {
+          "version": "4.48.0",
+          "date": "2022-12-19",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group: Add support for `WINDOWS_CORE_2019_x86_64`, `WINDOWS_FULL_2019_x86_64`, `WINDOWS_CORE_2022_x86_64`, and `WINDOWS_FULL_2022_x86_64` `ami_type` values"
+        },
+        {
+          "version": "3.65.0",
+          "date": "2021-11-11",
+          "kind": "bugfix",
+          "text": "resource/aws_eks_node_group: Respect order of configured `instance_types`"
+        },
+        {
+          "version": "3.64.0",
+          "date": "2021-11-04",
+          "kind": "enhancement",
+          "text": "resource/aws_eks_node_group: Support for `BOTTLEROCKET_ARM_64` and `BOTTLEROCKET_x86_64` `ami_type` argument values"
+        }
+      ]
+    },
+    "aws_elastic_beanstalk_application": {
+      "firstSeen": "1.2.0",
+      "total": 7,
+      "changes": [
+        {
+          "version": "4.64.0",
+          "date": "2023-04-20",
+          "kind": "enhancement",
+          "text": "resource/aws_elastic_beanstalk_application: Add plan time validation to `appversion_lifecycle.service_role` and `name` arguments"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2019-08-15",
+          "kind": "bugfix",
+          "text": "resource/aws_elastic_beanstalk_application: Final retries after timeouts reading and deleting beanstalk applications"
+        },
+        {
+          "version": "2.11.0",
+          "date": "2019-05-17",
+          "kind": "enhancement",
+          "text": "resource/aws_elastic_beanstalk_application: Add `tags` argument and `arn` attribute"
+        },
+        {
+          "version": "1.16.0",
+          "date": "2018-04-25",
+          "kind": "enhancement",
+          "text": "resource/aws_elastic_beanstalk_application: Add `appversion_lifecycle` argument"
+        },
+        {
+          "version": "1.8.0",
+          "date": "2018-01-29",
+          "kind": "bugfix",
+          "text": "resource/aws_elastic_beanstalk_application: Prevent crash on reading missing application"
+        },
+        {
+          "version": "1.7.1",
+          "date": "2018-01-19",
+          "kind": "bugfix",
+          "text": "resource/aws_elastic_beanstalk_application: Retry DescribeApplication after creation"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2017-10-31",
+          "kind": "bugfix",
+          "text": "resource/aws_elastic_beanstalk_application: Expose error leading to failed deletion"
+        }
+      ]
+    },
+    "aws_elasticache_cluster": {
+      "firstSeen": "1.1.0",
+      "total": 40,
+      "changes": [
+        {
+          "version": "6.62.0",
+          "date": "2026-08-26",
+          "kind": "bugfix",
+          "text": "resource/aws_elasticache_cluster: Add plan-time validation to reject transit_encryption_enabled for Redis and Valkey engines, which are only supported on aws_elasticache_replication_group"
+        },
+        {
+          "version": "6.45.0",
+          "date": "2026-05-13",
+          "kind": "bugfix",
+          "text": "resource/aws_elasticache_cluster: Fixed by removing valkey as an engine option to keep an alignment with aws sdk CreateCacheCluster"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "bugfix",
+          "text": "resource/aws_elasticache_cluster: Fix `provider produced unexpected value` for `cache_usage_limits` argument."
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_elasticache_cluster: `auto_minor_version_upgrade` now only accepts one of `\"\"` (empty string), `true`, or `false`"
+        },
+        {
+          "version": "5.93.0",
+          "date": "2025-03-27",
+          "kind": "enhancement",
+          "text": "resource/aws_elasticache_cluster: Add configurable timeouts for create, update, and delete operations"
+        },
+        {
+          "version": "5.73.0",
+          "date": "2024-10-24",
+          "kind": "enhancement",
+          "text": "resource/aws_elasticache_cluster: Support `valkey` as valid value for `engine`"
+        },
+        {
+          "version": "5.17.0",
+          "date": "2023-09-14",
+          "kind": "bugfix",
+          "text": "resource/aws_elasticache_cluster: Fix regression for `redis` engine types caused by the new `transit_encryption_enabled` argument"
+        },
+        {
+          "version": "5.16.0",
+          "date": "2023-09-08",
+          "kind": "enhancement",
+          "text": "resource/aws_elasticache_cluster: Add `transit_encryption_enabled` argument, enabling in-transit encryption for Memcached clusters inside a VPC"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "breaking",
+          "text": "resource/aws_elasticache_cluster: With the retirement of EC2-Classic the `security_group_names` attribute has been removed"
+        },
+        {
+          "version": "4.41.0",
+          "date": "2022-11-25",
+          "kind": "enhancement",
+          "text": "resource/aws_elasticache_cluster: Add `ip_discovery` and `network_type` arguments in support of IPv6 clusters"
+        }
+      ]
+    },
+    "aws_fsx_lustre_file_system": {
+      "since": "2.24.0",
+      "firstSeen": "2.24.0",
+      "total": 26,
+      "changes": [
+        {
+          "version": "6.56.0",
+          "date": "2026-07-22",
+          "kind": "bugfix",
+          "text": "resource/aws_fsx_lustre_file_system: Fix perpetual diff in `data_read_cache_configuration.size` when `sizing_mode` is `PROPORTIONAL_TO_THROUGHPUT_CAPACITY` and `size` is not specified"
+        },
+        {
+          "version": "6.44.0",
+          "date": "2026-05-06",
+          "kind": "enhancement",
+          "text": "resource/aws_fsx_lustre_file_system: Support in-place modification of `file_system_type_version`"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_fsx_lustre_file_system: Enforce tag policy compliance for the `fsx:file-system` tag type"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "bugfix",
+          "text": "resource/aws_fsx_lustre_file_system: Fixed to update `metadata_configuration` first to allow simultaneous increase of `metadata_configuration.iops` and `storage_capacity`"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "bugfix",
+          "text": "resource/aws_fsx_lustre_file_system: Fix validation of SSD read cache size for file systems using the Intelligent-Tiering storage class"
+        },
+        {
+          "version": "5.100.0",
+          "date": "2025-06-12",
+          "kind": "enhancement",
+          "text": "resource/aws_fsx_lustre_file_system: Add `data_read_cache_configuration` and `throughput_capacity` arguments in support of the Intelligent-Tiering storage class"
+        },
+        {
+          "version": "5.82.0",
+          "date": "2024-12-19",
+          "kind": "enhancement",
+          "text": "resource/aws_fsx_lustre_file_system: Add `efa_enabled` argument"
+        },
+        {
+          "version": "5.59.0",
+          "date": "2024-07-19",
+          "kind": "enhancement",
+          "text": "resource/aws_fsx_lustre_file_system: Add `final_backup_tags` and `skip_final_backup` arguments"
+        },
+        {
+          "version": "5.53.0",
+          "date": "2024-06-07",
+          "kind": "enhancement",
+          "text": "resource/aws_fsx_lustre_file_system: Add `metadata_configuration` argument"
+        },
+        {
+          "version": "5.32.0",
+          "date": "2024-01-11",
+          "kind": "enhancement",
+          "text": "resource/aws_fsx_lustre_file_system: Allow `per_unit_storage_throughput` to be updated in-place"
+        }
+      ]
+    },
+    "aws_glacier_vault": {
+      "firstSeen": "3.27.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "4.50.0",
+          "date": "2023-01-13",
+          "kind": "bugfix",
+          "text": "resource/aws_glacier_vault: Improve refresh to avoid unnecessary diffs in `access_policy`"
+        },
+        {
+          "version": "3.70.0",
+          "date": "2021-12-16",
+          "kind": "bugfix",
+          "text": "resource/aws_glacier_vault: Fix erroneous diffs in `access_policy` when no changes made or policies are equivalent"
+        },
+        {
+          "version": "3.27.0",
+          "date": "2021-02-05",
+          "kind": "enhancement",
+          "text": "resource/aws_glacier_vault: Add plan-time validation for `notification` configuration block `events` and `sns_topic_arn` arguments"
+        },
+        {
+          "version": "3.27.0",
+          "date": "2021-02-05",
+          "kind": "bugfix",
+          "text": "resource/aws_glacier_vault: Prevent crash with `GetVaultAccessPolicy` API errors"
+        },
+        {
+          "version": "3.27.0",
+          "date": "2021-02-05",
+          "kind": "bugfix",
+          "text": "resource/aws_glacier_vault: Properly remove from state when resource does not exist"
+        }
+      ]
+    },
+    "aws_globalaccelerator_accelerator": {
+      "since": "1.56.0",
+      "firstSeen": "1.56.0",
+      "total": 14,
+      "changes": [
+        {
+          "version": "6.5.0",
+          "date": "2025-07-24",
+          "kind": "enhancement",
+          "text": "resource/aws_globalaccelerator_accelerator: Add resource identity support"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_globalaccelerator_accelerator: The `id` attribute is now computed only"
+        },
+        {
+          "version": "5.84.0",
+          "date": "2025-01-16",
+          "kind": "enhancement",
+          "text": "resource/aws_globalaccelerator_accelerator: Add `arn` attribute"
+        },
+        {
+          "version": "4.61.0",
+          "date": "2023-03-30",
+          "kind": "enhancement",
+          "text": "resource/aws_globalaccelerator_accelerator: Add `dual_stack_dns_name` attribute"
+        },
+        {
+          "version": "4.35.0",
+          "date": "2022-10-17",
+          "kind": "enhancement",
+          "text": "resource/aws_globalaccelerator_accelerator: Add `ip_addresses` argument in support of BYOIP addresses"
+        },
+        {
+          "version": "4.25.0",
+          "date": "2022-08-04",
+          "kind": "enhancement",
+          "text": "resource/aws_globalaccelerator_accelerator: Support `DUAL_STACK` value for `ip_address_type`"
+        },
+        {
+          "version": "3.33.0",
+          "date": "2021-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_globalaccelerator_accelerator: Correct length for `name` attribute validation"
+        },
+        {
+          "version": "3.31.0",
+          "date": "2021-03-04",
+          "kind": "enhancement",
+          "text": "resource/aws_globalaccelerator_accelerator: Add plan time validation to `name`, `flow_logs_s3_bucket` and `flow_logs_s3_prefix` attributes"
+        },
+        {
+          "version": "3.31.0",
+          "date": "2021-03-04",
+          "kind": "bugfix",
+          "text": "resource/aws_globalaccelerator_accelerator: Allow update of flow log attribute for active flow logs"
+        },
+        {
+          "version": "3.24.0",
+          "date": "2021-01-14",
+          "kind": "other",
+          "text": "resource/aws_globalaccelerator_accelerator: Add custom timeouts"
+        }
+      ]
+    },
+    "aws_glue_catalog_database": {
+      "since": "1.7.0",
+      "firstSeen": "1.7.0",
+      "total": 14,
+      "changes": [
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "bugfix",
+          "text": "resource/aws_glue_catalog_database: Fix crash when expanding `create_table_default_permission` with a nil `principal` block"
+        },
+        {
+          "version": "5.37.0",
+          "date": "2024-02-15",
+          "kind": "enhancement",
+          "text": "resource/aws_glue_catalog_database: Add `federated_database` argument"
+        },
+        {
+          "version": "5.32.0",
+          "date": "2024-01-11",
+          "kind": "bugfix",
+          "text": "resource/aws_glue_catalog_database: Properly handle out-of-band resource deletion"
+        },
+        {
+          "version": "5.7.0",
+          "date": "2023-07-07",
+          "kind": "enhancement",
+          "text": "resource/aws_glue_catalog_database: Add `target_database.region` argument"
+        },
+        {
+          "version": "4.66.0",
+          "date": "2023-05-04",
+          "kind": "enhancement",
+          "text": "resource/aws_glue_catalog_database: Add tagging support"
+        },
+        {
+          "version": "4.1.0",
+          "date": "2022-02-15",
+          "kind": "enhancement",
+          "text": "resource/aws_glue_catalog_database: Add support `create_table_default_permission` argument"
+        },
+        {
+          "version": "3.47.0",
+          "date": "2021-06-24",
+          "kind": "bugfix",
+          "text": "resource/aws_glue_catalog_database: Set `location_uri` as compute to prevent drift when `target_table` has `location_uri` set."
+        },
+        {
+          "version": "3.41.0",
+          "date": "2021-05-19",
+          "kind": "enhancement",
+          "text": "resource/aws_glue_catalog_database: Add `target_database` argument"
+        },
+        {
+          "version": "3.28.0",
+          "date": "2021-02-12",
+          "kind": "bugfix",
+          "text": "resource/aws_glue_catalog_database: Use Catalog Id when deleting Databases."
+        },
+        {
+          "version": "3.14.0",
+          "date": "2020-11-06",
+          "kind": "other",
+          "text": "resource/aws_glue_catalog_database: add plan time validations for `description` and `name`."
+        }
+      ]
+    },
+    "aws_iam_role": {
+      "firstSeen": "1.7.0",
+      "total": 37,
+      "changes": [
+        {
+          "version": "5.72.0",
+          "date": "2024-10-15",
+          "kind": "note",
+          "text": "resource/aws_iam_role: The `managed_policy_arns` argument is deprecated. Use the `aws_iam_role_policy_attachments_exclusive` resource instead."
+        },
+        {
+          "version": "5.69.0",
+          "date": "2024-09-26",
+          "kind": "bugfix",
+          "text": "resource/aws_iam_role: Retry `ConcurrentModificationException`s during role creation"
+        },
+        {
+          "version": "5.68.0",
+          "date": "2024-09-19",
+          "kind": "note",
+          "text": "resource/aws_iam_role: The `inline_policy` argument is deprecated. Use the `aws_iam_role_policy` resource instead. If Terraform should exclusively manage all inline policy associations (the current behavior of this argument), use the `aws_iam_role_policies_exclusive` resource as…"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "bugfix",
+          "text": "resource/aws_iam_role: Fix to reduce Terraform reporting differences when a role's ARN temporarily appears as the role's unique ID"
+        },
+        {
+          "version": "5.60.0",
+          "date": "2024-07-25",
+          "kind": "enhancement",
+          "text": "resource/aws_iam_role: Change from partial resource creation to resource creation failed if an `inline_policy` fails to create"
+        },
+        {
+          "version": "5.43.0",
+          "date": "2024-03-28",
+          "kind": "enhancement",
+          "text": "resource/aws_iam_role: Allow `assume_role_policy` and `inline_policy.*.policy` to have leading whitespace"
+        },
+        {
+          "version": "5.22.0",
+          "date": "2023-10-19",
+          "kind": "bugfix",
+          "text": "resource/aws_iam_role: Fix refreshing `permission_boundary` when deleted outside of Terraform"
+        },
+        {
+          "version": "5.19.0",
+          "date": "2023-09-29",
+          "kind": "bugfix",
+          "text": "resource/aws_iam_role: Fail validation if duplicated keys are found in `assume_role_policy`"
+        },
+        {
+          "version": "5.1.0",
+          "date": "2023-06-01",
+          "kind": "breaking",
+          "text": "resource/aws_iam_role: The `role_last_used` attribute has been removed. Use the `aws_iam_role` data source instead."
+        },
+        {
+          "version": "5.1.0",
+          "date": "2023-06-01",
+          "kind": "note",
+          "text": "resource/aws_iam_role: The `role_last_used` attribute has been removed. Use the `aws_iam_role` data source instead. See the community feedback provided in the linked issue for additional justification on this change. As the attribute is read-only, unlikely to be used as an input…"
+        }
+      ]
+    },
+    "aws_imagebuilder_image_recipe": {
+      "since": "3.18.0",
+      "firstSeen": "3.18.0",
+      "total": 17,
+      "changes": [
+        {
+          "version": "6.19.0",
+          "date": "2025-10-30",
+          "kind": "enhancement",
+          "text": "resource/aws_imagebuilder_image_recipe: Add `ami_tags` argument"
+        },
+        {
+          "version": "6.17.0",
+          "date": "2025-10-16",
+          "kind": "enhancement",
+          "text": "resource/aws_imagebuilder_image_recipe: Update EBS `throughput` maximum validation from 1000 to 2000 MiB/s for gp3 volumes"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "bugfix",
+          "text": "resource/aws_imagebuilder_image_recipe: Increase upper limit of `block_device_mapping.ebs.iops` from `10000` to `100000`"
+        },
+        {
+          "version": "6.6.0",
+          "date": "2025-07-28",
+          "kind": "enhancement",
+          "text": "resource/aws_imagebuilder_image_recipe: Add resource identity support"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_imagebuilder_image_recipe: `block_device_mapping.ebs.delete_on_termination` and `block_device_mapping.ebs.encrypted` now only accept one of `\"\"` (empty string), `true`, or `false`"
+        },
+        {
+          "version": "4.23.0",
+          "date": "2022-07-22",
+          "kind": "enhancement",
+          "text": "resource/aws_imagebuilder_image_recipe: Add `throughput` argument to the `block_device_mapping` configuration block"
+        },
+        {
+          "version": "4.14.0",
+          "date": "2022-05-13",
+          "kind": "bugfix",
+          "text": "resource/aws_imagebuilder_image_recipe: Fix `ResourceDependencyException` errors when a dependency is modified"
+        },
+        {
+          "version": "4.3.0",
+          "date": "2022-02-28",
+          "kind": "enhancement",
+          "text": "resource/aws_imagebuilder_image_recipe: Add `systems_manager_agent.uninstall_after_build` argument"
+        },
+        {
+          "version": "4.2.0",
+          "date": "2022-02-18",
+          "kind": "enhancement",
+          "text": "resource/aws_imagebuilder_image_recipe: Update plan time validation of `block_device_mapping.ebs.kms_key_id`, `block_device_mapping.ebs.snapshot_id`, `block_device_mapping.ebs.volume_type`, `name`, `parent_image`."
+        },
+        {
+          "version": "4.0.0",
+          "date": "2022-02-10",
+          "kind": "enhancement",
+          "text": "resource/aws_imagebuilder_image_recipe: Add `parameter` argument to the `component` configuration block"
+        }
+      ]
+    },
+    "aws_instance": {
+      "firstSeen": "0.1.3",
+      "total": 120,
+      "changes": [
+        {
+          "version": "6.71.0",
+          "date": "2026-10-28",
+          "kind": "enhancement",
+          "text": "resource/aws_instance: Allow `placement_group`, `placement_group_id`, and `placement_partition_number` to be updated in-place with instance stop/start rather than being replaced. Spot Instances and instances with `disable_api_stop` and `force_destroy` enabled are still replaced"
+        },
+        {
+          "version": "6.53.0",
+          "date": "2026-07-01",
+          "kind": "bugfix",
+          "text": "resource/aws_instance: Fix perpetual diff when `instance_market_options.market_type` is set to `capacity-block`"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "bugfix",
+          "text": "resource/aws_instance: Fix `lifecycle.ignore_changes` for individual `tags` elements being bypassed when another tag in the same map is updated to an empty string, to avoid overwriting any out-of-band changes the lifecycle block was meant to preserve."
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_instance: Fix ` MissingParameter: When specifying CpuOptions you must specify both CoreCount and ThreadsPerCore` errors when updating `cpu_options.core_count` or `cpu_options.threads_per_core`"
+        },
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "enhancement",
+          "text": "resource/aws_instance: Allow `cpu_options.core_count`, `cpu_options.nested_virtualization`, and `cpu_options.threads_per_core` to be updated in-place"
+        },
+        {
+          "version": "6.33.0",
+          "date": "2026-02-18",
+          "kind": "enhancement",
+          "text": "resource/aws_instance: Add `nested_virtualization` attribute to `cpu_options` configuration block"
+        },
+        {
+          "version": "6.32.0",
+          "date": "2026-02-11",
+          "kind": "enhancement",
+          "text": "resource/aws_instance: Add `secondary_network_interface` argument"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "bugfix",
+          "text": "resource/aws_instance: Fix `interface conversion: interface {} is nil, not map[string]interface {}` panics when `capacity_reservation_target` is empty"
+        },
+        {
+          "version": "6.12.0",
+          "date": "2025-09-04",
+          "kind": "enhancement",
+          "text": "resource/aws_instance: Add `placement_group_id` argument"
+        },
+        {
+          "version": "6.12.0",
+          "date": "2025-09-04",
+          "kind": "enhancement",
+          "text": "resource/aws_instance: Add resource identity support"
+        }
+      ]
+    },
+    "aws_iot_thing": {
+      "since": "1.11.0",
+      "firstSeen": "1.11.0",
+      "total": 1,
+      "changes": [
+        {
+          "version": "1.11.0",
+          "date": "2018-03-09",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_kinesis_stream": {
+      "firstSeen": "0.1.2",
+      "total": 20,
+      "changes": [
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "note",
+          "text": "resource/aws_kinesis_stream: Warn when `arn` is configured. The value has no effect, and a future version of the provider will reject it."
+        },
+        {
+          "version": "6.48.0",
+          "date": "2026-06-03",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Add Resource Identity support"
+        },
+        {
+          "version": "6.48.0",
+          "date": "2026-06-03",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Add `warm_throughput_mib_ps` argument. This functionality requires the `kinesis:UpdateStreamWarmThroughput` IAM permission"
+        },
+        {
+          "version": "6.48.0",
+          "date": "2026-06-03",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Add plan-time validation of `shard_level_metrics`"
+        },
+        {
+          "version": "6.38.0",
+          "date": "2026-03-25",
+          "kind": "bugfix",
+          "text": "resource/aws_kinesis_stream: Fix import to honor `@region` suffix when using resource-level `region` attribute"
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-11-06",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Add `max_record_size_in_kib` argument to support for Kinesis 10MiB payloads. This functionality requires the `kinesis:UpdateMaxRecordSize` IAM permission"
+        },
+        {
+          "version": "5.81.0",
+          "date": "2024-12-12",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Add plan-time validation that `shard_count` would not exceed the AWS account's shard quota when the data stream capacity mode is `PROVISIONED`, preventing the provider from retrying for 1 hour in the case that the quota is exceeded. This functionalit…"
+        },
+        {
+          "version": "5.81.0",
+          "date": "2024-12-12",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Add plan-time validation that creation of an on-demand stream would not exceed the AWS account's data stream quota, preventing the provider from retrying for 1 hour in the case that the quota is exceeded. This functionality requires the `kinesis:Desc…"
+        },
+        {
+          "version": "5.69.0",
+          "date": "2024-09-26",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Tag on Create to support attribute-based access control (ABAC)"
+        },
+        {
+          "version": "3.69.0",
+          "date": "2021-12-09",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_stream: Add `stream_mode_details` argument in support of Kinesis Data Streams On-Demand"
+        }
+      ]
+    },
+    "aws_kms_key": {
+      "firstSeen": "0.1.3",
+      "total": 31,
+      "changes": [
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "enhancement",
+          "text": "resource/aws_kms_key: Add resource identity support"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "bugfix",
+          "text": "resource/aws_kms_key: Restore pre-v6.3.0 retry delay behavior when waiting for continuous target state occurrences. This fixes certain tag update timeouts"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "enhancement",
+          "text": "resource/aws_kms_key: Support `HMAC_224`, `HMAC_384`, `HMAC_512`, `ML_DSA_44`, `ML_DSA_65`, and `ML_DSA_87` as valid values for `customer_master_key_spec`"
+        },
+        {
+          "version": "5.73.0",
+          "date": "2024-10-24",
+          "kind": "bugfix",
+          "text": "resource/aws_kms_key: Fix persistent validation errors when malformed `policy` content is written to state"
+        },
+        {
+          "version": "5.53.0",
+          "date": "2024-06-07",
+          "kind": "bugfix",
+          "text": "resource/aws_kms_key: Fixes timeout error on creation when `ignore_tags` matches tag assigned to resource"
+        },
+        {
+          "version": "5.49.0",
+          "date": "2024-05-10",
+          "kind": "enhancement",
+          "text": "resource/aws_kms_key: Add `rotation_period_in_days` argument"
+        },
+        {
+          "version": "5.32.0",
+          "date": "2024-01-11",
+          "kind": "enhancement",
+          "text": "resource/aws_kms_key: Add `xks_key_id` attribute"
+        },
+        {
+          "version": "5.23.0",
+          "date": "2023-10-26",
+          "kind": "enhancement",
+          "text": "resource/aws_kms_key: Add configurable timeouts"
+        },
+        {
+          "version": "5.15.0",
+          "date": "2023-08-31",
+          "kind": "bugfix",
+          "text": "resource/aws_kms_key: Fix `tag propagation: timeout while waiting for state to become 'TRUE'` errors when any tag value is empty (`\"\"`)"
+        },
+        {
+          "version": "5.14.0",
+          "date": "2023-08-24",
+          "kind": "bugfix",
+          "text": "resource/aws_kms_key: Fix `tag propagation: timeout while waiting for state to become 'TRUE'` errors when `ignore_tags` has been configured"
+        }
+      ]
+    },
+    "aws_lambda_function": {
+      "firstSeen": "0.1.3",
+      "total": 124,
+      "changes": [
+        {
+          "version": "6.75.0",
+          "date": "2026-12-03",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Increase maximum `timeout` to `5400` seconds (90 minutes)"
+        },
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Add `accelerator_config` argument"
+        },
+        {
+          "version": "6.71.0",
+          "date": "2026-10-28",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Add `kms_key_arn` argument to the `durable_config` configuration block"
+        },
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Add `use_resource_timeout_for_propagation` argument"
+        },
+        {
+          "version": "6.45.0",
+          "date": "2026-05-13",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Add support for `ruby4.0` as a `runtime` value"
+        },
+        {
+          "version": "6.45.0",
+          "date": "2026-05-13",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Support mounting Amazon S3 buckets as file systems with S3 Files"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Increase upper limit of `memory_size` from 10240 MB to 32768 MB"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Add `response_streaming_invoke_arn` attribute"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: Support `code_signing_config_arn` in AWS GovCloud (US) Regions"
+        },
+        {
+          "version": "6.27.0",
+          "date": "2025-12-17",
+          "kind": "enhancement",
+          "text": "resource/aws_lambda_function: `code_sha256` is now optional and computed"
+        }
+      ]
+    },
+    "aws_lb": {
+      "since": "1.1.0",
+      "firstSeen": "1.1.0",
+      "total": 57,
+      "changes": [
+        {
+          "version": "6.48.0",
+          "date": "2026-06-03",
+          "kind": "enhancement",
+          "text": "resource/aws_lb: Add `enable_prefix_for_ipv6_source_nat` argument"
+        },
+        {
+          "version": "6.47.0",
+          "date": "2026-05-27",
+          "kind": "bugfix",
+          "text": "resource/aws_lb: Fix `Provider produced inconsistent final plan` errors and force resource recreation for Network Load Balancers when no security groups were initially configured and updated security groups are unknown at plan-time"
+        },
+        {
+          "version": "6.33.0",
+          "date": "2026-02-18",
+          "kind": "bugfix",
+          "text": "resource/aws_lb: Fix `ValidationError ... Member must have length less than or equal to 20` errors when more than 20 load balancer attributes are being modified"
+        },
+        {
+          "version": "6.25.0",
+          "date": "2025-12-04",
+          "kind": "enhancement",
+          "text": "resource/aws_lb: Add `health_check_logs` configuration block"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "enhancement",
+          "text": "resource/aws_lb: Add `secondary_ips_auto_assigned_per_subnet` argument for Network Load Balancers"
+        },
+        {
+          "version": "5.99.1",
+          "date": "2025-05-30",
+          "kind": "bugfix",
+          "text": "resource/aws_lb: Ignore `InvalidAction` exceptions for `DescribeCapacityReservation` operations. This fixes a regression introduced in v5.99.0"
+        },
+        {
+          "version": "5.99.0",
+          "date": "2025-05-29",
+          "kind": "enhancement",
+          "text": "resource/aws_lb: Add `minimum_load_balancer_capacity` configuration block. This functionality requires the `elasticloadbalancing:DescribeCapacityReservations` and `elasticloadbalancing:ModifyCapacityReservation` IAM permissions"
+        },
+        {
+          "version": "5.92.0",
+          "date": "2025-03-20",
+          "kind": "enhancement",
+          "text": "resource/aws_lb: Add `ipam_pools` configuration block"
+        },
+        {
+          "version": "5.89.0",
+          "date": "2025-02-27",
+          "kind": "enhancement",
+          "text": "resource/aws_lb: Add `enable_zonal_shift` support for Application Load Balancers"
+        },
+        {
+          "version": "5.73.0",
+          "date": "2024-10-24",
+          "kind": "enhancement",
+          "text": "resource/aws_lb: Add `enable_zonal_shift` argument"
+        }
+      ]
+    },
+    "aws_lexv2models_bot": {
+      "since": "5.19.0",
+      "firstSeen": "5.19.0",
+      "total": 3,
+      "changes": [
+        {
+          "version": "5.62.0",
+          "date": "2024-08-08",
+          "kind": "bugfix",
+          "text": "resource/aws_lexv2models_bot: Handle `PreconditionFailedException` on delete for resources deleted out-of-band"
+        },
+        {
+          "version": "5.27.0",
+          "date": "2023-11-27",
+          "kind": "bugfix",
+          "text": "resource/aws_lexv2models_bot: Properly send `type` argument on create and update when configured"
+        },
+        {
+          "version": "5.19.0",
+          "date": "2023-09-29",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_lightsail_instance": {
+      "firstSeen": "2.19.0",
+      "total": 14,
+      "changes": [
+        {
+          "version": "5.52.0",
+          "date": "2024-05-30",
+          "kind": "bugfix",
+          "text": "resource/aws_lightsail_instance: Fix crash when reading a resource that has a key-only tag"
+        },
+        {
+          "version": "5.16.2",
+          "date": "2023-09-11",
+          "kind": "bugfix",
+          "text": "resource/aws_lightsail_instance: Fix validation of `name`"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "breaking",
+          "text": "resource/aws_lightsail_instance: The `ipv6_address` attribute has been removed"
+        },
+        {
+          "version": "4.59.0",
+          "date": "2023-03-16",
+          "kind": "bugfix",
+          "text": "resource/aws_lightsail_instance: Added a check to ensure that the availability_zone value is within the current region of the provider."
+        },
+        {
+          "version": "4.59.0",
+          "date": "2023-03-16",
+          "kind": "bugfix",
+          "text": "resource/aws_lightsail_instance: Fix `name` validation to allow instances to start with a numeric character"
+        },
+        {
+          "version": "4.49.0",
+          "date": "2023-01-05",
+          "kind": "enhancement",
+          "text": "resource/aws_lightsail_instance: Add `add_on` configuration block."
+        },
+        {
+          "version": "4.39.0",
+          "date": "2022-11-10",
+          "kind": "enhancement",
+          "text": "resource/aws_lightsail_instance: Add `ip_address_type` argument"
+        },
+        {
+          "version": "3.25.0",
+          "date": "2021-01-22",
+          "kind": "other",
+          "text": "resource/aws_lightsail_instance: The `ipv6_address` attribute has been deprecated. Use the `ipv6_addresses` attribute instead. This is due to a backwards incompatible change in the Lightsail API."
+        },
+        {
+          "version": "3.25.0",
+          "date": "2021-01-22",
+          "kind": "other",
+          "text": "resource/aws_lightsail_instance: Add `ipv6_addresses` attribute"
+        },
+        {
+          "version": "3.5.0",
+          "date": "2020-09-03",
+          "kind": "other",
+          "text": "resource/aws_lightsail_instance: Prevent panic with key-only tags"
+        }
+      ]
+    },
+    "aws_memorydb_cluster": {
+      "since": "3.71.0",
+      "firstSeen": "3.71.0",
+      "total": 8,
+      "changes": [
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "enhancement",
+          "text": "resource/aws_memorydb_cluster: Add `network_type` and `ip_discovery` arguments"
+        },
+        {
+          "version": "5.82.0",
+          "date": "2024-12-19",
+          "kind": "enhancement",
+          "text": "resource/aws_memorydb_cluster: Add `multi_region_cluster_name` argument"
+        },
+        {
+          "version": "5.78.0",
+          "date": "2024-11-26",
+          "kind": "enhancement",
+          "text": "resource/aws_memorydb_cluster: Add `engine` argument"
+        },
+        {
+          "version": "5.32.0",
+          "date": "2024-01-11",
+          "kind": "bugfix",
+          "text": "resource/aws_memorydb_cluster: Treat `snapshotting` status as pending when creating cluster"
+        },
+        {
+          "version": "4.42.0",
+          "date": "2022-11-28",
+          "kind": "enhancement",
+          "text": "resource/aws_memorydb_cluster: Add `data_tiering` attribute"
+        },
+        {
+          "version": "4.42.0",
+          "date": "2022-11-28",
+          "kind": "bugfix",
+          "text": "resource/aws_memorydb_cluster: Allow more than one element in `snapshot_arns`"
+        },
+        {
+          "version": "3.72.0",
+          "date": "2022-01-13",
+          "kind": "bugfix",
+          "text": "resource/aws_memorydb_cluster: Correctly propagate configurable timeouts to waiters."
+        },
+        {
+          "version": "3.71.0",
+          "date": "2022-01-06",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_msk_cluster": {
+      "since": "2.12.0",
+      "firstSeen": "2.12.0",
+      "total": 45,
+      "changes": [
+        {
+          "version": "6.56.0",
+          "date": "2026-07-22",
+          "kind": "enhancement",
+          "text": "resource/aws_msk_cluster: Add `bootstrap_brokers_ipv6`, `bootstrap_brokers_sasl_iam_ipv6`, `bootstrap_brokers_sasl_scram_ipv6`, and `bootstrap_brokers_tls_ipv6` attributes to expose IPv6 bootstrap broker URLs"
+        },
+        {
+          "version": "6.53.0",
+          "date": "2026-07-01",
+          "kind": "enhancement",
+          "text": "resource/aws_msk_cluster: Add `customer_action_status` attribute"
+        },
+        {
+          "version": "6.42.0",
+          "date": "2026-04-22",
+          "kind": "bugfix",
+          "text": "resource/aws_msk_cluster: Fix a request parameter error when updating `broker_node_group_info.vpc_connectivity` configuration block. This fixes a regression introduced in v6.40.0"
+        },
+        {
+          "version": "6.40.0",
+          "date": "2026-04-08",
+          "kind": "enhancement",
+          "text": "resource/aws_msk_cluster: Add `broker_node_group_info.connectivity_info.network_type` argument"
+        },
+        {
+          "version": "6.38.0",
+          "date": "2026-03-25",
+          "kind": "enhancement",
+          "text": "resource/aws_msk_cluster: Add resource identity support"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_msk_cluster: Properly handle removal of the `client_authentication.sasl` block"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_msk_cluster: Properly handle removal of the `client_authentication.tls` block"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_msk_cluster: Suppress persistent differences in unset `client_authentication.sasl` blocks"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_msk_cluster: Suppress persistent differences in unset `client_authentication.tls` blocks"
+        },
+        {
+          "version": "6.22.1",
+          "date": "2025-11-21",
+          "kind": "enhancement",
+          "text": "resource/aws_msk_cluster: Add `rebalancing` configuration block to support intelligent rebalancing for Express broker clusters"
+        }
+      ]
+    },
+    "aws_nat_gateway": {
+      "firstSeen": "1.0.0",
+      "total": 15,
+      "changes": [
+        {
+          "version": "6.61.0",
+          "date": "2026-08-19",
+          "kind": "bugfix",
+          "text": "resource/aws_nat_gateway: Allow updating `secondary_private_ip_address_count` in-place for private NAT gateways"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "bugfix",
+          "text": "resource/aws_nat_gateway: Handle eventual consistency with attached appliances on delete"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "bugfix",
+          "text": "resource/aws_nat_gateway: Fix inconsistent final plan for `secondary_private_ip_addresses`"
+        },
+        {
+          "version": "6.6.0",
+          "date": "2025-07-28",
+          "kind": "enhancement",
+          "text": "resource/aws_nat_gateway: Change `secondary_allocation_ids` to Optional and Computed"
+        },
+        {
+          "version": "5.89.0",
+          "date": "2025-02-27",
+          "kind": "enhancement",
+          "text": "resource/aws_nat_gateway: Make it possible to move from `secondary_private_ip_address_count` to `secondary_private_ip_addresses` for private NAT Gateways"
+        },
+        {
+          "version": "5.89.0",
+          "date": "2025-02-27",
+          "kind": "bugfix",
+          "text": "resource/aws_nat_gateway: Allow `secondary_allocation_ids` to be updated in-place"
+        },
+        {
+          "version": "5.10.0",
+          "date": "2023-07-27",
+          "kind": "enhancement",
+          "text": "resource/aws_nat_gateway: Add `secondary_allocation_ids`, `secondary_private_ip_addresses` and `secondary_private_ip_address_count` arguments"
+        },
+        {
+          "version": "5.10.0",
+          "date": "2023-07-27",
+          "kind": "enhancement",
+          "text": "resource/aws_nat_gateway: Add configurable timeouts"
+        },
+        {
+          "version": "4.66.0",
+          "date": "2023-05-04",
+          "kind": "bugfix",
+          "text": "resource/aws_nat_gateway: Guarantee that all attributes are set when the NAT Gateway is associated with a single address"
+        },
+        {
+          "version": "4.63.0",
+          "date": "2023-04-14",
+          "kind": "enhancement",
+          "text": "resource/aws_nat_gateway: Add `association_id` attribute"
+        }
+      ]
+    },
+    "aws_neptune_cluster": {
+      "since": "1.28.0",
+      "firstSeen": "1.28.0",
+      "total": 23,
+      "changes": [
+        {
+          "version": "6.70.0",
+          "date": "2026-10-21",
+          "kind": "enhancement",
+          "text": "resource/aws_neptune_cluster: Add `network_type` argument"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "enhancement",
+          "text": "resource/aws_neptune_cluster: Enforce tag policy compliance for the `rds:cluster` tag type"
+        },
+        {
+          "version": "5.100.0",
+          "date": "2025-06-12",
+          "kind": "bugfix",
+          "text": "resource/aws_neptune_cluster: Enable minor and major version upgrades by fixing various issues preventing them"
+        },
+        {
+          "version": "5.65.0",
+          "date": "2024-08-29",
+          "kind": "bugfix",
+          "text": "resource/aws_neptune_cluster: Mark `neptune_cluster_parameter_group_name` as Computed"
+        },
+        {
+          "version": "5.32.0",
+          "date": "2024-01-11",
+          "kind": "enhancement",
+          "text": "resource/aws_neptune_cluster: Add `storage_type` argument"
+        },
+        {
+          "version": "5.23.0",
+          "date": "2023-10-26",
+          "kind": "enhancement",
+          "text": "resource/aws_neptune_cluster: Add `slowquery` as a valid `enable_cloudwatch_logs_exports` value"
+        },
+        {
+          "version": "5.22.0",
+          "date": "2023-10-19",
+          "kind": "enhancement",
+          "text": "resource/aws_neptune_cluster: Support import of `cluster_identifier_prefix` argument"
+        },
+        {
+          "version": "5.17.0",
+          "date": "2023-09-14",
+          "kind": "bugfix",
+          "text": "resource/aws_neptune_cluster: Fix ignored `kms_key_arn` on restore from DB cluster snapshot"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "breaking",
+          "text": "resource/aws_neptune_cluster: `snapshot_identifier` change now properly forces replacement"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "note",
+          "text": "resource/aws_neptune_cluster: Changes to the `snapshot_identifier` attribute will now trigger a replacement, rather than an in-place update. This corrects the previous behavior which resulted in a successful apply, but did not actually restore the cluster from the designated sna…"
+        }
+      ]
+    },
+    "aws_opensearch_domain": {
+      "since": "4.9.0",
+      "firstSeen": "4.9.0",
+      "total": 33,
+      "changes": [
+        {
+          "version": "6.69.0",
+          "date": "2026-10-14",
+          "kind": "enhancement",
+          "text": "resource/aws_opensearch_domain: Increase default `timeouts.delete` value to `120m`"
+        },
+        {
+          "version": "6.69.0",
+          "date": "2026-10-14",
+          "kind": "bugfix",
+          "text": "resource/aws_opensearch_domain: Remove hardcoded enum validation for `cluster_config.warm_type` to support newer instance types (e.g., `oi2.large.search`)"
+        },
+        {
+          "version": "6.49.0",
+          "date": "2026-06-04",
+          "kind": "enhancement",
+          "text": "resource/aws_opensearch_domain: Add `advanced_security_options.jwt_options.jwks_url` argument"
+        },
+        {
+          "version": "6.41.0",
+          "date": "2026-04-15",
+          "kind": "enhancement",
+          "text": "resource/aws_opensearch_domain: Add `deployment_strategy_options` configuration block"
+        },
+        {
+          "version": "6.38.0",
+          "date": "2026-03-25",
+          "kind": "bugfix",
+          "text": "resource/aws_opensearch_domain: Fix import to honor `@region` suffix when using resource-level `region` attribute"
+        },
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "enhancement",
+          "text": "resource/aws_opensearch_domain: Add `jwt_options` attribute"
+        },
+        {
+          "version": "6.31.0",
+          "date": "2026-02-04",
+          "kind": "enhancement",
+          "text": "resource/aws_opensearch_domain: Add `serverless_vector_acceleration` to `aiml_options`"
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-11-06",
+          "kind": "enhancement",
+          "text": "resource/aws_opensearch_domain: Add `identity_center_options` configuration block"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "enhancement",
+          "text": "resource/aws_opensearch_domain: Add `aiml_options` argument"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "bugfix",
+          "text": "resource/aws_opensearch_domain: Disable publishing for `log_publishing_options` removed on Update. This prevents a perpetual diff"
+        }
+      ]
+    },
+    "aws_organizations_organizational_unit": {
+      "since": "2.10.0",
+      "firstSeen": "2.10.0",
+      "total": 3,
+      "changes": [
+        {
+          "version": "3.38.0",
+          "date": "2021-04-30",
+          "kind": "enhancement",
+          "text": "resource/aws_organizations_organizational_unit: Add `tags` argument"
+        },
+        {
+          "version": "2.23.0",
+          "date": "2019-08-07",
+          "kind": "bugfix",
+          "text": "resource/aws_organizations_organizational_unit: Final retry after timeout when creating organizational unit"
+        },
+        {
+          "version": "2.10.0",
+          "date": "2019-05-10",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_rds_cluster": {
+      "firstSeen": "0.1.3",
+      "total": 127,
+      "changes": [
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "note",
+          "text": "resource/aws_rds_cluster: Warn when `cluster_members` is configured. The value has no effect, and a future version of the provider will reject it."
+        },
+        {
+          "version": "6.69.0",
+          "date": "2026-10-14",
+          "kind": "enhancement",
+          "text": "resource/aws_rds_cluster: Add `publicly_accessible` argument"
+        },
+        {
+          "version": "6.68.0",
+          "date": "2026-10-07",
+          "kind": "breaking",
+          "text": "resource/aws_rds_cluster: `availability_zones` now validates that at most 3 items are provided at plan time. This is acceptable in a minor version because AWS would always reject requests with more than 3 availability zones at apply time."
+        },
+        {
+          "version": "6.68.0",
+          "date": "2026-10-07",
+          "kind": "enhancement",
+          "text": "resource/aws_rds_cluster: Add validation that `availability_zones` contains at most 3 items, failing at plan time instead of forcing a destructive replacement"
+        },
+        {
+          "version": "6.64.0",
+          "date": "2026-09-09",
+          "kind": "enhancement",
+          "text": "resource/aws_rds_cluster: Add `warning_event_categories` argument. When set, surface a warning diagnostic for each matching RDS event reported during create or update. Requires the `rds:DescribeEvents` IAM permission"
+        },
+        {
+          "version": "6.62.0",
+          "date": "2026-08-26",
+          "kind": "note",
+          "text": "resource/aws_rds_cluster: When `manage_master_user_password` is enabled, the managed secret's automatic rotation can now be disabled using `aws_secretsmanager_secret_rotation` with `rotation_enabled = false`"
+        },
+        {
+          "version": "6.59.0",
+          "date": "2026-08-12",
+          "kind": "bugfix",
+          "text": "resource/aws_rds_cluster: Fix `InvalidParameterCombination` error when `engine_version` is updated externally"
+        },
+        {
+          "version": "6.55.0",
+          "date": "2026-07-15",
+          "kind": "enhancement",
+          "text": "resource/aws_rds_cluster: Add resource identity support"
+        },
+        {
+          "version": "6.54.0",
+          "date": "2026-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_rds_cluster: Add support for `auto_minor_version_upgrade` argument"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_rds_cluster: Properly set `iam_database_authentication_enabled` when restored from snapshot"
+        }
+      ]
+    },
+    "aws_redshift_cluster": {
+      "firstSeen": "0.1.3",
+      "total": 54,
+      "changes": [
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_redshift_cluster: Changing `port` now works."
+        },
+        {
+          "version": "6.21.0",
+          "date": "2025-11-13",
+          "kind": "bugfix",
+          "text": "resource/aws_redshift_cluster: Prevents errors with empty tag values."
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-11-06",
+          "kind": "bugfix",
+          "text": "resource/aws_redshift_cluster: Prevents errors with empty tag values."
+        },
+        {
+          "version": "6.3.0",
+          "date": "2025-07-10",
+          "kind": "bugfix",
+          "text": "resource/aws_redshift_cluster: Correctly set `availability_zone_relocation_enabled`"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_redshift_cluster: Attributes `cluster_public_key`, `cluster_revision_number`, and `endpoint` are now read only and should not be set"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_redshift_cluster: The `logging` attribute has been removed"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_redshift_cluster: The `publicly_accessible` attribute now defaults to `false`"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_redshift_cluster: The `snapshot_copy` attribute has been removed"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "note",
+          "text": "resource/aws_redshift_cluster: The default value of `encrypted` is now `true` to match the AWS API."
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "bugfix",
+          "text": "resource/aws_redshift_cluster: Fixes permanent diff when `encrypted` is not explicitly set to `true`."
+        }
+      ]
+    },
+    "aws_rekognition_collection": {
+      "since": "5.35.0",
+      "firstSeen": "5.35.0",
+      "total": 2,
+      "changes": [
+        {
+          "version": "6.57.1",
+          "date": "2026-07-29",
+          "kind": "enhancement",
+          "text": "resource/aws_rekognition_collection: Add Resource Identity support"
+        },
+        {
+          "version": "5.35.0",
+          "date": "2024-02-02",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_route53_zone": {
+      "firstSeen": "1.14.1",
+      "total": 23,
+      "changes": [
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Fix `InvalidChangeBatch` errors during ForceNew operations when zone name changes"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Fixes error where Delete would fail if the remote resource had already been deleted."
+        },
+        {
+          "version": "6.26.0",
+          "date": "2025-12-10",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Operations to enable accelerated recovery are enforced to run serially when multiple hosted zones are configured"
+        },
+        {
+          "version": "6.25.0",
+          "date": "2025-12-04",
+          "kind": "enhancement",
+          "text": "resource/aws_route53_zone: Add `enable_accelerated_recovery` argument"
+        },
+        {
+          "version": "5.91.0",
+          "date": "2025-03-13",
+          "kind": "enhancement",
+          "text": "resource/aws_route53_zone: Add configurable operation timeouts"
+        },
+        {
+          "version": "5.86.0",
+          "date": "2025-02-06",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Fix `panic: runtime error: invalid memory address or nil pointer dereference` when deleting the resource would otherwise return an error"
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Fix perpetual diff if `name` contains characters that the Route 53 API escapes"
+        },
+        {
+          "version": "5.54.0",
+          "date": "2024-06-14",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Fix `InvalidInput: 1 validation error detected: Value '...' at 'resourceId' failed to satisfy constraint: Member must have length less than or equal to 32` errors for resources imported with a `/hostedzone/` prefix"
+        },
+        {
+          "version": "5.51.1",
+          "date": "2024-05-24",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Fix incorrect `name_servers` values"
+        },
+        {
+          "version": "5.43.0",
+          "date": "2024-03-28",
+          "kind": "bugfix",
+          "text": "resource/aws_route53_zone: Prevent re-creation when `name` casing changes"
+        }
+      ]
+    },
+    "aws_s3_bucket": {
+      "firstSeen": "0.1.2",
+      "total": 153,
+      "changes": [
+        {
+          "version": "6.75.0",
+          "date": "2026-12-03",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Fall back to S3 list and update tagging APIs if the corresponding S3 Control APIs fail with `AccessDenied` (e.g. Ceph Object Gateway)"
+        },
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Send the configured `region` as the S3 `CreateBucket` `LocationConstraint` when using a custom S3 endpoint with a non-standard region string (e.g. Ceph, MinIO), fixing bucket creation failures against S3-compatible storage"
+        },
+        {
+          "version": "6.63.0",
+          "date": "2026-09-03",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Setting `object_lock_configuration.object_lock_enabled` to `Enabled` no longer forces a replacement"
+        },
+        {
+          "version": "6.63.0",
+          "date": "2026-09-03",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Setting `object_lock_enabled` to `true` no longer forces a replacement"
+        },
+        {
+          "version": "6.46.0",
+          "date": "2026-05-20",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Defer to the corresponding dedicated standalone resource for each deprecated nested attribute (`acceleration_status`, `acl`, `cors_rule`, `grant`, `lifecycle_rule`, `logging`, `object_lock_configuration`, `policy`, `replication_configuration`, `request_pa…"
+        },
+        {
+          "version": "6.46.0",
+          "date": "2026-05-20",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Fix `InvalidRequest: SourceSelectionCriteria cannot be empty` errors on unrelated updates (e.g. `tags`) when replication is managed by the dedicated `aws_s3_bucket_replication_configuration` resource using `replica_modifications`"
+        },
+        {
+          "version": "6.43.0",
+          "date": "2026-04-29",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Fix bucket creation on third-party S3-compatible APIs (e.g. OVH, Ceph RGW) by handling `MalformedXML` errors during tag-on-create and `CreateBucketConfiguration` operations"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "enhancement",
+          "text": "resource/aws_s3_bucket: Add `bucket_namespace` argument in support of account regional namespaces for general purpose buckets"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Fix bucket creation with tags in non-commercial AWS regions by handling `UnsupportedArgument` errors during tag-on-create operations"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_s3_bucket: Fix tag read and update operations in non-commercial AWS regions by handling `MethodNotAllowed` errors when S3 Control APIs are unavailable"
+        }
+      ]
+    },
+    "aws_sagemaker_domain": {
+      "since": "3.24.0",
+      "firstSeen": "3.24.0",
+      "total": 29,
+      "changes": [
+        {
+          "version": "6.33.0",
+          "date": "2026-02-18",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_domain: Add `domain_settings.trusted_identity_propagation_settings` argument"
+        },
+        {
+          "version": "5.95.0",
+          "date": "2025-04-17",
+          "kind": "bugfix",
+          "text": "resource/aws_sagemaker_domain: Allow `default_user_settings.custom_file_system_config` and `default_space_settings.custom_file_system_config` to be removed on Update"
+        },
+        {
+          "version": "5.75.1",
+          "date": "2024-11-11",
+          "kind": "bugfix",
+          "text": "resource/aws_sagemaker_domain: Fix issue causing a `ValidationException` on updates when RStudio is disabled on the domain"
+        },
+        {
+          "version": "5.73.0",
+          "date": "2024-10-24",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_domain: Add `default_user_settings.jupyter_lab_app_settings.app_lifecycle_management`, `default_user_settings.jupyter_lab_app_settings.built_in_lifecycle_config_arn`, `default_user_settings.jupyter_lab_app_settings.emr_settings`, `default_space_settings.ju…"
+        },
+        {
+          "version": "5.73.0",
+          "date": "2024-10-24",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_domain: Allow `app_network_access_type` and `app_security_group_management` to be updated in-place"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_domain: Add `default_user_settings.domain_settings.docker_settings` configuration block"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_domain: Add `default_user_settings.studio_web_portal_settings`, `default_space_settings.jupyter_lab_app_settings`, `default_space_settings.space_storage_settings`, `default_space_settings.custom_posix_user_config`, and `default_space_settings.custom_file_s…"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "bugfix",
+          "text": "resource/aws_sagemaker_domain: Fix update for `default_user_settings.domain_settings` to include missing `security_group_ids` and `r_studio_server_pro_domain_settings` values"
+        },
+        {
+          "version": "5.61.0",
+          "date": "2024-08-01",
+          "kind": "bugfix",
+          "text": "resource/aws_sagemaker_domain: Properly send `domain_settings.r_studio_server_pro_domain_settings.r_studio_package_manager_url` argument on create"
+        },
+        {
+          "version": "5.56.0",
+          "date": "2024-06-27",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_domain: Add `default_user_settings.canvas_app_settings.generative_ai_settings` configuration block"
+        }
+      ]
+    },
+    "aws_sagemaker_endpoint": {
+      "since": "2.5.0",
+      "firstSeen": "2.5.0",
+      "total": 9,
+      "changes": [
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "bugfix",
+          "text": "resource/aws_sagemaker_endpoint: Prevent orphaned endpoints when the create waiter returns an error"
+        },
+        {
+          "version": "6.56.0",
+          "date": "2026-07-22",
+          "kind": "bugfix",
+          "text": "resource/aws_sagemaker_endpoint: Prevents `Cannot create already existing endpoint` error when retrying creation."
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_endpoint: Retry IAM eventual consistency errors on Create"
+        },
+        {
+          "version": "6.21.0",
+          "date": "2025-11-13",
+          "kind": "bugfix",
+          "text": "resource/aws_sagemaker_endpoint: Fix bug where `endpoint_config_name` was not correctly updated, causing the endpoint to retain the old configuration"
+        },
+        {
+          "version": "5.66.0",
+          "date": "2024-09-05",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_endpoint: Increase Create and Update `InService` timeouts to 60 minutes"
+        },
+        {
+          "version": "5.11.0",
+          "date": "2023-08-03",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_endpoint: Add `deployment_config.rolling_update_policy` argument"
+        },
+        {
+          "version": "5.11.0",
+          "date": "2023-08-03",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_endpoint: Make `deployment_config.blue_green_update_policy` optional"
+        },
+        {
+          "version": "3.66.0",
+          "date": "2021-11-18",
+          "kind": "enhancement",
+          "text": "resource/aws_sagemaker_endpoint: Add `deployment_config` argument"
+        },
+        {
+          "version": "2.5.0",
+          "date": "2019-04-05",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_secretsmanager_secret": {
+      "since": "1.16.0",
+      "firstSeen": "1.16.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "6.65.0",
+          "date": "2026-09-16",
+          "kind": "bugfix",
+          "text": "resource/aws_secretsmanager_secret: Fix removal of all `replica` blocks not being detected as a change"
+        },
+        {
+          "version": "6.57.1",
+          "date": "2026-07-29",
+          "kind": "enhancement",
+          "text": "resource/aws_secretsmanager_secret: Add `type` argument in support of managed external secrets"
+        },
+        {
+          "version": "6.13.0",
+          "date": "2025-09-11",
+          "kind": "bugfix",
+          "text": "resource/aws_secretsmanager_secret: Return diagnostic `warning` when remote policy is invalid"
+        },
+        {
+          "version": "6.10.0",
+          "date": "2025-08-21",
+          "kind": "enhancement",
+          "text": "resource/aws_secretsmanager_secret: Add resource identity support"
+        },
+        {
+          "version": "5.73.0",
+          "date": "2024-10-24",
+          "kind": "bugfix",
+          "text": "resource/aws_secretsmanager_secret: Fix persistent validation errors when malformed `policy` content is written to state"
+        },
+        {
+          "version": "5.53.0",
+          "date": "2024-06-07",
+          "kind": "bugfix",
+          "text": "resource/aws_secretsmanager_secret: Tags with empty values no longer remove all tags."
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "breaking",
+          "text": "resource/aws_secretsmanager_secret: The `rotation_enabled`, `rotation_lambda_arn` and `rotation_rules` attributes have been removed"
+        },
+        {
+          "version": "4.62.0",
+          "date": "2023-04-06",
+          "kind": "enhancement",
+          "text": "resource/aws_secretsmanager_secret: Add `duration` and `schedule_expression` attributes to `rotation_rules` configuration block"
+        },
+        {
+          "version": "4.50.0",
+          "date": "2023-01-13",
+          "kind": "bugfix",
+          "text": "resource/aws_secretsmanager_secret: Improve refresh to avoid unnecessary diffs in `policy`"
+        },
+        {
+          "version": "3.70.0",
+          "date": "2021-12-16",
+          "kind": "bugfix",
+          "text": "resource/aws_secretsmanager_secret: Fix erroneous diffs in `policy` when no changes made or policies are equivalent"
+        }
+      ]
+    },
+    "aws_security_group": {
+      "firstSeen": "1.0.0",
+      "total": 34,
+      "changes": [
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_security_group: Add parameterized resource identity support"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "breaking",
+          "text": "resource/aws_security_group: With the retirement of EC2-Classic non-VPC security groups are no longer supported"
+        },
+        {
+          "version": "4.60.0",
+          "date": "2023-03-24",
+          "kind": "bugfix",
+          "text": "resource/aws_security_group: Improve respect for delete timeout set by user and retry of certain errors"
+        },
+        {
+          "version": "4.39.0",
+          "date": "2022-11-10",
+          "kind": "enhancement",
+          "text": "resource/aws_security_group: Do not pass `from_port` or `to_port` values to the AWS API if a `rule`'s `protocol` value is `-1` or `all`"
+        },
+        {
+          "version": "4.39.0",
+          "date": "2022-11-10",
+          "kind": "bugfix",
+          "text": "resource/aws_security_group: Return an error if a `rule`'s `protocol` value is `all` and `from_port` or `to_port` are not `0`"
+        },
+        {
+          "version": "4.30.0",
+          "date": "2022-09-09",
+          "kind": "bugfix",
+          "text": "resource/aws_security_group: Defaults to default VPC when not supplied"
+        },
+        {
+          "version": "4.29.0",
+          "date": "2022-09-01",
+          "kind": "note",
+          "text": "resource/aws_security_group: With AWS's retirement of EC2-Classic no new Security Groups can be created without referencing a VPC"
+        },
+        {
+          "version": "4.29.0",
+          "date": "2022-09-01",
+          "kind": "bugfix",
+          "text": "resource/aws_security_group: Fix complex dependency violations such as using a security group with an EMR cluster"
+        },
+        {
+          "version": "4.24.0",
+          "date": "2022-07-29",
+          "kind": "enhancement",
+          "text": "resource/aws_security_group: Additional plan-time validation for `name` and `name_prefix`"
+        },
+        {
+          "version": "3.76.0",
+          "date": "2022-12-15",
+          "kind": "enhancement",
+          "text": "resource/aws_security_group: Do not pass `from_port` or `to_port` values to the AWS API if a `rule`'s `protocol` value is `-1` or `all`"
+        }
+      ]
+    },
+    "aws_serverlessapplicationrepository_cloudformation_stack": {
+      "firstSeen": "6.38.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "6.52.0",
+          "date": "2026-06-24",
+          "kind": "note",
+          "text": "resource/aws_serverlessapplicationrepository_cloudformation_stack: Existing affected resources whose state still contains `` for `NoEcho` parameters or is missing default-matching `parameters` keys require a one-time manual reconciliation after upgrading. To recover: (1) add `li…"
+        },
+        {
+          "version": "6.52.0",
+          "date": "2026-06-24",
+          "kind": "note",
+          "text": "resource/aws_serverlessapplicationrepository_cloudformation_stack: `NoEcho` parameter values are now persisted in Terraform state in plaintext rather than as ``. This is consistent with how Terraform stores other sensitive inputs (for example, `aws_db_instance.password`). Ensure…"
+        },
+        {
+          "version": "6.52.0",
+          "date": "2026-06-24",
+          "kind": "enhancement",
+          "text": "resource/aws_serverlessapplicationrepository_cloudformation_stack: Change `capabilities` from `Required` to `Optional`/`Computed`. Applications without required capabilities can now omit the argument and the value applied by AWS will be tracked in state"
+        },
+        {
+          "version": "6.52.0",
+          "date": "2026-06-24",
+          "kind": "bugfix",
+          "text": "resource/aws_serverlessapplicationrepository_cloudformation_stack: Fix `change set: unexpected state 'FAILED', wanted target 'CREATE_COMPLETE'. last error: No updates are to be performed` errors on subsequent applies. Previously, `parameters` whose value matched the application'…"
+        },
+        {
+          "version": "6.38.0",
+          "date": "2026-03-25",
+          "kind": "bugfix",
+          "text": "resource/aws_serverlessapplicationrepository_cloudformation_stack: Fix import to honor `@region` suffix when using resource-level `region` attribute"
+        }
+      ]
+    },
+    "aws_service_discovery_http_namespace": {
+      "since": "1.53.0",
+      "firstSeen": "1.53.0",
+      "total": 3,
+      "changes": [
+        {
+          "version": "4.21.0",
+          "date": "2022-06-30",
+          "kind": "enhancement",
+          "text": "resource/aws_service_discovery_http_namespace: Add `http_name` attribute"
+        },
+        {
+          "version": "2.67.0",
+          "date": "2020-06-19",
+          "kind": "enhancement",
+          "text": "resource/aws_service_discovery_http_namespace: Add `tags` argument"
+        },
+        {
+          "version": "1.53.0",
+          "date": "2018-12-20",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_sfn_state_machine": {
+      "firstSeen": "0.1.3",
+      "total": 21,
+      "changes": [
+        {
+          "version": "6.22.0",
+          "date": "2025-11-20",
+          "kind": "enhancement",
+          "text": "resource/aws_sfn_state_machine: Add plan-time validation of `logging_configuration.log_destination`"
+        },
+        {
+          "version": "6.14.0",
+          "date": "2025-09-18",
+          "kind": "enhancement",
+          "text": "resource/aws_sfn_state_machine: Add resource identity support"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "enhancement",
+          "text": "resource/aws_sfn_state_machine: Add plan-time validation of `definition` using the AWS Step Functions Validation API"
+        },
+        {
+          "version": "5.62.0",
+          "date": "2024-08-08",
+          "kind": "bugfix",
+          "text": "resource/aws_sfn_state_machine: Mark `revision_id` and `state_machine_version_arn` as Computed on update if `publish` is `true`"
+        },
+        {
+          "version": "5.61.0",
+          "date": "2024-08-01",
+          "kind": "enhancement",
+          "text": "resource/aws_sfn_state_machine: Add `encryption_configuration` configuration block to support the use of Customer Managed Keys with AWS KMS to encrypt Step Functions State Machine resources"
+        },
+        {
+          "version": "5.11.0",
+          "date": "2023-08-03",
+          "kind": "bugfix",
+          "text": "resource/aws_sfn_state_machine: Fix `Provider produced inconsistent final plan` errors for `publish`"
+        },
+        {
+          "version": "5.6.0",
+          "date": "2023-06-29",
+          "kind": "enhancement",
+          "text": "resource/aws_sfn_state_machine: Add `description`, `publish`, `revision_id`, `state_machine_version_arn` and `version_description` attributes"
+        },
+        {
+          "version": "4.66.0",
+          "date": "2023-05-04",
+          "kind": "enhancement",
+          "text": "resource/aws_sfn_state_machine: Add configurable timeouts"
+        },
+        {
+          "version": "4.38.0",
+          "date": "2022-11-03",
+          "kind": "enhancement",
+          "text": "resource/aws_sfn_state_machine: Add `name_prefix` argument"
+        },
+        {
+          "version": "4.11.0",
+          "date": "2022-04-22",
+          "kind": "bugfix",
+          "text": "resource/aws_sfn_state_machine: Prevent panic during resource update"
+        }
+      ]
+    },
+    "aws_sns_topic": {
+      "firstSeen": "1.2.0",
+      "total": 25,
+      "changes": [
+        {
+          "version": "6.67.0",
+          "date": "2026-09-30",
+          "kind": "enhancement",
+          "text": "resource/aws_sns_topic: Add `maximum_message_size` argument"
+        },
+        {
+          "version": "6.21.0",
+          "date": "2025-11-13",
+          "kind": "enhancement",
+          "text": "resource/aws_sns_topic: Fix `AuthorizationError ... is not authorized to perform: iam:PassRole on resource ...` IAM eventual consistency errors on Create and Update"
+        },
+        {
+          "version": "6.5.0",
+          "date": "2025-07-24",
+          "kind": "enhancement",
+          "text": "resource/aws_sns_topic: Add resource identity support"
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "enhancement",
+          "text": "resource/aws_sns_topic: Add `fifo_throughput_scope` argument"
+        },
+        {
+          "version": "5.25.0",
+          "date": "2023-11-10",
+          "kind": "enhancement",
+          "text": "resource/aws_sns_topic: Add `archive_policy` argument and `beginning_archive_time` attribute to support message archiving"
+        },
+        {
+          "version": "5.25.0",
+          "date": "2023-11-10",
+          "kind": "enhancement",
+          "text": "resource/aws_sns_topic: Add `replay_policy` argument"
+        },
+        {
+          "version": "4.64.0",
+          "date": "2023-04-20",
+          "kind": "bugfix",
+          "text": "resource/aws_sns_topic: Fix IAM eventual consistency error creating SNS topics with ABAC-controlled permissions"
+        },
+        {
+          "version": "4.56.0",
+          "date": "2023-02-24",
+          "kind": "enhancement",
+          "text": "resource/aws_sns_topic: Add `signature_version` and `tracing_config` arguments"
+        },
+        {
+          "version": "4.54.0",
+          "date": "2023-02-09",
+          "kind": "bugfix",
+          "text": "resource/aws_sns_topic: Fixes potential race condition when reading policy document."
+        },
+        {
+          "version": "4.50.0",
+          "date": "2023-01-13",
+          "kind": "bugfix",
+          "text": "resource/aws_sns_topic: Improve refresh to avoid unnecessary diffs in `policy`"
+        }
+      ]
+    },
+    "aws_sqs_queue": {
+      "firstSeen": "0.1.3",
+      "total": 34,
+      "changes": [
+        {
+          "version": "6.53.0",
+          "date": "2026-07-01",
+          "kind": "bugfix",
+          "text": "resource/aws_sqs_queue: Reduce the wait time for queue deletion. This fixes a regression introduced in v6.34.0."
+        },
+        {
+          "version": "6.19.0",
+          "date": "2025-10-30",
+          "kind": "enhancement",
+          "text": "resource/aws_sqs_queue: Remove `account_id` and `region` from Resource Identity schema"
+        },
+        {
+          "version": "6.10.0",
+          "date": "2025-08-21",
+          "kind": "enhancement",
+          "text": "resource/aws_sqs_queue: Add resource identity support"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_sqs_queue: Increase upper limit of `max_message_size` from 256 KiB to 1024 KiB"
+        },
+        {
+          "version": "5.94.0",
+          "date": "2025-04-03",
+          "kind": "bugfix",
+          "text": "resource/aws_sqs_queue: Fix `waiting for SQS Queue... attributes create: timeout while waiting` errors when `sqs_managed_sse_enabled = false` or omitted and `kms_master_key_id` is not set but `kms_data_key_reuse_period_seconds` is set to a non-default value."
+        },
+        {
+          "version": "5.86.0",
+          "date": "2025-02-06",
+          "kind": "enhancement",
+          "text": "resource/aws_sqs_queue: Accommodate accounts that take longer to process with customizable `timeouts`."
+        },
+        {
+          "version": "5.83.0",
+          "date": "2025-01-09",
+          "kind": "bugfix",
+          "text": "resource/aws_sqs_queue: Fix timeout error on creation if `sqs_managed_sse_enabled=true` and `kms_data_key_reuse_period_seconds` is configured"
+        },
+        {
+          "version": "4.50.0",
+          "date": "2023-01-13",
+          "kind": "bugfix",
+          "text": "resource/aws_sqs_queue: Improve refresh to avoid unnecessary diffs in `policy`"
+        },
+        {
+          "version": "4.36.0",
+          "date": "2022-10-20",
+          "kind": "bugfix",
+          "text": "resource/aws_sqs_queue: Change `sqs_managed_sse_enabled` to `Computed` as newly created SQS queues use SSE-SQS encryption by default. This means that Terraform will only perform drift detection of the attribute's value when present in a configuration"
+        },
+        {
+          "version": "4.36.0",
+          "date": "2022-10-20",
+          "kind": "bugfix",
+          "text": "resource/aws_sqs_queue: Respect configured `sqs_managed_sse_enabled` value on resource Create. In particular a configured `false` value is sent to the AWS API, which overrides the new service default value of `true`"
+        }
+      ]
+    },
+    "aws_ssm_parameter": {
+      "firstSeen": "0.1.2",
+      "total": 39,
+      "changes": [
+        {
+          "version": "6.59.0",
+          "date": "2026-08-12",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_parameter: Fixes error where `name` with a leading slash and no other slashes was stripping the leading slash."
+        },
+        {
+          "version": "6.58.0",
+          "date": "2026-08-05",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_parameter: Correctly imports when passing ARN value."
+        },
+        {
+          "version": "6.58.0",
+          "date": "2026-08-05",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_parameter: Prevents errors when importing specific version."
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_ssm_parameter: Add resource identity support"
+        },
+        {
+          "version": "6.7.0",
+          "date": "2025-07-31",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_parameter: Fix `Provider produced inconsistent final plan` errors when changing from using `value` to using `value_wo`"
+        },
+        {
+          "version": "6.7.0",
+          "date": "2025-07-31",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_parameter: Fix `version` not being updated when `description` changes"
+        },
+        {
+          "version": "5.94.0",
+          "date": "2025-04-03",
+          "kind": "note",
+          "text": "resource/aws_ssm_parameter: The `overwrite` argument is no longer deprecated"
+        },
+        {
+          "version": "5.89.0",
+          "date": "2025-02-27",
+          "kind": "enhancement",
+          "text": "resource/aws_ssm_parameter: Remove `PreferWriteOnlyAttribute` validation"
+        },
+        {
+          "version": "5.87.0",
+          "date": "2025-02-13",
+          "kind": "enhancement",
+          "text": "resource/aws_ssm_parameter: Add `value_wo` write-only attribute"
+        },
+        {
+          "version": "5.65.0",
+          "date": "2024-08-29",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_parameter: Fix `ValidationException: Parameter ARN is not supported for this operation` errors when deleting resources imported by ARN"
+        }
+      ]
+    },
+    "aws_storagegateway_gateway": {
+      "since": "1.28.0",
+      "firstSeen": "1.28.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "6.9.0",
+          "date": "2025-08-14",
+          "kind": "bugfix",
+          "text": "resource/aws_storagegateway_gateway: Handle `InvalidGatewayRequestException: The specified gateway is not connected` errors during Read by using the `ListGateways` API to return minimal information about a disconnected gateway. This functionality requires the `storagegateway:Lis…"
+        },
+        {
+          "version": "5.23.0",
+          "date": "2023-10-26",
+          "kind": "bugfix",
+          "text": "resource/aws_storagegateway_gateway: Support the value `0` (representing Sunday) for `maintenance_start_time.day_of_week`"
+        },
+        {
+          "version": "4.23.0",
+          "date": "2022-07-22",
+          "kind": "bugfix",
+          "text": "resource/aws_storagegateway_gateway: Only manage `average_download_rate_limit_in_bits_per_sec` and `average_upload_rate_limit_in_bits_per_sec` when gateway type supports rate limits"
+        },
+        {
+          "version": "4.9.0",
+          "date": "2022-04-07",
+          "kind": "enhancement",
+          "text": "resource/aws_storagegateway_gateway: Add `maintenance_start_time` argument"
+        },
+        {
+          "version": "3.52.0",
+          "date": "2021-07-29",
+          "kind": "enhancement",
+          "text": "resource/aws_storagegateway_gateway: Add new option for gateway_type, `FILE_FSX_SMB`, to be used with `aws_storagegateway_file_system_association`"
+        },
+        {
+          "version": "3.38.0",
+          "date": "2021-04-30",
+          "kind": "bugfix",
+          "text": "resource/aws_storagegateway_gateway: Correctly handle additional error message returned in some regions"
+        },
+        {
+          "version": "3.33.0",
+          "date": "2021-03-18",
+          "kind": "enhancement",
+          "text": "resource/aws_storagegateway_gateway: Add support for `smb_file_share_visibility`."
+        },
+        {
+          "version": "3.20.0",
+          "date": "2020-12-03",
+          "kind": "other",
+          "text": "resource/aws_storagegateway_gateway - add `timeout_in_seconds`, `organizational_unit`, `domain_controllers` arguments for `smb_active_directory_settings` block."
+        },
+        {
+          "version": "3.20.0",
+          "date": "2020-12-03",
+          "kind": "other",
+          "text": "resource/aws_storagegateway_gateway - add `smb_active_directory_settings. active_directory_status`, `ec2_instance_id`, `endpoint_type`, `host_environment`, and `gateway_network_interface` attributes."
+        },
+        {
+          "version": "3.20.0",
+          "date": "2020-12-03",
+          "kind": "other",
+          "text": "resource/aws_storagegateway_gateway - add plan time validations for `smb_guest_password`, `smb_active_directory_settings. username`, `smb_active_directory_settings. password`, `smb_active_directory_settings. domain_name`, `gateway_timezone`, and `gateway_name`."
+        }
+      ]
+    },
+    "aws_subnet": {
+      "firstSeen": "1.32.0",
+      "total": 34,
+      "changes": [
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "enhancement",
+          "text": "resource/aws_subnet: Add `network_firewall_connectivity_type` attribute"
+        },
+        {
+          "version": "6.56.0",
+          "date": "2026-07-22",
+          "kind": "bugfix",
+          "text": "resource/aws_subnet: Wait for IPAM to release its CIDR on delete"
+        },
+        {
+          "version": "6.43.0",
+          "date": "2026-04-29",
+          "kind": "enhancement",
+          "text": "resource/aws_subnet: Automatically detect and dissociate GuardDuty-managed VPC endpoints during `terraform destroy` when they block subnet deletion"
+        },
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "bugfix",
+          "text": "resource/aws_subnet: Fixed IPv6 CIDR block validation and assignment to IPAM-provisioned subnets."
+        },
+        {
+          "version": "6.33.0",
+          "date": "2026-02-18",
+          "kind": "bugfix",
+          "text": "resource/aws_subnet: Allows providing a `cidr_block` when allocating a subnet from an IPAM resource pool."
+        },
+        {
+          "version": "6.33.0",
+          "date": "2026-02-18",
+          "kind": "bugfix",
+          "text": "resource/aws_subnet: Fix `expected ipv6_netmask_length to be one of [44 48 52 56 60], got 64` validation error"
+        },
+        {
+          "version": "6.29.0",
+          "date": "2026-01-28",
+          "kind": "bugfix",
+          "text": "resource/aws_subnet: Mark `ipv6_cidr_block` as `ForceNew` when the existing IPv6 subnet was created with `assign_ipv6_address_on_create = true`"
+        },
+        {
+          "version": "6.9.0",
+          "date": "2025-08-14",
+          "kind": "enhancement",
+          "text": "resource/aws_subnet: Add resource identity support"
+        },
+        {
+          "version": "5.17.0",
+          "date": "2023-09-14",
+          "kind": "bugfix",
+          "text": "resource/aws_subnet: Fix destroy error when there is a lingering ENI for DMS"
+        },
+        {
+          "version": "5.13.0",
+          "date": "2023-08-18",
+          "kind": "bugfix",
+          "text": "resource/aws_subnet: Fix allowing IPv6 to be enabled in an update after initial creation with IPv4 only"
+        }
+      ]
+    },
+    "aws_vpc": {
+      "firstSeen": "0.1.3",
+      "total": 32,
+      "changes": [
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "enhancement",
+          "text": "resource/aws_vpc: Add `network_firewall_association` attribute"
+        },
+        {
+          "version": "6.43.0",
+          "date": "2026-04-29",
+          "kind": "enhancement",
+          "text": "resource/aws_vpc: Automatically detect and remove GuardDuty-managed VPC endpoints and security groups during `terraform destroy` when they block VPC deletion"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2026-01-07",
+          "kind": "bugfix",
+          "text": "resource/aws_vpc: Fix `reading EC2 VPC (...) default Security Group: empty result` and `reading EC2 VPC (...) main Route Table: empty result` errors when importing RAM-shared VPCs. This fixes a regression introduced in v6.17.0"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "bugfix",
+          "text": "resource/aws_vpc: Correctly set `ipv6_cidr_block` when the VPC has multiple associated IPv6 CIDRs"
+        },
+        {
+          "version": "5.61.0",
+          "date": "2024-08-01",
+          "kind": "enhancement",
+          "text": "resource/aws_vpc: Support `ipv6_cidr_block` sizes between `/44` and `/60` in increments of /4"
+        },
+        {
+          "version": "5.61.0",
+          "date": "2024-08-01",
+          "kind": "enhancement",
+          "text": "resource/aws_vpc: Support `ipv6_netmask_length` values between `44` and `60` in increments of 4"
+        },
+        {
+          "version": "5.31.0",
+          "date": "2023-12-15",
+          "kind": "bugfix",
+          "text": "resource/aws_vpc: Increase IPAM pool allocation deletion timeout from 20 minutes to 35 minutes"
+        },
+        {
+          "version": "5.3.0",
+          "date": "2023-06-13",
+          "kind": "bugfix",
+          "text": "resource/aws_vpc: Fix `reading EC2 VPC (vpc-abcd1234) Attribute (enableDnsSupport): couldn't find resource` errors when reading new resource"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-05-25",
+          "kind": "breaking",
+          "text": "resource/aws_vpc: With the retirement of EC2-Classic the `enable_classiclink` and `enable_classiclink_dns_support` attributes have been removed"
+        },
+        {
+          "version": "4.64.0",
+          "date": "2023-04-20",
+          "kind": "bugfix",
+          "text": "resource/aws_vpc: Don't overwrite any configured value for `ipv6_ipam_pool_id` with _IPAM Managed_"
+        }
+      ]
+    },
+    "aws_wafv2_web_acl": {
+      "since": "2.67.0",
+      "firstSeen": "2.67.0",
+      "total": 64,
+      "changes": [
+        {
+          "version": "6.73.0",
+          "date": "2026-11-11",
+          "kind": "bugfix",
+          "text": "resource/aws_wafv2_web_acl: Preserve concurrent rule changes when retrying an optimistic lock conflict if neither `rule` nor `rule_json` has a planned change"
+        },
+        {
+          "version": "6.69.0",
+          "date": "2026-10-14",
+          "kind": "enhancement",
+          "text": "resource/aws_wafv2_web_acl: Add `monetize` action to the rule `action` block and add the `monetization_config` argument"
+        },
+        {
+          "version": "6.65.0",
+          "date": "2026-09-16",
+          "kind": "bugfix",
+          "text": "resource/aws_wafv2_web_acl: Fix `field_to_match.single_header.name` and `field_to_match.single_query_argument.name` rejecting values the AWS WAF API accepts, such as names containing `.`"
+        },
+        {
+          "version": "6.59.0",
+          "date": "2026-08-12",
+          "kind": "enhancement",
+          "text": "resource/aws_wafv2_web_acl: Add `pre_parse_text_transformation` argument to `byte_match_statement`, `regex_match_statement`, `regex_pattern_set_reference_statement`, `size_constraint_statement`, `sqli_match_statement`, and `xss_match_statement` rule statements"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2026-03-18",
+          "kind": "bugfix",
+          "text": "resource/aws_wafv2_web_acl: Fix `enable_machine_learning` in `aws_managed_rules_bot_control_rule_set` incorrectly defaulting to `false` instead of reflecting the AWS default of `true`"
+        },
+        {
+          "version": "6.12.0",
+          "date": "2025-09-04",
+          "kind": "bugfix",
+          "text": "resource/aws_wafv2_web_acl: Fix performance of update when the WebACL has a large number of rules"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "bugfix",
+          "text": "resource/aws_wafv2_web_acl: Add missing flattening of `name` in `response_inspection.header` blocks for `AWSManagedRulesATPRuleSet` and `AWSManagedRulesACFPRuleSet` to avoid persistent plan diffs"
+        },
+        {
+          "version": "6.5.0",
+          "date": "2025-07-24",
+          "kind": "enhancement",
+          "text": "resource/aws_wafv2_web_acl: Add `statement.rate_based_statement.custom_key.asn` argument"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "enhancement",
+          "text": "resource/aws_wafv2_web_acl: Add `aws_managed_rules_anti_ddos_rule_set` to `managed_rule_group_configs` configuration block in support of L7 DDoS protection"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2025-06-18",
+          "kind": "breaking",
+          "text": "resource/aws_wafv2_web_acl: `rule.statement.managed_rule_group_statement.managed_rule_group_configs.aws_managed_rules_bot_control_rule_set.enable_machine_learning` now defaults to `false`"
+        }
+      ]
+    },
+    "aws_workspaces_workspace": {
+      "since": "2.62.0",
+      "firstSeen": "2.62.0",
+      "total": 8,
+      "changes": [
+        {
+          "version": "5.94.0",
+          "date": "2025-04-03",
+          "kind": "bugfix",
+          "text": "resource/aws_workspaces_workspace: Properly update `workspace_properties.running_mode_auto_stop_timeout_in_minutes` when modified"
+        },
+        {
+          "version": "4.11.0",
+          "date": "2022-04-22",
+          "kind": "enhancement",
+          "text": "resource/aws_workspaces_workspace: Additional supported values for `workspace_properties.compute_type_name` argument"
+        },
+        {
+          "version": "3.22.0",
+          "date": "2020-12-18",
+          "kind": "other",
+          "text": "resource/aws_workspaces_workspace: Prevent panic from terminated WorkSpace"
+        },
+        {
+          "version": "3.21.0",
+          "date": "2020-12-11",
+          "kind": "other",
+          "text": "resource/aws_workspaces_workspace: Add failed request error code along with message"
+        },
+        {
+          "version": "3.15.0",
+          "date": "2020-11-12",
+          "kind": "other",
+          "text": "resource/aws_workspaces_workspace: Add configurable timeouts"
+        },
+        {
+          "version": "3.12.0",
+          "date": "2020-10-22",
+          "kind": "other",
+          "text": "resource/aws_workspaces_workspace: Fix terminated state resolution"
+        },
+        {
+          "version": "3.5.0",
+          "date": "2020-09-03",
+          "kind": "other",
+          "text": "resource/aws_workspaces_workspace: Prevent error when `workspace_properties` `running_mode` is set to `ALWAYS_ON`"
+        },
+        {
+          "version": "2.62.0",
+          "date": "2020-05-15",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    }
+  }
+}

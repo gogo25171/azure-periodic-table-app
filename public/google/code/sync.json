@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "terraform": {
+    "provider": {
+      "source": "hashicorp/google",
+      "namespace": "hashicorp",
+      "name": "google",
+      "repository": "https://github.com/hashicorp/terraform-provider-google"
+    },
+    "collectedAt": "2026-12-08T23:31:21Z",
+    "version": "8.12.0",
+    "publishedAt": "2026-11-17T19:43:29Z",
+    "ref": "v8.12.0",
+    "commit": "5d2ae61997230ec12262ca575657308dbcbfa70b",
+    "changelog": {
+      "files": [
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v0.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v1.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v2.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v3.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v4.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v5.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v6.md",
+        "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v7.md"
+      ],
+      "resources": 36
+    },
+    "summary": {
+      "resources": 36,
+      "failed": 0
+    },
+    "resources": {
+      "gcp-alloydb-cluster": {
+        "type": "google_alloydb_cluster"
+      },
+      "gcp-app-engine": {
+        "type": "google_app_engine_application"
+      },
+      "gcp-artifact-registry": {
+        "type": "google_artifact_registry_repository"
+      },
+      "gcp-bigquery": {
+        "type": "google_bigquery_dataset"
+      },
+      "gcp-bigtable-instance": {
+        "type": "google_bigtable_instance"
+      },
+      "gcp-cloud-build-trigger": {
+        "type": "google_cloudbuild_trigger"
+      },
+      "gcp-cloud-dns": {
+        "type": "google_dns_managed_zone"
+      },
+      "gcp-cloud-functions": {
+        "type": "google_cloudfunctions2_function",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-08T23:31:21Z"
+      },
+      "gcp-cloud-load-balancing": {
+        "type": "google_compute_forwarding_rule"
+      },
+      "gcp-cloud-nat": {
+        "type": "google_compute_router_nat"
+      },
+      "gcp-cloud-run": {
+        "type": "google_cloud_run_v2_service"
+      },
+      "gcp-cloud-sql": {
+        "type": "google_sql_database_instance"
+      },
+      "gcp-cloud-storage": {
+        "type": "google_storage_bucket"
+      },
+      "gcp-compute-engine": {
+        "type": "google_compute_instance"
+      },
+      "gcp-dataflow-job": {
+        "type": "google_dataflow_job"
+      },
+      "gcp-dataproc-cluster": {
+        "type": "google_dataproc_cluster"
+      },
+      "gcp-filestore": {
+        "type": "google_filestore_instance",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-08T23:31:21Z"
+      },
+      "gcp-firestore": {
+        "type": "google_firestore_database"
+      },
+      "gcp-firewall-rule": {
+        "type": "google_compute_firewall"
+      },
+      "gcp-gke": {
+        "type": "google_container_cluster"
+      },
+      "gcp-gke-node-pool": {
+        "type": "google_container_node_pool"
+      },
+      "gcp-iam-member": {
+        "type": "google_project_iam_member",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-08T23:31:21Z"
+      },
+      "gcp-instance-group-manager": {
+        "type": "google_compute_instance_group_manager",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-08T23:31:21Z"
+      },
+      "gcp-kms-crypto-key": {
+        "type": "google_kms_crypto_key"
+      },
+      "gcp-logging-sink": {
+        "type": "google_logging_project_sink"
+      },
+      "gcp-memorystore-redis": {
+        "type": "google_redis_instance",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-08T23:31:21Z"
+      },
+      "gcp-monitoring-alert-policy": {
+        "type": "google_monitoring_alert_policy"
+      },
+      "gcp-persistent-disk": {
+        "type": "google_compute_disk"
+      },
+      "gcp-pubsub-topic": {
+        "type": "google_pubsub_topic"
+      },
+      "gcp-secret-manager-secret": {
+        "type": "google_secret_manager_secret",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-08T23:31:21Z"
+      },
+      "gcp-service-account": {
+        "type": "google_service_account",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-08T23:31:21Z"
+      },
+      "gcp-spanner-instance": {
+        "type": "google_spanner_instance"
+      },
+      "gcp-subnet": {
+        "type": "google_compute_subnetwork"
+      },
+      "gcp-vertex-ai-endpoint": {
+        "type": "google_vertex_ai_endpoint"
+      },
+      "gcp-vpc": {
+        "type": "google_compute_network"
+      },
+      "gcp-workstations-cluster": {
+        "type": "google_workstations_workstation_cluster"
+      }
+    },
+    "history": [
+      {
+        "collectedAt": "2026-12-08T23:31:21Z",
+        "version": "8.12.0",
+        "commit": "5d2ae61997230ec12262ca575657308dbcbfa70b",
+        "added": [
+          "gcp-iam-member",
+          "gcp-service-account"
+        ],
+        "modified": [
+          "gcp-cloud-functions",
+          "gcp-filestore",
+          "gcp-instance-group-manager",
+          "gcp-memorystore-redis",
+          "gcp-secret-manager-secret"
+        ],
+        "removed": [],
+        "failed": []
+      }
+    ]
+  }
+}

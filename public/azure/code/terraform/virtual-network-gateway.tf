@@ -11,7 +11,7 @@ resource "azurerm_virtual_network_gateway" "main" {
   sku           = "Basic"
 
   ip_configuration {
-    name                          = "vgw-${local.naming_suffix}"
+    name                          = "vnetGatewayConfig"
     public_ip_address_id          = azurerm_public_ip.main.id
     private_ip_address_allocation = "Dynamic"
     subnet_id                     = azurerm_subnet.main.id
@@ -21,7 +21,7 @@ resource "azurerm_virtual_network_gateway" "main" {
     address_space = ["10.2.0.0/24"]
 
     root_certificate {
-      name = "vgw-${local.naming_suffix}"
+      name = "DigiCert-Federated-ID-Root-CA"
 
       public_cert_data = <<EOF
 MIIDuzCCAqOgAwIBAgIQCHTZWCM+IlfFIRXIvyKSrjANBgkqhkiG9w0BAQsFADBn
@@ -49,7 +49,7 @@ EOF
     }
 
     revoked_certificate {
-      name       = "vgw-${local.naming_suffix}"
+      name       = "Verizon-Global-Root-CA"
       thumbprint = "912198EEF23DCAC40939312FEE97DD560BAE49B1"
     }
   }

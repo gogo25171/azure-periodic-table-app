@@ -13,12 +13,12 @@ resource "aws_imagebuilder_image_recipe" "main" {
     component_arn = aws_imagebuilder_component.main.arn
 
     parameter {
-      name  = "recipe-${local.naming_suffix}"
+      name  = "Parameter1"
       value = "Value1"
     }
 
     parameter {
-      name  = "recipe-${local.naming_suffix}"
+      name  = "Parameter2"
       value = "Value2"
     }
   }

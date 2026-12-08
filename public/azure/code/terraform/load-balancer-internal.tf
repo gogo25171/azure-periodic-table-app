@@ -4,8 +4,7 @@ resource "azurerm_lb" "main" {
   resource_group_name = azurerm_resource_group.main.name
 
   frontend_ip_configuration {
-    name                          = "lbi-${local.naming_suffix}"
-    subnet_id                     = azurerm_subnet.main.id
-    private_ip_address_allocation = "Dynamic"
+    name                 = "PublicIPAddress"
+    public_ip_address_id = azurerm_public_ip.main.id
   }
 }

@@ -8,7 +8,7 @@ resource "aws_wafv2_web_acl" "main" {
   }
 
   rule {
-    name     = "waf-${local.naming_suffix}"
+    name     = "rule-1"
     priority = 1
 
     override_action {
@@ -17,7 +17,7 @@ resource "aws_wafv2_web_acl" "main" {
 
     statement {
       managed_rule_group_statement {
-        name        = "waf-${local.naming_suffix}"
+        name        = "AWSManagedRulesCommonRuleSet"
         vendor_name = "AWS"
 
         rule_action_override {
@@ -25,7 +25,7 @@ resource "aws_wafv2_web_acl" "main" {
             count {}
           }
 
-          name = "waf-${local.naming_suffix}"
+          name = "SizeRestrictions_QUERYSTRING"
         }
 
         rule_action_override {
@@ -33,7 +33,7 @@ resource "aws_wafv2_web_acl" "main" {
             count {}
           }
 
-          name = "waf-${local.naming_suffix}"
+          name = "NoUserAgent_HEADER"
         }
 
         scope_down_statement {

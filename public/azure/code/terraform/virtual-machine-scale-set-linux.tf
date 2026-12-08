@@ -28,11 +28,11 @@ resource "azurerm_linux_virtual_machine_scale_set" "main" {
   }
 
   network_interface {
-    name    = "vmss-${local.naming_suffix}"
+    name    = "main"
     primary = true
 
     ip_configuration {
-      name      = "vmss-${local.naming_suffix}"
+      name      = "internal"
       primary   = true
       subnet_id = azurerm_subnet.internal.id
     }
