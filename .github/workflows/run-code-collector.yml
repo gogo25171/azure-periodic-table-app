@@ -41,6 +41,10 @@ jobs:
         python -m pip install --upgrade pip
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
+    # Offline tests of the parsers and of sync.json (python/tests).
+    - name: Test the collector helpers
+      run: python -m unittest discover -s tests
+
     - name: Execute terraform-collector.py
       run: python3 terraform-collector.py
 
