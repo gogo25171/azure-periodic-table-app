@@ -88,6 +88,15 @@ The chat panel of the resource sheet is off by default. Set `ENABLE_CHAT` to
 OPENAI_API_KEY=sk-...
 ```
 
+## MCP server
+
+```bash
+NEXT_PUBLIC_ENABLE_MCP=true
+```
+
+Exposes the catalog to coding agents at `POST /api/mcp` and shows the
+**Connect an agent** button. See [MCP server](../features/mcp.md).
+
 ## Analytics
 
 ```bash

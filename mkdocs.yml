@@ -74,6 +74,7 @@ plugins:
             Cloud providers: Fournisseurs cloud
             Languages: Langues
             Admin dashboard: Interface admin
+            MCP server: Serveur MCP
             Deployment: Déploiement
             Docker: Docker
             Vercel: Vercel
@@ -148,6 +149,7 @@ nav:
       - Cloud providers: features/providers.md
       - Languages: features/languages.md
       - Admin dashboard: features/admin.md
+      - MCP server: features/mcp.md
   - Deployment:
       - Docker: deployment/docker.md
       - Vercel: deployment/vercel.md

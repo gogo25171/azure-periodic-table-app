@@ -15,7 +15,7 @@ These are inlined in the browser bundle at build time. Never put a secret here.
 | `NEXT_PUBLIC_SHOW_BRAND_TITLE` | `true` | Shows the title of that block. |
 | `NEXT_PUBLIC_BRAND_LOGO_URL` | *(empty)* | Image served from `public/` used instead of the default icon, e.g. `/my-logo.svg`. |
 | `NEXT_PUBLIC_BRAND_URL` | *(empty)* | Makes the branding block a link. |
-| `NEXT_PUBLIC_SITE_URL` | `https://azureperiodictable.com/` | URL copied by the share button. |
+| `NEXT_PUBLIC_SITE_URL` | `https://azureperiodictable.com/` | URL copied by the share button, also the base of the resource links returned by the MCP server. |
 | `NEXT_PUBLIC_BASE_PATH` | *(empty)* | Prefix used to resolve icons and assets when hosted under a sub-directory. |
 | `NEXT_PUBLIC_SHOW_GITHUB` | `true` | Shows the GitHub icon. |
 | `NEXT_PUBLIC_SHOW_LINKEDIN` | `true` | Shows the LinkedIn icon (header and share popover). |
@@ -27,6 +27,7 @@ These are inlined in the browser bundle at build time. Never put a secret here.
 | `NEXT_PUBLIC_DOCS_URL` | GitHub Pages site | Target of the documentation icon. |
 | `NEXT_PUBLIC_DEFAULT_LANGUAGE` | `en` | Language of the first render (`en` or `fr`). |
 | `NEXT_PUBLIC_LOG_LEVEL` | `info` in dev, `warn` in prod | `silent`, `error`, `warn`, `info` or `debug`. |
+| `NEXT_PUBLIC_ENABLE_MCP` | `false` | Enables the MCP server for coding agents (`POST /api/mcp`) and its "Connect an agent" button. See [MCP server](../features/mcp.md). |
 
 Boolean variables accept `true/1/yes/on` and `false/0/no/off`; anything else
 falls back to the default.
