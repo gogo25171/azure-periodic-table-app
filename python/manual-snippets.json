@@ -1,0 +1,24 @@
+{
+  "azure": {
+    "analysis-services-server": "Administrator UPN as a variable instead of the documentation's placeholder address.",
+    "bot-service": "terraformUrl points at azurerm_cognitive_account, whose example is a Face account.",
+    "container-kubernetes-service": "Node VM size as a variable.",
+    "content-safety-service": "Shares the azurerm_cognitive_account page: kind ContentSafety, the example is a Face account.",
+    "cosmos-db-account": "A plain SQL (GlobalDocumentDB) account in the resource group region; the documentation example is a MongoDB account with fixed regions.",
+    "dns-zone": "Domain name as a variable.",
+    "document-intelligence-service": "Shares the azurerm_cognitive_account page: kind FormRecognizer, the example is a Face account.",
+    "face-service": "Shares the azurerm_cognitive_account page: the SKU is a variable.",
+    "immersive-reader-service": "Shares the azurerm_cognitive_account page: kind ImmersiveReader, the example is a Face account.",
+    "language-service": "Shares the azurerm_cognitive_account page: kind TextAnalytics, the example is a Face account.",
+    "local-network-gateway": "On-premises gateway address as a variable.",
+    "openai-service": "Shares the azurerm_cognitive_account page: kind OpenAI, the example is a Face account.",
+    "service-fabric-managed-cluster": "terraformUrl points at azurerm_service_fabric_cluster, not the managed cluster.",
+    "speech-service": "Shares the azurerm_cognitive_account page: kind SpeechServices, the example is a Face account.",
+    "sql-managed-instance": "Administrator credentials as variables instead of the documentation's literal password.",
+    "sql-server": "Administrator credentials as variables instead of the documentation's literal password.",
+    "synapse-analytics-workspace": "Administrator password as a sensitive variable instead of a literal.",
+    "translator-service": "Shares the azurerm_cognitive_account page: kind TextTranslation, the example is a Face account.",
+    "video-indexer-service": "terraformUrl points at azurerm_cognitive_account, whose example is a Face account.",
+    "vision-service": "Shares the azurerm_cognitive_account page: kind ComputerVision, the example is a Face account."
+  }
+}
