@@ -12,6 +12,8 @@ import {
   appendToArray,
   quote,
   templateQuote,
+  locateItem,
+  setItemField,
 } from '../scripts/lib/edit-data-file.mjs';
 
 const SAMPLE = `import { Categories } from '../constants';
@@ -102,4 +104,39 @@ test('an unterminated array is reported instead of silently truncating', () => {
     () => locateColumns('export const columns: ColumnType[] = [\n  {\n'),
     /Unterminated array literal/
   );
+});
+
+test('setItemField replaces, appends and removes a single line field', () => {
+  const source = [
+    'export const columns: ColumnType[] = [',
+    '  {',
+    '    items: [',
+    '      {',
+    "        id: 'a',",
+    "        slug: 'x-',",
+    '        terraformCode: `multi',
+    'line`,',
+    '      },',
+    '      {',
+    "        id: 'b',",
+    "        slug: 'y-',",
+    '      },',
+    '    ],',
+    '  },',
+    '];',
+  ].join('\n');
+
+  assert.equal(locateItem(source, 'missing'), null);
+  const replaced = setItemField(source, 'b', 'slug', "it's-");
+  assert.match(replaced, /id: 'b',\n {8}slug: 'it\\'s-',/);
+  assert.match(replaced, /id: 'a',\n {8}slug: 'x-',/);
+
+  const appended = setItemField(source, 'b', 'lifecycle', 'Retired.');
+  assert.match(appended, /slug: 'y-',\n {8}lifecycle: 'Retired.',\n {6}\}/);
+
+  const removed = setItemField(source, 'a', 'slug', undefined);
+  assert.doesNotMatch(removed.slice(0, removed.indexOf("id: 'b'")), /slug/);
+
+  assert.throws(() => setItemField(source, 'a', 'terraformCode', 'x'), /single line/);
+  assert.throws(() => setItemField(source, 'missing', 'slug', 'x'), /not found/);
 });

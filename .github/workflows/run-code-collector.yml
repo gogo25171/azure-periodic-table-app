@@ -44,6 +44,14 @@ jobs:
     - name: Execute terraform-collector.py
       run: python3 terraform-collector.py
 
+    # Snapshot of Microsoft's private endpoint DNS page (src/app/data/private-endpoint-dns.json).
+    # The script refuses to drop a group ID or to parse an unexpected table: the
+    # snippets still go to the pull request, and the last step turns the run red.
+    - name: Execute refresh-private-endpoint-dns.py
+      id: private-endpoint-dns
+      continue-on-error: true
+      run: python3 refresh-private-endpoint-dns.py
+
     - name: Check for changes
       id: git-diff
       run: |
@@ -81,3 +89,9 @@ jobs:
         fi
       env:
         GH_TOKEN: ${{ github.token }}
+
+    - name: Report a failed private endpoint DNS refresh
+      if: steps.private-endpoint-dns.outcome == 'failure'
+      run: |
+        echo "::error::refresh-private-endpoint-dns.py failed: compare https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns with src/app/data/private-endpoint-dns.json."
+        exit 1

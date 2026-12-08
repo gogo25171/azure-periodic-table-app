@@ -84,20 +84,25 @@ test('private endpoints are read from dnsConfiguration', () => {
   };
   assert.deepEqual(getPrivateEndpoints(item), {
     clouds: {
-      Commercial: {
-        subresources: ['blob'],
-        privateDnsZones: ['privatelink.blob.core.windows.net'],
-        publicDnsForwarders: ['blob.core.windows.net'],
-      },
+      Commercial: [
+        {
+          groups: ['blob'],
+          zones: ['privatelink.blob.core.windows.net'],
+          forwarders: ['blob.core.windows.net'],
+        },
+      ],
     },
+    target: undefined,
+    related: false,
+    note: undefined,
+    source: 'catalog',
   });
   assert.equal(getPrivateEndpoints({}), undefined);
 });
 
-test('at least one Azure resource exposes private endpoint zones', () => {
-  assert.ok(
-    catalog.some(
-      (entry) => entry.provider === 'azure' && getPrivateEndpoints(entry.item)
-    )
-  );
+test('Azure resources get their private endpoint zones from the Microsoft snapshot', () => {
+  const storage = findResource('storage-account');
+  const info = getPrivateEndpoints(storage.item);
+  assert.equal(info.source, 'microsoft');
+  assert.ok(info.clouds.Commercial.some((record) => record.zones.includes('privatelink.blob.core.windows.net')));
 });

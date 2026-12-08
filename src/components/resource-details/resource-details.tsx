@@ -20,6 +20,7 @@ import {
 } from '@/lib/provider-links';
 import { resourcePath } from '@/lib/routes';
 import type { ApiVersionInfo, SnippetVersions } from '@/lib/snippet-versions';
+import type { PrivateEndpointInfo } from '@/lib/private-endpoint-types';
 import { cn } from '@/lib/utils';
 import CodeSnippet from '../code-snippet';
 import LanguageSelector from '../language-selector';
@@ -63,11 +64,14 @@ export default function ResourceDetails({
   item,
   provider,
   versions,
+  privateEndpoints,
   pageUrl,
 }: {
   item: Item;
   provider: CloudProvider;
   versions: SnippetVersions;
+  /** Resolved on the server by `getPrivateEndpoints`, Azure only. */
+  privateEndpoints?: PrivateEndpointInfo;
   pageUrl: string;
 }) {
   const t = useTranslation();
@@ -115,7 +119,7 @@ export default function ResourceDetails({
   ].filter((example) => example.code?.trim());
 
   const dnsClouds = DNS_CLOUDS.filter(
-    ({ key }) => (item.dnsConfiguration?.[key]?.subresourceNames?.length ?? 0) > 0
+    ({ key }) => (privateEndpoints?.clouds[key]?.length ?? 0) > 0
   );
 
   const sections: OutlineSection[] = [
@@ -296,33 +300,37 @@ export default function ResourceDetails({
                 {t('sidebar.privateEndpointsDescription')}
               </p>
               <div className="space-y-6">
-                {dnsClouds.map(({ key, label }) => {
-                  const dns = item.dnsConfiguration![key]!;
-                  const rows: [TranslationKey, string[]][] = [
-                    ['sidebar.subResourceNames', dns.subresourceNames],
-                    ['sidebar.privateDnsZoneNames', dns.privateDnsZoneNames],
-                    ['sidebar.publicDnsForwarders', dns.publicDnsForwarderNames],
-                  ];
-                  return (
-                    <div key={key} className="dns-cloud">
-                      <h3 className="mb-2 text-lg font-semibold">{t(label)}</h3>
-                      <dl className="space-y-3">
-                        {rows
-                          .filter(([, values]) => values?.length > 0)
-                          .map(([rowLabel, values]) => (
-                            <div key={rowLabel}>
-                              <dt className="text-sm text-muted-foreground">{t(rowLabel)}</dt>
-                              <dd className="flex flex-wrap">
-                                {values.map((value) => (
-                                  <CopyBox key={value} text={value} />
-                                ))}
-                              </dd>
-                            </div>
-                          ))}
-                      </dl>
-                    </div>
-                  );
-                })}
+                {dnsClouds.map(({ key, label }) => (
+                  <div key={key} className="dns-cloud">
+                    <h3 className="mb-2 text-lg font-semibold">{t(label)}</h3>
+                    {privateEndpoints!.clouds[key]!.map((record) => {
+                      const rows: [TranslationKey, string[]][] = [
+                        ['sidebar.subResourceNames', record.groups],
+                        ['sidebar.privateDnsZoneNames', record.zones],
+                        ['sidebar.publicDnsForwarders', record.forwarders],
+                      ];
+                      return (
+                        <dl
+                          key={record.groups.join(',')}
+                          className="space-y-3 border-b border-border py-3 last:border-b-0"
+                        >
+                          {rows
+                            .filter(([, values]) => values.length > 0)
+                            .map(([rowLabel, values]) => (
+                              <div key={rowLabel}>
+                                <dt className="text-sm text-muted-foreground">{t(rowLabel)}</dt>
+                                <dd className="flex flex-wrap">
+                                  {values.map((value) => (
+                                    <CopyBox key={value} text={value} />
+                                  ))}
+                                </dd>
+                              </div>
+                            ))}
+                        </dl>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
             </Section>
           )}

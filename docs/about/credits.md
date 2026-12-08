@@ -1,5 +1,16 @@
 # Credits
 
+## Original project
+
+This app is a fork of
+[jsoconno/azure-periodic-table-app](https://github.com/jsoconno/azure-periodic-table-app),
+the Azure periodic table created by Justin O'Connor and Reilly O'Donnell
+(copyright 2023, AGPL-3.0, see `LICENSE`). The Azure catalog took in its
+catalog review of December 2026 (commit `a275273`), see
+[Cloud providers](../features/providers.md). The fork no longer follows that
+repository: it has taken its own direction (several providers, admin
+dashboard, translations).
+
 ## Contributors
 
 Everyone who has committed to this repository, in order of first contribution.
@@ -25,7 +36,7 @@ Bot accounts (Dependabot, Renovate, the snippet collector) are filtered out.
 
 - AWS SVG icon: <https://github.com/weibeld/aws-icons-svg/blob/main/misc/aws/AWS_80.svg>
 - Google Cloud SVG icon: Copilot / Claude Code
-- Azure SVG icon: bundled with the original project
+- Azure SVG icon: bundled with the [original project](#original-project)
 - OVHcloud SVG icon: <https://github.com/simple-icons/simple-icons>
 - Scaleway SVG icon: <https://github.com/simple-icons/simple-icons>
 - Azure resource icon pack: [Microsoft Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)
@@ -54,6 +65,11 @@ the service.
 - Bicep and ARM snippets: the
   [Azure templates reference](https://learn.microsoft.com/en-us/azure/templates/)
   on Microsoft Learn.
+- Azure private endpoint DNS: Microsoft's
+  [private endpoint DNS page](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns),
+  refreshed weekly by `python/refresh-private-endpoint-dns.py`; the snapshot
+  format, the parent resources and the guidance notes come from the original
+  project, [jsoconno/azure-periodic-table-app](https://github.com/jsoconno/azure-periodic-table-app).
 - Latest provider releases: the public
   [Terraform registry](https://registry.terraform.io/) API.
 - Naming conventions: the documentation of each provider, and for Azure the

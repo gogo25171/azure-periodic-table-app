@@ -28,6 +28,16 @@ merging: the collector takes the *first* Terraform block of the provider docs,
 which is sometimes a data source or a `provider` block rather than the
 resource itself.
 
+The same run refreshes `src/app/data/private-endpoint-dns.json` from
+Microsoft's [private endpoint DNS page](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns).
+In the pull request, check that a removed zone or group is really gone from the
+page. When the run is red on the *Report a failed private endpoint DNS refresh*
+step, the script refused the page (a group ID disappeared, or a table changed
+shape): read the error, compare the page with the snapshot, and fix
+`python/refresh-private-endpoint-dns.py` or update the snapshot by hand. A new
+ARM type on the page appears in the snapshot by itself; if the catalog has no
+resource for it, consider adding one (step 3).
+
 ## 3. New services
 
 The datasets only grow by hand. For each provider, compare its catalogue with
@@ -60,6 +70,10 @@ the table and add what is missing with `yarn add:resource`:
 
 - Cells whose resource left the registry: the *stale* section of the weekly
   issue, or `yarn detect:resources` (lines starting with `!`).
+- When Microsoft retires an Azure service, set its `lifecycle` to a sentence
+  that starts with `Retired` (or `Discontinued`) and names the replacement: the
+  sheet shows it in red, warns above the snippets and drops the Private
+  Endpoints card. Keep the resource and its snippets for existing deployments.
 - Resources whose `terraformUrl` is pinned to an old provider release instead
   of `/latest/`: the resource sheet flags them, and they usually mean the
   resource was removed from the provider. Decide whether to keep, replace or

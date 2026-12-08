@@ -9,6 +9,8 @@
 import type { Item } from '@/app/data/azure';
 import { providerDatasets } from '@/lib/data-audit';
 import { parseTerraformUrl } from '@/lib/snippet-versions';
+import { getPrivateEndpoints as resolvePrivateEndpoints } from '@/lib/private-endpoints';
+import type { Guidance, PrivateEndpointRecord } from '@/lib/private-endpoint-types';
 
 export type CatalogEntry = { provider: string; item: Item };
 
@@ -114,43 +116,35 @@ export function searchCatalog(query: string, options: SearchOptions = {}) {
 export const CLOUDS = ['Commercial', 'Government', 'China'] as const;
 export type Cloud = (typeof CLOUDS)[number];
 
-export type PrivateEndpointRecord = {
-  subresources: string[];
-  privateDnsZones: string[];
-  publicDnsForwarders: string[];
-};
+export type { PrivateEndpointRecord } from '@/lib/private-endpoint-types';
 
 export type PrivateEndpoints = {
-  clouds: Partial<Record<Cloud, PrivateEndpointRecord>>;
-  /** Owning resource when the endpoint is created on a parent (not in this dataset yet). */
+  /** Records per cloud, one per group of the Microsoft table; a cloud without records is absent. */
+  clouds: Partial<Record<Cloud, PrivateEndpointRecord[]>>;
+  /** ARM type the private endpoint is created on. */
   target?: string;
-  related?: string;
-  /** Guidance when there is no DNS record (not in this dataset yet). */
-  note?: string;
+  /** True when that target is a parent resource, not the resource itself. */
+  related: boolean;
+  /** Advice for resources with a caveat or no DNS record of their own. */
+  note?: Guidance;
+  /** `microsoft` for the snapshot of the Microsoft page, `catalog` for `dnsConfiguration`. */
+  source: 'microsoft' | 'catalog';
 };
 
 const CLOUD_KEYS = { Commercial: 'commercial', Government: 'government', China: 'china' } as const;
 
 /**
- * Private endpoint data of a resource. Today it is read from the inline
- * `dnsConfiguration` of the dataset; this is the only function to change if
- * the data moves to a dedicated file (e.g. the author's `private-endpoints.ts`).
+ * Private endpoint data of a resource, from the same resolver as the resource
+ * sheet (Microsoft DNS snapshot first, `dnsConfiguration` as a fallback), with
+ * the cloud names the MCP tools use.
  */
 export function getPrivateEndpoints(item: Item): PrivateEndpoints | undefined {
-  const dns = item.dnsConfiguration;
-  if (!dns) return undefined;
+  const info = resolvePrivateEndpoints(item);
+  if (!info) return undefined;
   const clouds: PrivateEndpoints['clouds'] = {};
   for (const cloud of CLOUDS) {
-    const entry = dns[CLOUD_KEYS[cloud]];
-    if (!entry) continue;
-    const record = {
-      subresources: entry.subresourceNames ?? [],
-      privateDnsZones: entry.privateDnsZoneNames ?? [],
-      publicDnsForwarders: entry.publicDnsForwarderNames ?? [],
-    };
-    if (record.subresources.length || record.privateDnsZones.length) {
-      clouds[cloud] = record;
-    }
+    const records = info.clouds[CLOUD_KEYS[cloud]];
+    if (records?.length) clouds[cloud] = records;
   }
-  return Object.keys(clouds).length ? { clouds } : undefined;
+  return { clouds, target: info.target, related: info.related, note: info.note, source: info.source };
 }

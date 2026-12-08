@@ -41,7 +41,7 @@ checks before each commit. Bypass it once with `git commit --no-verify`.
 | `ci.yml` | every push, pull requests | Lint, types, tests, data checks, build, contributors list. |
 | `dependency-check.yml` | weekly, manual, changes to the lockfile | Writes the outdated packages and advisories to the job summary. |
 | `docs.yml` | changes under `docs/` or `mkdocs.yml` | Builds MkDocs in strict mode and deploys to GitHub Pages. |
-| `run-code-collector.yml` | weekly, manual | Refreshes the Terraform snippets and opens a pull request. |
+| `run-code-collector.yml` | weekly, manual | Refreshes the Terraform snippets and the Azure private endpoint DNS snapshot, and opens a pull request. |
 | `detect-new-resources.yml` | weekly, manual | Diffs the Terraform registry with the datasets and opens or updates one issue per provider (`new-resources` label); never commits. |
 | `docker-build.yml` | changes under `docker/` | Builds and pushes the Docker image. |
 

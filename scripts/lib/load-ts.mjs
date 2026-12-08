@@ -63,7 +63,10 @@ export function loadTsModule(filePath, { fresh = false } = {}) {
 
   const localRequire = (specifier) => {
     const resolved = resolveLocal(specifier, absolute);
-    return resolved ? loadTsModule(resolved, { fresh }) : require(specifier);
+    if (!resolved) return require(specifier);
+    // JSON data (e.g. the private endpoint DNS snapshot) is parsed, not transpiled.
+    if (resolved.endsWith('.json')) return JSON.parse(fs.readFileSync(resolved, 'utf8'));
+    return loadTsModule(resolved, { fresh });
   };
 
   const factory = new Function(

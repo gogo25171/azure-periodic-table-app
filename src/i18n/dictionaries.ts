@@ -107,13 +107,28 @@ const en = {
   'sidebar.privateEndpoints': 'Private Endpoints',
   'sidebar.privateEndpointsDescription':
     'Details to successfully deploy private endpoints on Azure.',
-  'sidebar.subResourceNames': 'Sub-Resource Names',
+  'sidebar.subResourceNames': 'Target sub-resources (group IDs)',
   'sidebar.privateDnsZoneNames': 'Private DNS Zone Names',
   'sidebar.publicDnsForwarders': 'Public DNS Zone Forwarders',
   'sidebar.commercial': 'Commercial',
   'sidebar.government': 'Government',
   'sidebar.china': 'China',
   'sidebar.openFullPage': 'Open the full page',
+  'privateEndpoints.target': 'Private endpoint target',
+  'privateEndpoints.relatedTarget': 'Create the private endpoint on the parent resource',
+  'privateEndpoints.groupHint':
+    'Pick the group ID of the connection you need. The groups and DNS records available depend on the cloud, the region, the SKU and the enabled features.',
+  'privateEndpoints.guidance': 'Service networking guidance',
+  'privateEndpoints.reference': 'Microsoft private endpoint DNS reference and exceptions',
+  'privateEndpoints.catalogSource':
+    'This resource is not listed on the Microsoft page: these values are maintained in the catalog.',
+  'catalogNotes.lifecycle': 'Lifecycle notice',
+  'catalogNotes.retired': 'Retired service',
+  'catalogNotes.retiredCode':
+    'This service is retired: the snippets below are kept as a reference for existing deployments and are unlikely to deploy.',
+  'catalogNotes.namingSource': 'Naming source',
+  'catalogNotes.namingKey': 'Key in the naming utility',
+  'catalogNotes.catalogAbbreviation': 'Abbreviation chosen by the catalog (no official source)',
 
   'admin.title': 'Data Health Dashboard',
   'admin.subtitle':
@@ -314,13 +329,28 @@ const fr: Dictionary = {
   'sidebar.privateEndpoints': 'Points de terminaison privés',
   'sidebar.privateEndpointsDescription':
     'Informations nécessaires au déploiement des points de terminaison privés sur Azure.',
-  'sidebar.subResourceNames': 'Noms de sous-ressources',
+  'sidebar.subResourceNames': 'Sous-ressources cibles (ID de groupe)',
   'sidebar.privateDnsZoneNames': 'Noms de zones DNS privées',
   'sidebar.publicDnsForwarders': 'Redirecteurs DNS publics',
   'sidebar.commercial': 'Commercial',
   'sidebar.government': 'Gouvernement',
   'sidebar.china': 'Chine',
   'sidebar.openFullPage': 'Ouvrir en pleine page',
+  'privateEndpoints.target': 'Cible du point de terminaison privé',
+  'privateEndpoints.relatedTarget': 'Créer le point de terminaison privé sur la ressource parente',
+  'privateEndpoints.groupHint':
+    "Choisissez l'ID de groupe de la connexion voulue. Les groupes et les enregistrements DNS disponibles dépendent du cloud, de la région, de la SKU et des fonctionnalités activées.",
+  'privateEndpoints.guidance': 'Conseils réseau du service',
+  'privateEndpoints.reference': 'Référence Microsoft des DNS de points de terminaison privés et exceptions',
+  'privateEndpoints.catalogSource':
+    'Cette ressource ne figure pas sur la page Microsoft : ces valeurs sont tenues à jour dans le catalogue.',
+  'catalogNotes.lifecycle': 'Cycle de vie',
+  'catalogNotes.retired': 'Service retiré',
+  'catalogNotes.retiredCode':
+    'Ce service est retiré : les extraits ci-dessous restent une référence pour les déploiements existants et ont peu de chances de se déployer.',
+  'catalogNotes.namingSource': 'Source de la règle de nommage',
+  'catalogNotes.namingKey': "Clé dans l'outil de nommage",
+  'catalogNotes.catalogAbbreviation': 'Abréviation choisie par le catalogue (pas de source officielle)',
 
   'admin.title': 'Tableau de bord des données',
   'admin.subtitle':

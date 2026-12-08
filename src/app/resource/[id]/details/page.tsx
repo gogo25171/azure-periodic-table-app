@@ -12,6 +12,7 @@ import ResourceDetails from '@/components/resource-details/resource-details';
 import { siteConfig } from '@/config';
 import { PROVIDER_NAMES } from '@/lib/provider-links';
 import { allResources, findResource } from '@/lib/resource-catalog';
+import { getPrivateEndpoints } from '@/lib/private-endpoints';
 import { readCodeSnippets } from '@/lib/resource-code';
 import { absoluteUrl, resourceDetailsPath } from '@/lib/routes';
 import {
@@ -63,11 +64,15 @@ export default async function Page({ params }: RouteProps) {
     arm: parseArmApiVersion(code.armCode),
   };
 
+  // Resolved here so the DNS snapshot stays on the server.
+  const privateEndpoints = provider === 'azure' ? getPrivateEndpoints(item) : undefined;
+
   return (
     <ResourceDetails
       item={{ ...item, ...code }}
       provider={provider}
       versions={versions}
+      privateEndpoints={privateEndpoints}
       pageUrl={absoluteUrl(resourceDetailsPath(id), siteConfig.url)}
     />
   );

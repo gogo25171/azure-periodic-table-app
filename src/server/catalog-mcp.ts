@@ -154,6 +154,7 @@ export function createCatalogServer({ siteUrl, onLookup }: CatalogServerOptions)
             relatedResource: networking?.related,
             records,
             guidance: networking?.note,
+            source: networking?.source,
             coverage:
               'An empty mapping means the catalog has no published DNS records for this selection. Consult the service documentation for support.',
             reference: 'https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns',

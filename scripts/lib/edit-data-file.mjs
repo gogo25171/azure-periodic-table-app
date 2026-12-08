@@ -115,3 +115,50 @@ export function templateQuote(value) {
     .replace(/`/g, '\\`')
     .replace(/\$\{/g, '\\${')}\``;
 }
+
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Returns the range of the resource whose `id` is `id`, or null. */
+export function locateItem(source, id) {
+  const idLine = new RegExp(`\\n[ \\t]*id:\\s*(['"])${escapeRegExp(id)}\\1,`);
+  for (const column of locateColumns(source).elements) {
+    for (const item of locateItems(source, column).elements) {
+      if (idLine.test(source.slice(item.start, item.end))) return item;
+    }
+  }
+  return null;
+}
+
+/** Matches a complete single line string literal, with its trailing comma. */
+const SINGLE_LINE_STRING = /^\s*(['"])(?:\\.|(?!\1).)*\1,?\s*$/;
+
+/**
+ * Sets one top-level string field of a resource, or removes it when `value`
+ * is undefined. A missing field is appended at the end of the object. Only
+ * single line string values can be replaced: template literals and nested
+ * objects are refused rather than corrupted.
+ */
+export function setItemField(source, id, field, value) {
+  const item = locateItem(source, id);
+  if (!item) throw new Error(`Resource "${id}" not found`);
+  const text = source.slice(item.start, item.end);
+  const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const indent = /\n([ \t]*)id:/.exec(text)[1];
+  const line = new RegExp(`\\r?\\n${indent}${escapeRegExp(field)}:([^\\r\\n]*)`).exec(text);
+  const replacement = value === undefined ? '' : `${eol}${indent}${field}: ${quote(value)},`;
+
+  let updated = text;
+  if (line) {
+    if (!SINGLE_LINE_STRING.test(line[1])) {
+      throw new Error(`"${field}" of "${id}" is not a single line string`);
+    }
+    updated = text.slice(0, line.index) + replacement + text.slice(line.index + line[0].length);
+  } else if (value !== undefined) {
+    const close = text.lastIndexOf('}');
+    const closingIndent = text.slice(text.lastIndexOf('\n', close) + 1, close);
+    const body = text.slice(0, close).replace(/\s*$/, '');
+    const comma = body.endsWith(',') || body.endsWith('{') ? '' : ',';
+    updated = `${body}${comma}${replacement}${eol}${closingIndent}}`;
+  }
+  return source.slice(0, item.start) + updated + source.slice(item.end);
+}

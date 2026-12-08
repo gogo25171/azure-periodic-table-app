@@ -70,11 +70,57 @@ On 2026-12-06 the Azure dataset took in the catalog review published upstream
 commit `a275273`, December 4, 2026): 47 new resources, corrected names,
 descriptions, links, restrictions and lifecycle notices, the naming source of
 each entry (`namingSource`, `namingKey`) and the refreshed Terraform, Bicep and
-ARM files. The fork kept its own ids, prefixes, icons, private endpoint DNS,
+ARM files. The fork kept its own ids, prefixes, icons,
 `hashicorp/azurerm` registry links and short name lengths (`1-63`), its column
 layout, and its own snippets wherever both sides had changed them or the upstream
 file has no API version. Bicep and ARM files that only read an existing resource
 were not imported.
+
+Follow-up (2026-12-08): the two duplicate prefixes became the official CAF ones
+(`cosno-` for a Cosmos DB account, `evgs-` for an Event Grid subscription), the
+13 lengths kept by the fork were checked against Microsoft's naming rules, and
+the sidebar shows `lifecycle` and the naming source, with a warning above the
+snippets of a retired service (upstream deleted those snippets; the fork keeps
+them for existing deployments). The snippets that still
+differ from upstream were compared again and kept: the Terraform files are
+regenerated every week from the provider docs, and the upstream Bicep, ARM and
+`azapi` files that differ only read an existing resource. The private endpoint
+data was replaced, see below.
+
+## Azure private endpoints
+
+The Private Endpoints card of an Azure resource reads
+`src/app/data/private-endpoint-dns.json`, a snapshot of Microsoft's
+[private endpoint DNS page](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns)
+keyed by ARM type, and `src/lib/private-endpoints.ts` resolves each resource
+against it on the server. Both were ported from upstream (December 2026); they
+replaced the hand-written `dnsConfiguration` of 59 resources: 35 of the 54 that
+still get a card disagreed with the Microsoft page (zones or clouds), and the 5
+others are retired or legacy (three Cognitive Services, two HDInsight cluster
+types).
+
+- **Every cloud**: public, Government and China tabs, each with the group IDs,
+  the private DNS zones and the public zones to forward, all copyable.
+- **Parent resource**: 36 resources connect through another one (a Blob
+  container through its storage account with the `blob` / `blob_secondary`
+  groups, a SQL database through its server, an App Service Environment through
+  each app). `RELATED_TARGETS` lists them.
+- **Notes**: 36 resources show a short caveat with a link (Premium tier
+  required, Front Door Premium origins, Application Gateway frontends, no DNS
+  record of their own...): 17 notes by id in `GUIDANCE`, 4 by ARM type.
+- **Retired services** and legacy HDInsight cluster types get no card.
+- **Fallback**: a type missing from the Microsoft page can still carry a
+  `dnsConfiguration` in `azure.ts`; the card then says the values are
+  maintained by the catalog.
+
+The snapshot is refreshed by `python/refresh-private-endpoint-dns.py`, run by
+the weekly `run-code-collector.yml` workflow together with the snippet
+collector. The script refuses to write a snapshot that lost a group ID, or a
+table it cannot parse: the snippets still reach their pull request and the run
+turns red, see the [maintenance checklist](../contributing/maintenance.md).
+`yarn validate:data` warns about a redundant `dnsConfiguration`
+(`superseded-dns-configuration`) and about an id of `RELATED_TARGETS` or
+`GUIDANCE` that no longer exists (`stale-private-endpoint-mapping`).
 
 ## Icons
 

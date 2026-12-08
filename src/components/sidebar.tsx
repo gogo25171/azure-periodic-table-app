@@ -17,6 +17,9 @@ import { Icons } from './ui/icons';
 import { ChatBox } from './chatbox';
 import { URLBox } from './ui/url-box';
 import { useTranslation } from '@/i18n/LanguageContext';
+import { LifecycleNotice, NamingSourceDetails, RetiredCodeNotice } from './catalog-notes';
+import { PrivateEndpointsCard } from './private-endpoints-card';
+import type { PrivateEndpointInfo } from '@/lib/private-endpoint-types';
 import type { SnippetVersions } from '@/lib/snippet-versions';
 import { resourceDetailsPath } from '@/lib/routes';
 import {
@@ -49,10 +52,13 @@ export default function Sidebar({
   activeElement,
   provider = 'azure',
   versions = {},
+  privateEndpoints,
 }: {
   activeElement: Item | null;
   provider?: string;
   versions?: SnippetVersions;
+  /** Resolved on the server by `getPrivateEndpoints`, Azure only. */
+  privateEndpoints?: PrivateEndpointInfo;
 }) {
   const [open, setOpen] = useState(true);
   const isMobile = useMobile();
@@ -136,19 +142,6 @@ ALWAYS return valid markdown.
       .join(' ');
   }
 
-  const hasPrivateEndpointData = (element: Item) => {
-    const { dnsConfiguration } = element;
-    if (!dnsConfiguration) return false;
-
-    const { commercial, government, china } = dnsConfiguration;
-
-    return (
-      (commercial?.subresourceNames?.length ?? 0) > 0 ||
-      (government?.subresourceNames?.length ?? 0) > 0 ||
-      (china?.subresourceNames?.length ?? 0) > 0
-    );
-  };
-
   return (
     <Sheet
       open={open}
@@ -183,6 +176,7 @@ ALWAYS return valid markdown.
           {t('sidebar.openFullPage')}
         </Link>
       </SheetHeader>
+      <LifecycleNotice item={activeElement} />
 
 
 
@@ -284,6 +278,7 @@ ALWAYS return valid markdown.
                 <Label>{t('sidebar.scope')}</Label>
                 <p>{activeElement?.scope || 'N/A'}</p>
               </div>
+              <NamingSourceDetails item={activeElement} />
             </CardContent>
           </Card>
         </div>
@@ -296,6 +291,7 @@ ALWAYS return valid markdown.
               <CardDescription>{t('sidebar.codeDescription')}</CardDescription>
             </CardHeader>
             <CardContent>
+              <RetiredCodeNotice item={activeElement} />
               <Tabs defaultValue="terraform">
                 <TabsList>
                   <TabsTrigger value="terraform">Terraform</TabsTrigger>
@@ -393,138 +389,8 @@ ALWAYS return valid markdown.
           </Card>
         </div>
 
-        {/* Private Endpoints Card */}
-        {hasPrivateEndpointData(activeElement) && (
-          <div className="my-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>{t('sidebar.privateEndpoints')}</CardTitle>
-                <CardDescription>
-                  {t('sidebar.privateEndpointsDescription')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Tabs defaultValue="commercial">
-                  <TabsList>
-                    {(activeElement?.dnsConfiguration?.commercial?.subresourceNames?.length ?? 0) > 0 && (
-                      <TabsTrigger value="commercial">{t('sidebar.commercial')}</TabsTrigger>
-                    )}
-                    {(activeElement?.dnsConfiguration?.government?.subresourceNames?.length ?? 0) > 0 && (
-                      <TabsTrigger value="government">{t('sidebar.government')}</TabsTrigger>
-                    )}
-                    {(activeElement?.dnsConfiguration?.china?.subresourceNames?.length ?? 0) > 0 && (
-                      <TabsTrigger value="china">{t('sidebar.china')}</TabsTrigger>
-                    )}
-                  </TabsList>
-
-                  {(activeElement?.dnsConfiguration?.commercial?.subresourceNames?.length ?? 0) > 0 && (
-                    <TabsContent value="commercial">
-                      <div className="mt-6">
-                        <Label>{t('sidebar.subResourceNames')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.commercial?.subresourceNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                      <div className="mt-6">
-                        <Label>{t('sidebar.privateDnsZoneNames')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.commercial?.privateDnsZoneNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                      <div className="mt-6">
-                        <Label>{t('sidebar.publicDnsForwarders')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.commercial?.publicDnsForwarderNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                    </TabsContent>
-                  )}
-
-                  {(activeElement?.dnsConfiguration?.government?.subresourceNames?.length ?? 0) > 0 && (
-                    <TabsContent value="government">
-                      <div className="mt-6">
-                        <Label>{t('sidebar.subResourceNames')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.government?.subresourceNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                      <div className="mt-6">
-                        <Label>{t('sidebar.privateDnsZoneNames')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.government?.privateDnsZoneNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                      <div className="mt-6">
-                        <Label>{t('sidebar.publicDnsForwarders')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.government?.publicDnsForwarderNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                    </TabsContent>
-                  )}
-
-                  {(activeElement?.dnsConfiguration?.china?.subresourceNames?.length ?? 0) > 0 && (
-                    <TabsContent value="china">
-                      <div className="mt-6">
-                        <Label>{t('sidebar.subResourceNames')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.china?.subresourceNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                      <div className="mt-6">
-                        <Label>{t('sidebar.privateDnsZoneNames')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.china?.privateDnsZoneNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                      <div className="mt-6">
-                        <Label>{t('sidebar.publicDnsForwarders')}</Label>
-                        <div className="flex flex-wrap">
-                          {activeElement?.dnsConfiguration?.china?.publicDnsForwarderNames?.map(
-                            (name, index) => (
-                              <CopyBox key={index} text={name} />
-                            )
-                          )}
-                        </div>
-                      </div>
-                    </TabsContent>
-                  )}
-                </Tabs>
-              </CardContent>
-            </Card>
-          </div>
+        {privateEndpoints && (
+          <PrivateEndpointsCard key={activeElement.id} info={privateEndpoints} />
         )}
       </SheetContent>
     </Sheet>

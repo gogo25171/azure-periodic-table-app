@@ -7,6 +7,11 @@ import * as googleData from '@/app/data/google';
 import * as ovhData from '@/app/data/ovh';
 import * as scalewayData from '@/app/data/scaleway';
 import type { Item } from '@/app/data/azure';
+import {
+  GUIDANCE as PRIVATE_ENDPOINT_GUIDANCE,
+  RELATED_TARGETS,
+  getPrivateEndpoints,
+} from '@/lib/private-endpoints';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -95,6 +100,20 @@ const EXPECTED_FIELDS: (keyof Item)[] = [
 ];
 
 const KNOWN_CATEGORIES = new Set<string>(Object.values(Categories));
+
+/**
+ * Naming prefixes shared on purpose, per provider. The official abbreviation
+ * (Microsoft's Cloud Adoption Framework list for Azure) is given per resource
+ * type, and some tiles split one type in two: the Windows and Linux scale sets
+ * are both `Microsoft.Compute/virtualMachineScaleSets`, abbreviated `vmss`.
+ * The resource ids are listed so that a third resource taking the same prefix
+ * is still reported by the `duplicate-slug` rule.
+ */
+export const SHARED_SLUGS: Record<string, Record<string, string[]>> = {
+  azure: {
+    'vmss-': ['virtual-machine-scale-set-windows', 'virtual-machine-scale-set-linux'],
+  },
+};
 
 /**
  * Snippet directories under public/<provider>/code/ and the extension the
@@ -302,6 +321,33 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
       }
     }
 
+    // Private endpoints: the Microsoft snapshot wins over `dnsConfiguration`,
+    // and the parent targets and notes are keyed by id.
+    if (provider === 'azure') {
+      for (const item of items) {
+        const info = getPrivateEndpoints(item);
+        if (item.dnsConfiguration && info?.source === 'microsoft') {
+          push(
+            'warning',
+            'superseded-dns-configuration',
+            item,
+            `\`dnsConfiguration\` is ignored: the Microsoft DNS snapshot covers ${info.target ?? 'this resource'}. ` +
+              'Remove the field.'
+          );
+        }
+      }
+      const ids = new Set(items.map((item) => item.id));
+      for (const id of [...Object.keys(RELATED_TARGETS), ...Object.keys(PRIVATE_ENDPOINT_GUIDANCE)]) {
+        if (ids.has(id)) continue;
+        push(
+          'warning',
+          'stale-private-endpoint-mapping',
+          null,
+          `src/lib/private-endpoints.ts maps "${id}", which matches no Azure resource id: renamed or deleted resource?`
+        );
+      }
+    }
+
     // A snippet whose name matches no id is never read: the resource was
     // renamed or deleted and the collector left its file behind.
     if (options.listSnippetFiles) {
@@ -324,7 +370,8 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
     }
 
     for (const [slug, owners] of Array.from(slugs.entries())) {
-      if (owners.length > 1) {
+      const shared = SHARED_SLUGS[provider]?.[slug] ?? [];
+      if (owners.length > 1 && !owners.every((owner) => shared.includes(owner))) {
         findings.push({
           severity: 'warning',
           rule: 'duplicate-slug',

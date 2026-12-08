@@ -163,3 +163,25 @@ test('the snippet files on disk all belong to a resource', () => {
   );
   assert.deepEqual(orphans.map((finding) => finding.message), []);
 });
+
+test('a naming prefix shared on purpose is accepted, a third owner is not', () => {
+  const { SHARED_SLUGS } = loadDataAudit();
+  const items = providerDatasets.azure.columns.flatMap((column) => column.items);
+  const sharedIds = SHARED_SLUGS.azure['vmss-'];
+  assert.deepEqual(
+    items.filter((item) => item.slug === 'vmss-').map((item) => item.id).sort(),
+    [...sharedIds].sort()
+  );
+  const duplicates = (findings) =>
+    findings.filter((finding) => finding.rule === 'duplicate-slug' && finding.provider === 'azure');
+  assert.deepEqual(duplicates(report.findings).map((finding) => finding.message), []);
+
+  const intruder = { ...items[0], id: 'vmss-intruder', slug: 'vmss-' };
+  providerDatasets.azure.columns.push({ items: [intruder] });
+  try {
+    const [finding] = duplicates(auditProviders().findings);
+    assert.match(finding.message, /"vmss-" is shared by 3 resources/);
+  } finally {
+    providerDatasets.azure.columns.pop();
+  }
+});
