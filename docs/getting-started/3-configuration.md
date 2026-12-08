@@ -121,6 +121,18 @@ Exposes the catalog to coding agents at `POST /api/mcp` and shows the
 
 ## Analytics
 
+Usage tracking with a self-hosted Umami instance is off by default. Both
+variables turn it on (page views, MCP and chat events); rebuild after a change:
+
+```bash
+NEXT_PUBLIC_UMAMI_SCRIPT_URL=https://stats.example.com/script.js
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=4f1c...e9
+```
+
+See [Usage tracking](../features/usage-tracking.md). Google Analytics is still
+available on its own; set it before building, since the static pages read it
+during the build:
+
 ```bash
 GA_TRACKING_ID=G-XXXXXXXXXX
 ```

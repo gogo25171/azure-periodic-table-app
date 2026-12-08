@@ -23,6 +23,7 @@ every variable is optional. The ones that matter most in production:
 | `NEXT_PUBLIC_DEFAULT_LANGUAGE` | Language of the first render. |
 | `NEXT_PUBLIC_LOG_LEVEL` | `warn` by default in production. |
 | `ADMIN_PASSWORD` | Enables `/admin`. Leave it empty to keep it disabled. |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Usage tracking with a self-hosted Umami. |
 | `GA_TRACKING_ID` | Google Analytics. |
 | `OPENAI_API_KEY` | Only if `ENABLE_CHAT` is turned on. |
 

@@ -68,6 +68,13 @@ instead of code.
   `NEXT_PUBLIC_SITE_URL` (403 otherwise), so pages of other sites cannot call it
   from a visitor's browser. Command-line agents send no `Origin`.
 
+## Usage tracking
+
+With [usage tracking](usage-tracking.md) on, the route records `MCP connected`
+(with the client name) for each `initialize` and `MCP lookup` (with the tool
+name) for each successful tool call, after the response has gone out; the
+dialog records `MCP setup opened`. Nothing is recorded while Umami is off.
+
 ## Code map
 
 | File | Role |
@@ -78,6 +85,7 @@ instead of code.
 | `src/lib/catalog.ts` | Provider-agnostic catalog: search, lookup by id, private endpoints. |
 | `src/lib/mcp-config.ts` | Feature flag and public site URL. |
 | `src/components/connect-agent.tsx` | The "Connect an agent" dialog. |
+| `src/server/usage.ts` | Usage events sent to Umami (optional). |
 
 The catalog reads `providerDatasets` from `src/lib/data-audit.ts`, so a provider
 added with `yarn add:provider` is searchable without touching the MCP code.
