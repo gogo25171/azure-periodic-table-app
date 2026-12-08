@@ -21,6 +21,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useTranslation } from '@/i18n/LanguageContext';
 import { NAVIGATION_START_EVENT } from '@/components/navigation-progress';
 import { logger } from '@/lib/logger';
+import Mindmap from '@/components/mindmap';
+import useViewMode from '@/custom-hooks/use-view-mode';
 
 const providerData = {
   azure: azureData,
@@ -49,6 +51,7 @@ export default function TableWrapper({ children }: { children: ReactNode }) {
   const [textSearch, setTextSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<Categories | null>(null);
   const { toggleFullScreen, isFullScreen } = useFullScreen();
+  const [view, setView] = useViewMode();
   const isMobile = useMobile();
   const t = useTranslation();
 
@@ -143,8 +146,21 @@ export default function TableWrapper({ children }: { children: ReactNode }) {
             setOpen={setOpen}
             setTextSearch={setTextSearch}
             toggleFullScreen={toggleFullScreen}
+            view={view}
+            setView={setView}
           />
 
+          {/* Only the visible view is mounted, so it alone carries the export container id. */}
+          {view === 'mindmap' ? (
+            <Mindmap
+              columns={data.columns}
+              providerName={config.name}
+              ProviderIcon={ProviderIcon}
+              textSearch={textSearch}
+              activeCategory={activeCategory}
+              setActiveCategory={setActiveCategory}
+            />
+          ) : (
           <PeriodicTable
             activeCategory={activeCategory}
             setActiveCategory={setActiveCategory}
@@ -155,6 +171,7 @@ export default function TableWrapper({ children }: { children: ReactNode }) {
             columns={data.columns}
             fitHeight={isFullScreen}
           />
+          )}
         </main>
       </div>
     </main>

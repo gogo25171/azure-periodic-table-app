@@ -145,6 +145,13 @@ const en = {
   [`categorySubtitle.${Categories.MIGRATION}`]: 'Move workloads to the cloud',
   [`categorySubtitle.${Categories.SECURITY}`]: 'Control access',
   [`categorySubtitle.${Categories.MANAGEMENT}`]: 'Watch, audit and operate',
+
+  'view.label': 'View',
+  'view.table': 'Periodic table',
+  'view.mindmap': 'Mindmap',
+  'mindmap.resource': '{count} resource',
+  'mindmap.resources': '{count} resources',
+  'mindmap.noMatch': 'No resource matches “{search}”.',
 };
 
 // `Extract<..., string>` keeps the union to string literals: the computed
@@ -283,6 +290,13 @@ const fr: Dictionary = {
   [`categorySubtitle.${Categories.MIGRATION}`]: 'Migrer vos charges de travail vers le cloud',
   [`categorySubtitle.${Categories.SECURITY}`]: 'Contrôler les accès',
   [`categorySubtitle.${Categories.MANAGEMENT}`]: 'Surveiller, auditer et exploiter',
+
+  'view.label': 'Affichage',
+  'view.table': 'Tableau périodique',
+  'view.mindmap': 'Carte mentale',
+  'mindmap.resource': '{count} ressource',
+  'mindmap.resources': '{count} ressources',
+  'mindmap.noMatch': 'Aucune ressource ne correspond à « {search} ».',
 };
 
 export const dictionaries: Record<Language, Dictionary> = { en, fr };
