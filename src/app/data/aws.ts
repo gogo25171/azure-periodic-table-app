@@ -222,7 +222,7 @@ export const columns: ColumnType[] = [
         name: 'ECS Cluster',
         slug: 'ecs-',
         description:
-          'Logical grouping of container tasks and services running on EC2 capacity or on serverless Fargate.',
+          'Logical grouping of container tasks and services running on EC2 capacity or on AWS Fargate, the serverless launch type of ECS, which has no Terraform resource of its own.',
         length: '1-255',
         category: Categories.CONTAINERS,
         learnUrl: 'https://docs.aws.amazon.com/ecs/',
@@ -2101,6 +2101,278 @@ resource "aws_kms_alias" "main" {
 }`,
         pricingReferenceUrl: 'https://aws.amazon.com/lex/pricing/',
         portalUrl: 'https://console.aws.amazon.com/lexv2/',
+      },
+    ],
+  },
+  {
+    items: [
+      {
+        id: 'aws-kinesis-firehose-delivery-stream',
+        name: 'Data Firehose Stream',
+        slug: 'fh-',
+        description:
+          'Amazon Data Firehose, formerly Kinesis Data Firehose: loads streaming data into S3, Redshift, OpenSearch or HTTP endpoints, with optional transformation and batching.',
+        length: '1-64',
+        category: Categories.ANALYTICSANDIOT,
+        learnUrl: 'https://docs.aws.amazon.com/firehose/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesis_firehose_delivery_stream',
+        restrictions:
+          'Letters, numbers, underscores, hyphens and periods. Unique per account and Region.',
+        resource: 'aws_kinesis_firehose_delivery_stream',
+        entity: 'deliveryStreams',
+        scope: 'region',
+        icon: '/aws/icons/Analytics and IoT/aws-amazon-data-firehose.svg',
+        terraformCode: `resource "aws_kinesis_firehose_delivery_stream" "main" {
+  name        = "fh-main"
+  destination = "extended_s3"
+
+  extended_s3_configuration {
+    role_arn   = aws_iam_role.firehose.arn
+    bucket_arn = aws_s3_bucket.main.arn
+  }
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/firehose/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/firehose/',
+      },
+      {
+        id: 'aws-emr-cluster',
+        name: 'EMR Cluster',
+        slug: 'emr-',
+        description:
+          'Managed cluster running Apache Spark, Hive, Presto and other big data frameworks on EC2 instances.',
+        length: '1-256',
+        category: Categories.ANALYTICSANDIOT,
+        learnUrl: 'https://docs.aws.amazon.com/emr/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/emr_cluster',
+        restrictions: 'Unicode characters, including spaces, tabs and line breaks.',
+        resource: 'aws_emr_cluster',
+        entity: 'clusters',
+        scope: 'region',
+        icon: '/aws/icons/Analytics and IoT/aws-amazon-emr.svg',
+        terraformCode: `resource "aws_emr_cluster" "main" {
+  name          = "emr-main"
+  release_label = "emr-7.5.0"
+  applications  = ["Spark"]
+  service_role  = aws_iam_role.emr_service.arn
+
+  ec2_attributes {
+    subnet_id        = aws_subnet.main.id
+    instance_profile = aws_iam_instance_profile.emr.arn
+  }
+
+  master_instance_group {
+    instance_type = "m5.xlarge"
+  }
+
+  core_instance_group {
+    instance_type  = "m5.xlarge"
+    instance_count = 2
+  }
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/emr/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/emr/',
+      },
+      {
+        id: 'aws-config-rule',
+        name: 'Config Rule',
+        slug: 'cfgr-',
+        description:
+          'Evaluates the resource configurations recorded by AWS Config against a managed or custom rule and flags the non-compliant resources.',
+        length: '1-128',
+        category: Categories.MANAGEMENT,
+        learnUrl: 'https://docs.aws.amazon.com/config/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/config_config_rule',
+        restrictions: 'Any characters; the name must contain at least one non-space character.',
+        resource: 'aws_config_config_rule',
+        entity: 'configRules',
+        scope: 'region',
+        icon: '/aws/icons/Management/aws-aws-config.svg',
+        terraformCode: `resource "aws_config_config_rule" "main" {
+  name = "cfgr-s3-versioning"
+
+  source {
+    owner             = "AWS"
+    source_identifier = "S3_BUCKET_VERSIONING_ENABLED"
+  }
+
+  depends_on = [aws_config_configuration_recorder.main]
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/config/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/config/',
+      },
+      {
+        id: 'aws-xray-group',
+        name: 'X-Ray Group',
+        slug: 'xray-',
+        description:
+          'Filter expression that groups the X-Ray traces of a distributed application, with its own service map and CloudWatch metrics.',
+        length: '1-32',
+        category: Categories.MANAGEMENT,
+        learnUrl: 'https://docs.aws.amazon.com/xray/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/xray_group',
+        restrictions: 'Case sensitive and unique. "Default" is a reserved name.',
+        resource: 'aws_xray_group',
+        entity: 'groups',
+        scope: 'region',
+        icon: '/aws/icons/Management/aws-aws-x-ray.svg',
+        terraformCode: `resource "aws_xray_group" "main" {
+  group_name        = "xray-main"
+  filter_expression = "responsetime > 5"
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/xray/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/xray/',
+      },
+      {
+        id: 'aws-ssm-document',
+        name: 'SSM Document',
+        slug: 'ssmdoc-',
+        description:
+          'Systems Manager document defining the actions that Run Command, State Manager or Automation perform on managed nodes.',
+        length: '3-128',
+        category: Categories.MANAGEMENT,
+        learnUrl: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/documents.html',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ssm_document',
+        restrictions:
+          'Letters, numbers and the characters _ - . The prefixes aws, amazon and amzn are reserved.',
+        resource: 'aws_ssm_document',
+        entity: 'documents',
+        scope: 'region',
+        icon: '/aws/icons/Management/aws-aws-systems-manager.svg',
+        terraformCode: `resource "aws_ssm_document" "main" {
+  name          = "ssmdoc-main"
+  document_type = "Command"
+
+  content = jsonencode({
+    schemaVersion = "2.2"
+    description   = "Print the uptime"
+    mainSteps = [{
+      action = "aws:runShellScript"
+      name   = "uptime"
+      inputs = { runCommand = ["uptime"] }
+    }]
+  })
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/systems-manager/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/systems-manager/documents',
+      },
+      {
+        id: 'aws-cloudwatch-metric-alarm',
+        name: 'CloudWatch Alarm',
+        slug: 'alarm-',
+        description:
+          'Watches a CloudWatch metric or metric math expression and triggers SNS notifications, Auto Scaling or EC2 actions when it crosses a threshold.',
+        length: '1-255',
+        category: Categories.MANAGEMENT,
+        learnUrl: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm',
+        restrictions: 'UTF-8 characters, no ASCII control characters. Unique per Region.',
+        resource: 'aws_cloudwatch_metric_alarm',
+        entity: 'alarms',
+        scope: 'region',
+        icon: '/aws/icons/Management/aws-amazon-cloudwatch.svg',
+        terraformCode: `resource "aws_cloudwatch_metric_alarm" "main" {
+  alarm_name          = "alarm-cpu-high"
+  namespace           = "AWS/EC2"
+  metric_name         = "CPUUtilization"
+  statistic           = "Average"
+  period              = 300
+  evaluation_periods  = 2
+  threshold           = 80
+  comparison_operator = "GreaterThanThreshold"
+  alarm_actions       = [aws_sns_topic.main.arn]
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/cloudwatch/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/cloudwatch/home#alarmsV2:',
+      },
+    ],
+  },
+  {
+    items: [
+      {
+        id: 'aws-codedeploy-app',
+        name: 'CodeDeploy Application',
+        slug: 'cd-',
+        description:
+          'Automates deployments to EC2 instances, on-premises servers, Lambda functions and ECS services, with in-place or blue/green strategies.',
+        length: '1-100',
+        category: Categories.DEVTOOLS,
+        learnUrl: 'https://docs.aws.amazon.com/codedeploy/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codedeploy_app',
+        restrictions: 'Up to 100 characters. Unique per account and Region.',
+        resource: 'aws_codedeploy_app',
+        entity: 'applications',
+        scope: 'region',
+        icon: '/aws/icons/Dev Tools/aws-aws-codedeploy.svg',
+        terraformCode: `resource "aws_codedeploy_app" "main" {
+  name             = "cd-main"
+  compute_platform = "Server"
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/codedeploy/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/codesuite/codedeploy/',
+      },
+      {
+        id: 'aws-cloudformation-stack',
+        name: 'CloudFormation Stack',
+        slug: 'cfn-',
+        description:
+          'Provisions and updates the resources declared in a JSON or YAML template as a single unit, rolling back on failure.',
+        length: '1-128',
+        category: Categories.DEVTOOLS,
+        learnUrl: 'https://docs.aws.amazon.com/cloudformation/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudformation_stack',
+        restrictions:
+          'Letters, numbers and hyphens, starting with a letter. Case sensitive, unique per Region.',
+        resource: 'aws_cloudformation_stack',
+        entity: 'stacks',
+        scope: 'region',
+        icon: '/aws/icons/Dev Tools/aws-aws-cloudformation.svg',
+        terraformCode: `resource "aws_cloudformation_stack" "main" {
+  name = "cfn-main"
+
+  template_body = jsonencode({
+    Resources = {
+      Topic = {
+        Type = "AWS::SNS::Topic"
+      }
+    }
+  })
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/cloudformation/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/cloudformation/',
+      },
+      {
+        id: 'aws-bedrock-agent',
+        name: 'Bedrock Agent',
+        slug: 'agent-',
+        description:
+          'Agent that orchestrates a foundation model, action groups and knowledge bases to complete multi-step tasks. Agents built with other frameworks run on Bedrock AgentCore instead.',
+        length: '1-100',
+        category: Categories.AIANDML,
+        learnUrl: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/bedrockagent_agent',
+        restrictions:
+          'Letters and numbers, each optionally followed by a single hyphen or underscore.',
+        resource: 'aws_bedrockagent_agent',
+        entity: 'agents',
+        scope: 'region',
+        icon: '/aws/icons/AI and ML/aws-amazon-bedrock.svg',
+        terraformCode: `resource "aws_bedrockagent_agent" "main" {
+  agent_name              = "agent-main"
+  agent_resource_role_arn = aws_iam_role.bedrock_agent.arn
+  foundation_model        = "amazon.nova-pro-v1:0"
+  instruction             = "You are a friendly assistant who helps answer questions."
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/bedrock/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/bedrock/',
       },
     ],
   },
