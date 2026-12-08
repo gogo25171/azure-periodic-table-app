@@ -8,6 +8,7 @@ import { Icons } from '@/components/ui/icons';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import type { ComponentPropsWithoutRef } from 'react';
 import { URLBox } from './ui/url-box';
+import { useTranslation } from '@/i18n/LanguageContext';
 
 type ChatBoxProps = {
   prompt: string;
@@ -20,6 +21,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
   const [suggestionsVisible, setSuggestionsVisible] = useState(true);
+  const t = useTranslation();
 
   const MAX_REQUESTS = 5;
 
@@ -72,6 +74,14 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
           stream: true,
         }),
       });
+
+      if (response.status === 429) {
+        // Per-visitor quota enforced by the server (src/server/chat-quota.ts).
+        const { retryAfter } = await response.json().catch(() => ({ retryAfter: 60 }));
+        const minutes = Math.max(1, Math.ceil(Number(retryAfter) / 60));
+        setBotResponse(t('chat.quota', { minutes }));
+        return;
+      }
 
       if (!response.ok || !response.body) {
         throw new Error(response.statusText);

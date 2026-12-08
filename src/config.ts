@@ -5,7 +5,7 @@
  * Anything that is not explicitly 'false' / '0' / 'no' keeps the fallback value,
  * so an unset variable never hides a link that used to be visible.
  */
-function envFlag(value: string | undefined, fallback: boolean): boolean {
+export function envFlag(value: string | undefined, fallback: boolean): boolean {
   if (value === undefined || value === '') return fallback;
   const normalized = value.trim().toLowerCase();
   if (['false', '0', 'no', 'off'].includes(normalized)) return false;

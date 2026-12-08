@@ -9,6 +9,7 @@ import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import TableWrapper from '@/components/table-wrapper';
 import NavigationProgress from '@/components/navigation-progress';
+import { analyticsEnabled, umamiConfig } from '@/lib/analytics';
 
 declare global {
   interface Window {
@@ -18,6 +19,10 @@ declare global {
 }
 
 const inter = Inter({ subsets: ['latin'] });
+
+// Read when the layout renders, which is during `next build` for the static
+// pages: set it before building.
+const gaTrackingId = process.env.GA_TRACKING_ID?.trim() ?? '';
 
 const description =
   'An essential resource for cloud developers, engineers, architects, and consultants seeking to understand Azure services. It provides links to Microsoft Learn documentation, examples of infrastructure as code using Terraform, Bicep, and ARM templates, as well as direct links to the Azure Portal for managing and deploying new resources.';
@@ -56,20 +61,32 @@ export default function RootLayout({
       style={{ width: '100%' }}
       suppressHydrationWarning
     >
-      <Script
-        async
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.GA_TRACKING_ID}`}
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
-          gtag('js', new Date());
+      {analyticsEnabled && (
+        <Script
+          defer
+          strategy="afterInteractive"
+          src={umamiConfig.scriptUrl}
+          data-website-id={umamiConfig.websiteId}
+        />
+      )}
+      {gaTrackingId && (
+        <>
+          <Script
+            async
+            strategy="afterInteractive"
+            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaTrackingId)}`}
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){window.dataLayer.push(arguments);}
+              gtag('js', new Date());
 
-          gtag('config', ${process.env.GA_TRACKING_ID});
-        `}
-      </Script>
+              gtag('config', ${JSON.stringify(gaTrackingId).replace(/</g, '\\u003c')});
+            `}
+          </Script>
+        </>
+      )}
       <body className={inter.className} style={{ width: '100%' }}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <LanguageProvider>

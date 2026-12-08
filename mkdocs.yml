@@ -77,6 +77,8 @@ plugins:
             Resource pages: Fiches ressource
             Languages: Langues
             Admin dashboard: Interface admin
+            MCP server: Serveur MCP
+            Usage tracking: Suivi d'usage
             Deployment: Déploiement
             Docker: Docker
             Vercel: Vercel
@@ -154,6 +156,8 @@ nav:
       - Resource pages: features/resource-pages.md
       - Languages: features/languages.md
       - Admin dashboard: features/admin.md
+      - MCP server: features/mcp.md
+      - Usage tracking: features/usage-tracking.md
   - Deployment:
       - Docker: deployment/docker.md
       - Vercel: deployment/vercel.md
