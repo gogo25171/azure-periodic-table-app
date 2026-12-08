@@ -26,7 +26,9 @@ def substitute_values(content, slug, substitutions):
             pattern = re.compile(rf'^(\s*){attribute}\s*=\s*{{.*?}}', re.DOTALL | re.MULTILINE)
             replacement = rf'\1{attribute} = {value}'
         else:
-            pattern = re.compile(rf'^(\s*){attribute}\s*=\s*".*?"', re.MULTILINE)
+            # Only the arguments of the block itself: a nested `name` (stage,
+            # bootstrap action, setting...) is not the resource name.
+            pattern = re.compile(rf'^( {{2}}|\t){attribute}\s*=\s*".*?"', re.MULTILINE)
             replacement = rf'\1{attribute} = {value}'
         content = pattern.sub(replacement, content)
     return content
@@ -63,22 +65,26 @@ def extract_blocks(content, header_pattern):
     i = 0
     while i < len(lines):
         if header.match(lines[i]):
-            end = find_block_end(lines, i)
+            # A block closed on its own line, such as `data "ovh_me" "me" {}`,
+            # would otherwise swallow everything up to the next `}`.
+            one_line = lines[i].count('{') == lines[i].count('}')
+            end = i if one_line else find_block_end(lines, i)
             blocks.append('\n'.join(lines[i:end + 1]))
             i = end
         i += 1
     return blocks
 
-def extract_resources_and_data(content, resource_type):
+def extract_resources_and_data(content, resource_type, transform=lambda block: block):
     """
     Extract the block for a specific resource type from the Terraform content and
-    retain blocks containing "data" or "locals" references.
+    retain blocks containing "data" or "locals" references. `transform` is
+    applied to the resource blocks only, so data sources keep their own names.
     """
     locals_pattern = r'^locals\s*{'
     data_pattern = r'^data\s+".*?"\s+".*?"\s*{'
     resource_pattern = rf'^resource\s+"{resource_type}"\s+".*?"\s*{{'
 
-    resource_blocks = extract_blocks(content, resource_pattern)
+    resource_blocks = [transform(block) for block in extract_blocks(content, resource_pattern)]
     # Dicts dedupe while keeping the documentation order: a set followed the
     # per-run string hash, so every run reshuffled the blocks of the snippets.
     data_blocks = {}
@@ -262,11 +268,13 @@ for cloud in cloud_platforms:
                         "tags": "var.tags",
                     }
 
-                    # Substitute name and location values
-                    content = substitute_values(content, slug, substitutions)
-
-                    # Extract specific resource block
-                    content = extract_resources_and_data(content, f"{cloud_provider}_{resource}")
+                    # Extract the resource block and substitute its name,
+                    # location and tags
+                    content = extract_resources_and_data(
+                        content,
+                        f"{cloud_provider}_{resource}",
+                        lambda block: substitute_values(block, slug, substitutions),
+                    )
 
                     if not content:
                         print(f"Specific resource block not found for {id}!")

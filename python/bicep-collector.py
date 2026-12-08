@@ -20,8 +20,14 @@ def scrape_template_url(url):
         response = requests.get(url, headers=HEADERS, timeout=10)
         if response.status_code == 200:
             soup = BeautifulSoup(response.content, 'html.parser')
-            code_content = soup.find('code', {'class': 'lang-bicep'})
-            return code_content.text if code_content else None
+            # Some pages put usage examples (old API versions, test names)
+            # before the resource format: prefer the `resource symbolicname`
+            # block, which carries the latest API version.
+            blocks = soup.find_all('code', {'class': 'lang-bicep'})
+            for block in blocks:
+                if block.text.lstrip().startswith('resource symbolicname'):
+                    return block.text
+            return blocks[0].text if blocks else None
     except requests.RequestException as e:
         print(f"Error scraping URL {url}: {e}")
     return None
