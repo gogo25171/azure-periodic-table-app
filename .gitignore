@@ -71,3 +71,7 @@ __pycache__/
 
 # Parallel git worktrees (one per workstream), kept inside the project folder
 .worktrees/
+
+# yarn detect:resources output (payloads and local reports)
+/detected*.json
+/.detect-*
