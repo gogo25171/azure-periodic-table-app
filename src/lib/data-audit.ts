@@ -7,6 +7,7 @@ import * as googleData from '@/app/data/google';
 import * as ovhData from '@/app/data/ovh';
 import * as scalewayData from '@/app/data/scaleway';
 import type { Item } from '@/app/data/azure';
+import { PRICE_MAPPED_IDS } from '@/lib/price-catalog';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -149,6 +150,23 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
 
     if (items.length === 0) {
       push('error', 'empty-dataset', null, 'This provider has no resource.');
+    }
+
+    // Providers with a live price source map their resources to it: a mapping
+    // whose id is gone is never used, and an unmapped resource only shows a link.
+    const mappedIds = PRICE_MAPPED_IDS[provider];
+    const priceMapped = mappedIds ? new Set(mappedIds) : null;
+    if (mappedIds) {
+      const ids = new Set(items.map((item) => item.id));
+      for (const id of mappedIds.filter((mapped) => !ids.has(mapped))) {
+        findings.push({
+          severity: 'error',
+          rule: 'orphan-price-mapping',
+          provider,
+          resourceId: id,
+          message: `The price mapping "${id}" in src/lib/price-catalog.ts matches no resource id.`,
+        });
+      }
     }
 
     for (const item of items) {
@@ -299,6 +317,15 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
 
       if (!item.portalUrl) {
         push('info', 'missing-portal', item, 'No portal/console URL.');
+      }
+
+      if (priceMapped && !priceMapped.has(item.id)) {
+        push(
+          'info',
+          'no-price-mapping',
+          item,
+          'No price mapping in src/lib/price-catalog.ts: the sheet only links to the pricing page.'
+        );
       }
     }
 
