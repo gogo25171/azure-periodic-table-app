@@ -50,6 +50,11 @@ the table and add what is missing with `yarn add:resource`:
 - **Naming conventions** (`slug`, `length`, `restrictions`) are never exposed
   by Terraform: take them from the provider documentation (for Azure, the
   *Naming rules and restrictions* page and the CAF abbreviations).
+- **Snippets of the new resources**: the weekly workflow only runs
+  `terraform-collector.py`. For a new Azure resource, also run
+  `bicep-collector.py` and `arm-collector.py` (from `python/`), keep only the
+  files of the new ids, and read every generated Terraform file: the collector
+  replaces every `name = "..."` line, including the ones of data sources.
 
 ## 4. Retired services
 

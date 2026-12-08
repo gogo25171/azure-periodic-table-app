@@ -1,0 +1,22 @@
+{
+  "type": "Microsoft.Communication/communicationServices",
+  "apiVersion": "2026-03-18",
+  "name": "string",
+  "identity": {
+    "type": "string",
+    "userAssignedIdentities": {
+      "{customized property}": {
+      }
+    }
+  },
+  "location": "string",
+  "properties": {
+    "dataLocation": "string",
+    "disableLocalAuth": "bool",
+    "linkedDomains": [ "string" ],
+    "publicNetworkAccess": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
+  }
+}

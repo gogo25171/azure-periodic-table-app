@@ -607,4 +607,157 @@ resource "ovh_cloud_project_user_s3_credential" "main" {
       },
     ],
   },
+  {
+    items: [
+      {
+        id: 'ovh-cloud-project',
+        name: 'Public Cloud Project',
+        slug: 'prj-',
+        description:
+          'Container ordered from OVHcloud that holds Public Cloud instances, storage, networks and managed services, with its own users, quotas and billing.',
+        length: 'N/A',
+        category: Categories.GENERAL,
+        learnUrl: 'https://help.ovhcloud.com/csm/en-public-cloud-compute-create-project',
+        terraformUrl:
+          'https://registry.terraform.io/providers/ovh/ovh/latest/docs/resources/cloud_project',
+        restrictions:
+          'Identified by a generated service name; the description is free text.',
+        resource: 'ovh_cloud_project',
+        entity: 'projects',
+        scope: 'account',
+        icon: '',
+        terraformCode: `data "ovh_me" "current" {}
+
+resource "ovh_cloud_project" "main" {
+  ovh_subsidiary = data.ovh_me.current.ovh_subsidiary
+  description    = "prj-main"
+
+  plan {
+    duration     = "P1M"
+    plan_code    = "project.2018"
+    pricing_mode = "default"
+  }
+}`,
+        pricingReferenceUrl: 'Free',
+        portalUrl: 'https://www.ovh.com/manager/public-cloud/',
+      },
+      {
+        id: 'ovh-vps',
+        name: 'VPS',
+        slug: 'vps-',
+        description:
+          'Virtual private server on a monthly plan with fixed vCores, RAM and storage, ordered and reinstalled through the OVHcloud API.',
+        length: 'N/A',
+        category: Categories.COMPUTEANDWEB,
+        learnUrl: 'https://help.ovhcloud.com/csm/en-vps-getting-started',
+        terraformUrl: 'https://registry.terraform.io/providers/ovh/ovh/latest/docs/resources/vps',
+        restrictions:
+          'Identified by a generated service name; the display name is free text.',
+        resource: 'ovh_vps',
+        entity: 'vps',
+        scope: 'account',
+        icon: '',
+        terraformCode: `data "ovh_me" "current" {}
+
+resource "ovh_vps" "main" {
+  display_name   = "vps-main"
+  ovh_subsidiary = data.ovh_me.current.ovh_subsidiary
+
+  plan = [
+    {
+      duration     = "P1M"
+      plan_code    = "vps-le-2-2-40"
+      pricing_mode = "default"
+
+      configuration = [
+        { label = "vps_datacenter", value = "GRA" },
+        { label = "vps_os", value = "Debian 13" },
+      ]
+    }
+  ]
+}`,
+        pricingReferenceUrl: 'https://www.ovhcloud.com/en/vps/',
+        portalUrl: 'https://www.ovh.com/manager/',
+      },
+      {
+        id: 'ovh-file-storage-share',
+        name: 'File Storage Share',
+        slug: 'fs-',
+        description:
+          'Managed NFS share attached to a private network, mounted by several Public Cloud instances at once.',
+        length: 'N/A',
+        category: Categories.STORAGE,
+        learnUrl: 'https://www.ovhcloud.com/en/public-cloud/file-storage/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/ovh/ovh/latest/docs/resources/cloud_project_file_storage_share',
+        restrictions: 'Identified by a generated UUID; the name is optional free text.',
+        resource: 'ovh_cloud_project_file_storage_share',
+        entity: 'shares',
+        scope: 'region',
+        icon: '',
+        terraformCode: `resource "ovh_cloud_project_file_storage_share" "main" {
+  service_name = var.service_name
+  region_name  = "GRA11"
+  name         = "fs-main"
+  size         = 150
+  type         = "standard-1az"
+  network_id   = ovh_cloud_project_network_private.main.regions_attributes[0].openstackid
+  subnet_id    = ovh_cloud_project_network_private_subnet.main.id
+}`,
+        pricingReferenceUrl: 'https://www.ovhcloud.com/en/public-cloud/prices/',
+        portalUrl: 'https://www.ovh.com/manager/public-cloud/',
+      },
+      {
+        id: 'ovh-okms',
+        name: 'Key Management Service',
+        slug: 'kms-',
+        description:
+          'Regional OKMS domain that stores encryption keys and secrets, exposed through a REST API and KMIP for storage and database encryption.',
+        length: 'N/A',
+        category: Categories.MANAGEMENT,
+        learnUrl: 'https://help.ovhcloud.com/csm/en-kms-quick-start',
+        terraformUrl: 'https://registry.terraform.io/providers/ovh/ovh/latest/docs/resources/okms',
+        restrictions:
+          'Identified by a generated id; the display name is free text.',
+        resource: 'ovh_okms',
+        entity: 'okms',
+        scope: 'region',
+        icon: '',
+        terraformCode: `data "ovh_me" "current" {}
+
+resource "ovh_okms" "main" {
+  ovh_subsidiary = data.ovh_me.current.ovh_subsidiary
+  region         = "eu-west-rbx"
+  display_name   = "kms-main"
+}`,
+        pricingReferenceUrl:
+          'https://www.ovhcloud.com/en/identity-security-operations/key-management-service/',
+        portalUrl: 'https://www.ovh.com/manager/',
+      },
+      {
+        id: 'ovh-logs-stream',
+        name: 'Logs Data Platform Stream',
+        slug: 'ldp-',
+        description:
+          'Graylog stream of a Logs Data Platform account that receives logs from instances, Kubernetes or managed services, with its own retention.',
+        length: 'N/A',
+        category: Categories.MANAGEMENT,
+        learnUrl: 'https://help.ovhcloud.com/csm/en-logs-data-platform-quick-start',
+        terraformUrl:
+          'https://registry.terraform.io/providers/ovh/ovh/latest/docs/resources/dbaas_logs_output_graylog_stream',
+        restrictions: 'Identified by a generated id; the title is free text.',
+        resource: 'ovh_dbaas_logs_output_graylog_stream',
+        entity: 'streams',
+        scope: 'account',
+        icon: '',
+        terraformCode: `resource "ovh_dbaas_logs_output_graylog_stream" "main" {
+  service_name = var.ldp_service_name
+  title        = "ldp-main"
+  description  = "Application logs"
+}`,
+        pricingReferenceUrl: 'https://www.ovhcloud.com/en/logs-data-platform/',
+        portalUrl: 'https://www.ovh.com/manager/',
+      },
+    ],
+  },
 ];

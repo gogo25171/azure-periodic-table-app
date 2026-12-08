@@ -1,0 +1,11 @@
+{
+  "type": "Microsoft.Network/networkSecurityPerimeters",
+  "apiVersion": "2026-05-01",
+  "name": "string",
+  "location": "string",
+  "properties": {
+  },
+  "tags": {
+    "{customized property}": "string"
+  }
+}

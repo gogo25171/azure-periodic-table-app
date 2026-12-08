@@ -73,7 +73,19 @@
     "aws-cloud-map-namespace": "aws-aws-cloud-map",
     "aws-rekognition-collection": "aws-amazon-rekognition",
     "aws-comprehend-document-classifier": "aws-amazon-comprehend",
-    "aws-lex-bot": "aws-amazon-lex"
+    "aws-lex-bot": "aws-amazon-lex",
+    "aws-kinesis-firehose-delivery-stream": "aws-amazon-data-firehose",
+    "aws-emr-cluster": "aws-amazon-emr",
+    "aws-config-rule": "aws-aws-config",
+    "aws-xray-group": "aws-aws-x-ray",
+    "aws-ssm-document": "aws-aws-systems-manager",
+    "aws-cloudwatch-metric-alarm": "aws-amazon-cloudwatch",
+    "aws-codedeploy-app": "aws-aws-codedeploy",
+    "aws-cloudformation-stack": "aws-aws-cloudformation",
+    "aws-bedrock-agent": "aws-amazon-bedrock",
+    "aws-s3tables-table-bucket": "aws-amazon-simple-storage-service",
+    "aws-dsql-cluster": "aws-amazon-aurora",
+    "aws-bedrockagentcore-agent-runtime": "aws-amazon-bedrock-agentcore"
   },
   "google": {
     "gcp-compute-engine": "gcp-compute-engine",
@@ -109,6 +121,12 @@
     "gcp-kms-crypto-key": "gcp-key-management-service",
     "gcp-secret-manager-secret": "gcp-secret-manager",
     "gcp-logging-sink": "gcp-cloud-logging",
-    "gcp-monitoring-alert-policy": "gcp-cloud-monitoring"
+    "gcp-monitoring-alert-policy": "gcp-cloud-monitoring",
+    "gcp-vertex-ai-agent-engine": "gcp-vertexai",
+    "gcp-cloud-scheduler-job": "gcp-cloud-scheduler",
+    "gcp-cloud-tasks-queue": "gcp-cloud-tasks",
+    "gcp-workflows-workflow": "gcp-workflows",
+    "gcp-cloud-armor-policy": "gcp-cloud-armor",
+    "gcp-composer-environment": "gcp-cloud-composer"
   }
 }
