@@ -88,6 +88,7 @@ plugins:
             Adding new providers: Ajouter un fournisseur
             Adding new resources: Ajouter une ressource
             Tooling and CI: Outillage et CI
+            Extending the app: Étendre l'application
             Reference: Référence
             Environment variables: Variables d'environnement
             Architecture: Architecture
@@ -167,6 +168,7 @@ nav:
       - Adding new providers: contributing/adding-providers.md
       - Adding new resources: contributing/adding-resources.md
       - Tooling and CI: contributing/tooling.md
+      - Extending the app: contributing/extending.md
       - Update checklist: contributing/maintenance.md
   - Reference:
       - Environment variables: reference/environment-variables.md

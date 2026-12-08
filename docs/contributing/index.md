@@ -21,6 +21,8 @@ git commit -m "feat: ..."
 - [Adding new resources](adding-resources.md) — describe a service inside an
   existing dataset.
 - [Tooling and CI](tooling.md) — the commands, the git hook and the workflows.
+- [Extending the app](extending.md) — adding a view, a standalone page, a usage
+  event, private endpoint data, and editing data files from a script.
 
 ## House rules
 

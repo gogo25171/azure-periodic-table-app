@@ -12,8 +12,6 @@
  *      on its root and a `data-export-name` for the PNG file name.
  */
 
-import type { Item } from '@/app/data/azure';
-
 /** The renderings of the same dataset, in toolbar order. */
 export const VIEW_MODES = ['table', 'mindmap'] as const;
 
@@ -29,11 +27,4 @@ export function isViewMode(value: unknown): value is ViewMode {
 }
 
 /** The search of every view: case-insensitive, on the name or the naming prefix. */
-export function matchesSearch(item: Pick<Item, 'name' | 'slug'>, textSearch: string): boolean {
-  const search = textSearch.toLowerCase();
-  return (
-    search === '' ||
-    item.name.toLowerCase().includes(search) ||
-    item.slug.toLowerCase().includes(search)
-  );
-}
+export { matchesSearch } from '@/lib/search';

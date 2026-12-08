@@ -63,6 +63,7 @@ node --test tests/i18n.test.mjs  # a single file
 | File | What it protects |
 | --- | --- |
 | `tests/data-audit.test.mjs` | The datasets: no audit error, unique ids, prefixes, known categories, https URLs, right Terraform namespace. |
+| `tests/helpers.test.mjs` | Terraform registry read (stubbed `fetch`), the MCP and Umami build flags, catalog type helpers, private endpoint snapshot lookups. |
 | `tests/edit-data-file.test.mjs` | The parser behind `yarn add:resource`, which rewrites real source files. |
 | `tests/detect-resources.test.mjs` | The registry diff behind `yarn detect:resources`: coverage, new and stale resources, suggested categories, payload shape. |
 | `tests/i18n.test.mjs` | Dictionary parity between languages, no empty string, matching placeholders. |
