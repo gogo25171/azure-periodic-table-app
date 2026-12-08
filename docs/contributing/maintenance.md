@@ -33,9 +33,16 @@ resource itself.
 The datasets only grow by hand. For each provider, compare its catalogue with
 the table and add what is missing with `yarn add:resource`:
 
-- **Terraform registry**: list the resources of the provider and diff them with
-  the dataset (`hashicorp/azurerm`, `hashicorp/aws`, `hashicorp/google`,
-  `ovh/ovh`, `scaleway/scaleway`).
+- **Terraform registry**: the weekly *Detect new resources* workflow opens or
+  updates one issue per provider (label `new-resources`) listing the resources
+  added to the registry since the previous week, the backlog of top-level
+  resources missing from the table, and the cells whose resource left the
+  registry. Triage it, then run
+  `yarn detect:resources --provider <id> --scope new --out detected.json`,
+  curate the payloads and insert them
+  ([details](adding-resources.md#finding-the-missing-resources)). Namespaces:
+  `hashicorp/azurerm`, `hashicorp/aws`, `hashicorp/google`, `ovh/ovh`,
+  `scaleway/scaleway`.
 - **Renamed or rebranded products**: Azure in particular renames services
   (Azure AI Foundry absorbing Azure OpenAI and AI Studio, Microsoft Fabric,
   Microsoft Entra...). Update the name and description, keep the id so
@@ -46,6 +53,8 @@ the table and add what is missing with `yarn add:resource`:
 
 ## 4. Retired services
 
+- Cells whose resource left the registry: the *stale* section of the weekly
+  issue, or `yarn detect:resources` (lines starting with `!`).
 - Resources whose `terraformUrl` is pinned to an old provider release instead
   of `/latest/`: the resource sheet flags them, and they usually mean the
   resource was removed from the provider. Decide whether to keep, replace or

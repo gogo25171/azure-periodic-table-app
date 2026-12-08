@@ -45,7 +45,61 @@ cat resource.json | yarn add:resource --file -
 ```
 
 `category` accepts the enum key (`MANAGEMENT`) or its label (`Management`).
-`column` accepts a 1 based index or `"new"`.
+`column` accepts a 1 based index or `"new"`; without it the resource goes to the
+last column. The file may also hold an **array** of payloads, inserted in order.
+
+## Finding the missing resources
+
+```bash
+yarn detect:resources                                   # summary for every provider
+yarn detect:resources --provider aws --out detected.json
+```
+
+The script reads the provider's documentation index from the Terraform registry
+(`https://registry.terraform.io/v1/providers/<namespace>`), removes the
+resources the dataset already covers (the resource type parsed from
+`terraformUrl`, or the first `resource` block of the snippet when the URL points
+elsewhere), and prints, per provider:
+
+- **missing**: registry resources with no cell;
+- **top-level**: the missing ones that do not extend another resource
+  (`aws_s3_bucket_policy` extends `aws_s3_bucket`, so it is not top-level);
+- **new**: the missing ones absent from the release that was current
+  `--since-days` days ago (7 by default, or `--since-version <x.y.z>`);
+- **stale**: cells whose resource no longer exists in the registry.
+
+| Option | Description |
+| --- | --- |
+| `--provider aws,ovh` | Restrict to some providers. |
+| `--out <file>` | Write the payload array (`-` for stdout). |
+| `--scope <scope>` | Which missing resources go to `--out`: `top-level` (default), `new` or `all`. |
+| `--since-days <n>`, `--since-version <x.y.z>` | Reference release for **new**. |
+| `--report-dir <dir>` | Issue bodies, `<provider>.new.json` and `summary.json` (used by CI). |
+| `--json`, `--verbose` | Full result as JSON; list every top-level candidate. |
+
+Each payload is pre-filled with what the registry knows: `id` (provider prefix +
+resource slug), `name`, `terraformUrl`, `resource` (the Terraform type, except
+for Azure where it holds the ARM namespace) and a suggested `category`. The
+category comes from the categories the dataset already uses for the same registry
+subcategory, then from keywords. The naming fields (`slug`, `length`,
+`restrictions`), the `description` and the `learnUrl` are left empty: Terraform
+does not expose them. An extra `_detection` object (subcategory, parent
+resource, link to the doc source) helps the triage and is ignored by
+`yarn add:resource`.
+
+The output is a starting point, never something to insert as is: delete the
+sub-resources, fill the empty fields, check the category, then run
+`yarn add:resource --file detected.json`. An empty `slug` fails
+`yarn validate:data`, on purpose.
+
+`detected*.json` files at the repository root are git-ignored.
+
+Every Monday the `detect-new-resources.yml` workflow runs the same diff with
+`--report-dir` and opens, or updates, one issue per provider labelled
+`new-resources` (an issue is only opened when something is new; an open one is
+always refreshed). It needs no secret beyond the default `GITHUB_TOKEN`, keeps
+the payloads as a workflow artifact for 30 days, and never commits: a
+misclassified resource costs more than a missing one.
 
 ## The `Item` fields
 

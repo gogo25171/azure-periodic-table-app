@@ -21,6 +21,7 @@ Open <http://localhost:3000>.
 | `yarn gh:check` | `yarn verify` plus the GitHub Actions status of the branch. |
 | `yarn check:deps` | Outdated packages and known vulnerabilities. |
 | `yarn add:resource` | Guided creation of a new resource. |
+| `yarn detect:resources` | Terraform resources missing from the datasets. |
 | `yarn add:provider` | Scaffolds a new cloud provider. |
 | `yarn docs:serve` | MkDocs on <http://localhost:8000>. |
 
