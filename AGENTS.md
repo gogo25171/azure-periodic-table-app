@@ -19,6 +19,7 @@ yarn verify           # lint + typecheck + test + validate:data — what CI runs
 yarn gh:check         # yarn verify, then the GitHub Actions status of the branch (needs gh)
 yarn check:deps       # yarn outdated + yarn audit summary
 yarn add:resource     # guided (or --file resource.json) insertion of a resource
+yarn detect:resources # Terraform registry vs. datasets: missing, new and stale resources (--out payloads.json)
 yarn add:provider     # scaffolds a provider across the 10 files that must know about it
 yarn update:credits   # regenerates docs/about/credits.md from git shortlog (CI checks it)
 yarn icons:sync       # fills missing AWS/GCP icons from the pinned theSVG commit in scripts/icon-map.json
@@ -116,3 +117,4 @@ When asked to *update* the project (« mets à jour »), walk [docs/contributing
 - Source code, comments and UI strings are in **English**; French UI text lives in the `fr` dictionary.
 - [TODO.md](TODO.md) is written in **French** (it is the owner's working list) and is not part of the MkDocs site.
 - The `docs/` pages are written **once, in English**; `mkdocs-static-i18n` serves the French site under `/fr/` with fallback, and a page is only translated when a `*.fr.md` sibling exists. Do not re-add the manual `*Dernière mise à jour*` footers: `mkdocs-git-revision-date-localized` generates them from the git history.
+- Step-by-step procedures live in `.claude/skills/<name>/SKILL.md` (`add-cloud-resource`, `add-cloud-provider`, `docs-and-i18n`, `yarn-workflow`): Claude Code loads them when the task matches, other agents can read them. They link here instead of repeating this file.

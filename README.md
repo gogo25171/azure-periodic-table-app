@@ -68,6 +68,7 @@ yarn verify         # lint + types + tests + provider data checks
 yarn gh:check       # the same, plus the GitHub Actions status of the branch
 yarn check:deps     # outdated packages and known vulnerabilities
 yarn add:resource   # guided creation of a resource
+yarn detect:resources # Terraform resources missing from the datasets
 yarn add:provider   # scaffolds a new cloud provider
 yarn hooks:install  # run the checks before each commit
 ```

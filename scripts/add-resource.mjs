@@ -9,7 +9,9 @@
  *   node scripts/add-resource.mjs --file - < resource.json
  *
  * The JSON payload accepts every field of `Item` plus `provider` and an
- * optional `column` (1 based index, or "new" to start a new column).
+ * optional `column` (1 based index, or "new" to start a new column). The file
+ * may also hold an array of payloads, such as the output of
+ * `yarn detect:resources --out`.
  */
 
 import fs from 'node:fs';
@@ -92,10 +94,14 @@ function resolveCategoryKey(value) {
   return null;
 }
 
-function insertResource(payload) {
+/** Throws on a payload that cannot be inserted, without writing anything. */
+function checkPayload(payload) {
   const provider = payload.provider;
   if (!PROVIDERS.includes(provider)) {
     throw new Error(`Unknown provider "${provider}" (${PROVIDERS.join(', ')}).`);
+  }
+  if (!payload.id) {
+    throw new Error(`A ${provider} payload has no id.`);
   }
 
   const categoryKey = resolveCategoryKey(payload.category);
@@ -107,27 +113,36 @@ function insertResource(payload) {
     );
   }
 
-  const filePath = dataFilePath(provider);
-  let source = fs.readFileSync(filePath, 'utf8');
-
+  const source = fs.readFileSync(dataFilePath(provider), 'utf8');
   if (source.includes(`id: '${payload.id}'`)) {
     throw new Error(`The id "${payload.id}" already exists in ${provider}.ts.`);
   }
 
-  const item = { ...payload, categoryKey };
   const columns = locateColumns(source);
+  if (payload.column !== 'new' && payload.column !== undefined) {
+    const index = Number(payload.column) - 1;
+    if (!columns.elements[index]) {
+      throw new Error(
+        `Column ${payload.column} does not exist (the file has ${columns.elements.length}).`
+      );
+    }
+  }
+  return { categoryKey, source, columns };
+}
+
+function insertResource(payload) {
+  const checked = checkPayload(payload);
+  const { categoryKey, columns } = checked;
+  const filePath = dataFilePath(payload.provider);
+  let { source } = checked;
+
+  const item = { ...payload, categoryKey };
 
   if (payload.column === 'new') {
     const columnText = `  {\n    items: [\n${renderItem(item)}\n    ],\n  },`;
     source = appendToArray(source, columns, columnText);
   } else {
-    const index = Number(payload.column ?? columns.elements.length) - 1;
-    const column = columns.elements[index];
-    if (!column) {
-      throw new Error(
-        `Column ${payload.column} does not exist (the file has ${columns.elements.length}).`
-      );
-    }
+    const column = columns.elements[Number(payload.column ?? columns.elements.length) - 1];
     const items = locateItems(source, column);
     source = appendToArray(source, items, renderItem(item));
   }
@@ -207,16 +222,34 @@ async function main() {
     payload = await prompt();
   }
 
-  const filePath = insertResource(payload);
-  console.log(`\nAdded ${payload.id} to ${path.relative(ROOT, filePath)}`);
+  // An array (the output of `yarn detect:resources`) inserts every entry in order.
+  const payloads = Array.isArray(payload) ? payload : [payload];
 
-  console.log('\nRunning the data checks...\n');
-  const result = spawnSync(
-    process.execPath,
-    [path.join(ROOT, 'scripts', 'validate-data.mjs'), '--provider', payload.provider],
-    { stdio: 'inherit' }
-  );
-  process.exit(result.status ?? 0);
+  // Check the whole batch first: an invalid entry must not leave a data file
+  // half updated.
+  const seen = new Set();
+  for (const entry of payloads) {
+    checkPayload(entry);
+    if (seen.has(entry.id)) throw new Error(`The id "${entry.id}" appears twice in the file.`);
+    seen.add(entry.id);
+  }
+
+  for (const entry of payloads) {
+    const filePath = insertResource(entry);
+    console.log(`\nAdded ${entry.id} to ${path.relative(ROOT, filePath)}`);
+  }
+
+  let status = 0;
+  for (const provider of new Set(payloads.map((entry) => entry.provider))) {
+    console.log(`\nRunning the data checks (${provider})...\n`);
+    const result = spawnSync(
+      process.execPath,
+      [path.join(ROOT, 'scripts', 'validate-data.mjs'), '--provider', provider],
+      { stdio: 'inherit' }
+    );
+    status ||= result.status ?? 0;
+  }
+  process.exit(status);
 }
 
 main().catch((error) => {

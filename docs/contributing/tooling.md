@@ -13,6 +13,7 @@
 | `yarn validate:data` | Provider dataset checks ([rules](../features/admin.md)). |
 | `yarn check:deps` | Outdated packages and known vulnerabilities. |
 | `yarn add:resource` | Guided creation of a resource. |
+| `yarn detect:resources` | Terraform resources missing from the datasets, as `add:resource` payloads ([details](adding-resources.md#finding-the-missing-resources)). |
 | `yarn add:provider` | Scaffolds a new cloud provider. |
 | `yarn update:credits` | Rebuilds the contributors list from the git history. |
 
@@ -41,6 +42,7 @@ checks before each commit. Bypass it once with `git commit --no-verify`.
 | `dependency-check.yml` | weekly, manual, changes to the lockfile | Writes the outdated packages and advisories to the job summary. |
 | `docs.yml` | changes under `docs/` or `mkdocs.yml` | Builds MkDocs in strict mode and deploys to GitHub Pages. |
 | `run-code-collector.yml` | weekly, manual | Refreshes the Terraform snippets and opens a pull request. |
+| `detect-new-resources.yml` | weekly, manual | Diffs the Terraform registry with the datasets and opens or updates one issue per provider (`new-resources` label); never commits. |
 | `docker-build.yml` | changes under `docker/` | Builds and pushes the Docker image. |
 
 ## Tests
@@ -62,6 +64,7 @@ node --test tests/i18n.test.mjs  # a single file
 | --- | --- |
 | `tests/data-audit.test.mjs` | The datasets: no audit error, unique ids, prefixes, known categories, https URLs, right Terraform namespace. |
 | `tests/edit-data-file.test.mjs` | The parser behind `yarn add:resource`, which rewrites real source files. |
+| `tests/detect-resources.test.mjs` | The registry diff behind `yarn detect:resources`: coverage, new and stale resources, suggested categories, payload shape. |
 | `tests/i18n.test.mjs` | Dictionary parity between languages, no empty string, matching placeholders. |
 | `tests/config.test.mjs` | The environment variable defaults of the header and the branding block. |
 
@@ -81,3 +84,19 @@ The script uses `yarn outdated` and `yarn audit`: the repository has **no**
 `package-lock.json` (it is git-ignored), because an npm lockfile would drift
 from `yarn.lock`. Note that `yarn audit` counts vulnerable dependency *paths*,
 not packages, so its numbers look higher than GitHub's.
+
+## Coding agents
+
+`AGENTS.md` at the repository root is the guidance every coding agent reads
+(`CLAUDE.md` only imports it). The step-by-step procedures are Claude Code
+skills under `.claude/skills/`, loaded only when the task matches:
+
+| Skill | Use it for |
+| --- | --- |
+| `add-cloud-resource` | Adding or importing cells, including the output of `yarn detect:resources`. |
+| `add-cloud-provider` | Wiring a new provider with `yarn add:provider` and the manual steps after it. |
+| `docs-and-i18n` | MkDocs pages, French translations and UI dictionary strings. |
+| `yarn-workflow` | Running the scripts, with or without Node.js, lockfile rules and upgrades. |
+
+A skill links to `AGENTS.md` and to these pages rather than repeating them:
+update the page, not the skill, when a rule changes.
