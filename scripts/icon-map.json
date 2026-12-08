@@ -82,7 +82,10 @@
     "aws-cloudwatch-metric-alarm": "aws-amazon-cloudwatch",
     "aws-codedeploy-app": "aws-aws-codedeploy",
     "aws-cloudformation-stack": "aws-aws-cloudformation",
-    "aws-bedrock-agent": "aws-amazon-bedrock"
+    "aws-bedrock-agent": "aws-amazon-bedrock",
+    "aws-s3tables-table-bucket": "aws-amazon-simple-storage-service",
+    "aws-dsql-cluster": "aws-amazon-aurora",
+    "aws-bedrockagentcore-agent-runtime": "aws-amazon-bedrock-agentcore"
   },
   "google": {
     "gcp-compute-engine": "gcp-compute-engine",

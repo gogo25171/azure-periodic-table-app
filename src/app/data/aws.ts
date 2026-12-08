@@ -2374,6 +2374,90 @@ resource "aws_kms_alias" "main" {
         pricingReferenceUrl: 'https://aws.amazon.com/bedrock/pricing/',
         portalUrl: 'https://console.aws.amazon.com/bedrock/',
       },
+      {
+        id: 'aws-s3tables-table-bucket',
+        name: 'S3 Table Bucket',
+        slug: 'tb-',
+        description:
+          'S3 bucket type built for tabular data: it stores Apache Iceberg tables in namespaces and runs compaction and snapshot cleanup itself, for querying with Athena, Redshift or Spark.',
+        length: '3-63',
+        category: Categories.STORAGE,
+        learnUrl: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3tables_table_bucket',
+        restrictions:
+          'Lowercase letters, numbers and hyphens, starting and ending with a letter or a number. Unique per account and Region.',
+        resource: 'aws_s3tables_table_bucket',
+        entity: 'tableBuckets',
+        scope: 'region',
+        icon: '/aws/icons/Storage/aws-amazon-simple-storage-service.svg',
+        terraformCode: `resource "aws_s3tables_table_bucket" "main" {
+  name = "tb-main"
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/s3/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/s3/table-buckets',
+      },
+      {
+        id: 'aws-dsql-cluster',
+        name: 'Aurora DSQL Cluster',
+        slug: 'dsql-',
+        description:
+          'Serverless distributed SQL database compatible with PostgreSQL, with active-active writes across Regions and no instances to size or patch.',
+        length: 'N/A',
+        category: Categories.DATABASES,
+        learnUrl: 'https://docs.aws.amazon.com/aurora-dsql/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dsql_cluster',
+        restrictions:
+          'Clusters are identified by a generated identifier; use the Name tag to name them.',
+        resource: 'aws_dsql_cluster',
+        entity: 'clusters',
+        scope: 'region',
+        icon: '/aws/icons/Databases/aws-amazon-aurora.svg',
+        terraformCode: `resource "aws_dsql_cluster" "main" {
+  deletion_protection_enabled = true
+
+  tags = {
+    Name = "dsql-main"
+  }
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/rds/aurora/dsql/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/dsql/',
+      },
+      {
+        id: 'aws-bedrockagentcore-agent-runtime',
+        name: 'AgentCore Runtime',
+        slug: 'agentrt_',
+        description:
+          'Serverless runtime of Bedrock AgentCore that hosts an agent or MCP server packaged as a container, whatever its framework or model, with isolated sessions.',
+        length: '1-48',
+        category: Categories.AIANDML,
+        learnUrl: 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/bedrockagentcore_agent_runtime',
+        restrictions:
+          'Letters, numbers and underscores, starting with a letter. No hyphens.',
+        resource: 'aws_bedrockagentcore_agent_runtime',
+        entity: 'agentRuntimes',
+        scope: 'region',
+        icon: '/aws/icons/AI and ML/aws-amazon-bedrock-agentcore.svg',
+        terraformCode: `resource "aws_bedrockagentcore_agent_runtime" "main" {
+  agent_runtime_name = "agentrt_main"
+  role_arn           = aws_iam_role.agentcore.arn
+
+  agent_runtime_artifact {
+    container_configuration {
+      container_uri = "\${aws_ecr_repository.main.repository_url}:latest"
+    }
+  }
+
+  network_configuration {
+    network_mode = "PUBLIC"
+  }
+}`,
+        pricingReferenceUrl: 'https://aws.amazon.com/bedrock/agentcore/pricing/',
+        portalUrl: 'https://console.aws.amazon.com/bedrock-agentcore/',
+      },
     ],
   },
 ];

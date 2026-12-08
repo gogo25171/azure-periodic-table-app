@@ -21,6 +21,17 @@ resources. The prefix keeps ids unique, and the rule is enforced by
 
 Azure keeps its bare ids for backwards compatibility with existing links.
 
+## Services without a Terraform resource
+
+A cell is one Terraform resource, so a service that is only an API or a mode of
+another service has no cell of its own:
+
+- **AWS Fargate** is a launch type of ECS (and EKS): it is set on the ECS
+  service or task definition and is mentioned in the *ECS Cluster* description.
+- **Amazon Textract** (document text extraction) is called through its API with
+  no resource to provision, like Comprehend's real-time analysis or Rekognition
+  image detection.
+
 ## Categories
 
 Categories are shared across providers and declared in `src/app/constants.ts`:
