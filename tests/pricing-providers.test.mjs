@@ -180,7 +180,8 @@ test('the AWS offer file is filtered to the on-demand, paid rows of the mapping'
   );
   assert.equal(rows[0].sku, 'ELB:Balancer');
   assert.match(rows[1].meter, /Application LoadBalancer-hour/);
-  assert.match(rows[2].meter, /Processed by the\nNetwork/, 'a quoted line break is kept');
+  // A Windows checkout turns the fixture's line breaks into CRLF.
+  assert.match(rows[2].meter, /Processed by the\r?\nNetwork/, 'a quoted line break is kept');
 
   const headline = catalog.startingAt(rows, query.startingAt);
   assert.equal(headline.row.code, 'LoadBalancerUsage');
