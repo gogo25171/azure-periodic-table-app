@@ -29,6 +29,7 @@
     "gh:check": "node scripts/gh-check.mjs",
     "add:resource": "node scripts/add-resource.mjs",
     "add:provider": "node scripts/add-provider.mjs",
+    "detect:resources": "node scripts/detect-new-resources.mjs",
     "update:credits": "node scripts/update-credits.mjs",
     "icons:sync": "node --use-system-ca scripts/sync-icons.mjs",
     "hooks:install": "git config core.hooksPath .githooks",
