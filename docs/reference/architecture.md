@@ -18,6 +18,7 @@ flowchart TD
     TW --> MM["Mindmap (mindmap view)"]
     TW --> CH["children"]
     CH --> R["/resource/[id] > Sidebar"]
+    CH --> RD["/resource/[id]/details > ResourceDetails (standalone)"]
     CH --> A["/admin > dashboard"]
 ```
 
@@ -32,8 +33,9 @@ Two consequences:
 - Clicking a cell is a **shallow navigation**: `/resource/[id]` renders the
   sidebar *on top of* the table, which stays mounted. `ConditionalLink`
   (`src/lib/ConditionalLink.tsx`) wraps every cell.
-- A standalone page such as `/admin` has to opt out. `TableWrapper` checks the
-  pathname and renders only `children` for those routes.
+- A standalone page such as `/admin` or `/resource/[id]/details` has to opt
+  out. `TableWrapper` checks the pathname with `isStandalonePath`
+  (`src/lib/routes.ts`) and renders only `children` for those routes.
 
 ## Data flow
 
@@ -43,6 +45,8 @@ flowchart LR
     TW --> PT["PeriodicTable or Mindmap"]
     D --> RR["resource/[id]/page.tsx (server)"]
     FS["public/&lt;provider&gt;/code/**"] --> RR
+    D --> RD["resource/[id]/details/page.tsx (build time)"]
+    FS --> RD
     RR --> SB["Sidebar (client)"]
     D --> AU["lib/data-audit.ts"]
     AU --> API["/api/admin/audit"]
@@ -54,8 +58,11 @@ flowchart LR
   application imports them from `@/app/data/azure`.
 - `columns` **is** the visual layout: one entry per vertical column, in render
   order.
-- The resource route resolves the id across all providers, then overrides the
-  code snippets with the files found under `public/<provider>/code/`.
+- The resource routes resolve the id across all providers
+  (`src/lib/resource-catalog.ts`), then override the code snippets with the
+  files found under `public/<provider>/code/` (`src/lib/resource-code.ts`):
+  on request for the side panel, at build time for the detailed page (see
+  [Resource pages](../features/resource-pages.md)).
 - The audit rules are written once and consumed both by the API route (with the
   filesystem check for icons) and by the CLI, which loads the TypeScript
   through `scripts/lib/load-ts.mjs`.

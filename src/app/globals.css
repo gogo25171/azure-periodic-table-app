@@ -83,3 +83,93 @@
     background-color: hsl(var(--background));
   }
 }
+
+/* Detailed resource page (/resource/<id>/details) on paper. The toolbar, the
+   outline and the forms carry Tailwind's print:hidden; the rules below cover
+   what utilities cannot (inline styles of the code highlighter, link addresses). */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  /* Paper is white: print on the light palette whatever the screen theme. */
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --border: 240 5.9% 90%;
+    color-scheme: light;
+  }
+
+  .resource-details {
+    min-height: 0;
+    font-size: 10pt;
+    color: hsl(var(--foreground));
+  }
+  /* One column: the outline is hidden on paper. */
+  .resource-details > div {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .resource-details article > * + * {
+    margin-top: 1.25rem !important;
+  }
+  .resource-details h1 {
+    font-size: 20pt;
+  }
+  .resource-details h2 {
+    font-size: 14pt;
+  }
+  .resource-details h2,
+  .resource-details h3 {
+    break-after: avoid;
+  }
+
+  /* Colored labels keep their background, or white text would vanish. */
+  .resource-details .print-exact {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Paper cannot be clicked: write the address after each link. */
+  .resource-details a.external-link {
+    display: inline;
+    text-decoration: none;
+  }
+  .resource-details a.external-link::after {
+    content: ' (' attr(href) ')';
+    font-size: 8pt;
+    font-weight: 400;
+    color: hsl(var(--muted-foreground));
+    overflow-wrap: anywhere;
+  }
+
+  /* Code blocks: complete, wrapped, and kept on one page when they fit. The
+     highlighter sets inline styles, hence !important. */
+  .resource-details pre {
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    font-size: 8pt !important;
+    background: transparent !important;
+    border: 1px solid hsl(var(--border)) !important;
+    break-inside: avoid;
+  }
+  .resource-details pre code {
+    white-space: inherit !important;
+    font-size: inherit !important;
+  }
+  /* The dark syntax theme is unreadable on white paper: print it in black. */
+  .dark .resource-details pre,
+  .dark .resource-details pre * {
+    color: #000 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+  }
+}

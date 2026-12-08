@@ -74,6 +74,7 @@ plugins:
             Cloud providers: Fournisseurs cloud
             Table and mindmap views: Vues tableau et mindmap
             Table display and theme: Affichage et thème
+            Resource pages: Fiches ressource
             Languages: Langues
             Admin dashboard: Interface admin
             Deployment: Déploiement
@@ -150,6 +151,7 @@ nav:
       - Cloud providers: features/providers.md
       - Table and mindmap views: features/views.md
       - Table display and theme: features/display.md
+      - Resource pages: features/resource-pages.md
       - Languages: features/languages.md
       - Admin dashboard: features/admin.md
   - Deployment:
