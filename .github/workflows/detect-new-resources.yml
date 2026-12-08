@@ -1,0 +1,89 @@
+name: Detect new resources
+
+# Weekly diff between the Terraform registry and the datasets. It opens (or
+# updates) one issue per provider, "<Provider>: N new Terraform resources
+# detected", and never commits data: a misclassified resource costs more than
+# a missing one, so a human curates every addition (yarn add:resource --file).
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Every Monday at 05:00 UTC
+  workflow_dispatch:
+    inputs:
+      since_days:
+        description: 'A resource is "new" when absent from the release that was current this many days ago'
+        default: '7'
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: detect-new-resources
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    name: Registry vs. datasets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22.x
+          cache: yarn
+
+      # The script loads the TypeScript datasets through the `typescript` package.
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Diff the registry with the datasets
+        env:
+          SINCE_DAYS: ${{ github.event.inputs.since_days || '7' }}
+        run: |
+          mkdir -p report
+          node scripts/detect-new-resources.mjs --since-days "$SINCE_DAYS" --report-dir report > report/summary.txt
+          cat report/summary.txt
+          {
+            echo '## Terraform registry vs. datasets'
+            echo '```'
+            cat report/summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the payloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: detected-resources
+          path: report/
+          retention-days: 30
+
+      - name: Open or update one issue per provider
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABEL: new-resources
+        run: |
+          gh label create "$LABEL" --color 0E8A16 \
+            --description 'Terraform resources missing from a dataset' --force
+          for provider in $(jq -r 'keys[]' report/summary.json); do
+            title=$(jq -r --arg p "$provider" '.[$p].title' report/summary.json)
+            fresh=$(jq -r --arg p "$provider" '.[$p].fresh' report/summary.json)
+            marker="<!-- detect-new-resources:$provider -->"
+            # The marker in the body identifies the issue, whatever its title became.
+            number=$(gh issue list --state open --label "$LABEL" --limit 100 \
+              --json number,body \
+              --jq "map(select(.body | startswith(\"$marker\"))) | .[0].number // empty")
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --title "$title" --body-file "report/$provider.md"
+              echo "$provider: updated #$number ($title)"
+            elif [ "$fresh" -gt 0 ]; then
+              gh issue create --title "$title" --label "$LABEL" --body-file "report/$provider.md"
+              echo "$provider: opened an issue ($title)"
+            else
+              echo "$provider: nothing new, no open issue"
+            fi
+          done
