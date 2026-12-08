@@ -2319,8 +2319,7 @@ export const columns: ColumnType[] = [
             ],
           },
         },
-        namingSource: 'Azure Verified Modules naming utility v0.3.0',
-        namingKey: 'database_account',
+        namingSource: 'Cloud Adoption Framework',
       },
       {
         id: 'cache-for-redis',
@@ -4294,7 +4293,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/event-grid/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_EventGrid/EventGridCentralMenuBlade/~/overview',
-        namingSource: 'Directory abbreviation',
+        namingSource: 'Cloud Adoption Framework',
       },
       {
         id: 'event-grid-topic',
