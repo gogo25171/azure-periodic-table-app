@@ -28,6 +28,16 @@ merging: the collector takes the *first* Terraform block of the provider docs,
 which is sometimes a data source or a `provider` block rather than the
 resource itself.
 
+The same run refreshes `src/app/data/private-endpoint-dns.json` from
+Microsoft's [private endpoint DNS page](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns).
+In the pull request, check that a removed zone or group is really gone from the
+page. When the run is red on the *Report a failed private endpoint DNS refresh*
+step, the script refused the page (a group ID disappeared, or a table changed
+shape): read the error, compare the page with the snapshot, and fix
+`python/refresh-private-endpoint-dns.py` or update the snapshot by hand. A new
+ARM type on the page appears in the snapshot by itself; if the catalog has no
+resource for it, consider adding one (step 3).
+
 ## 3. New services
 
 The datasets only grow by hand. For each provider, compare its catalogue with
