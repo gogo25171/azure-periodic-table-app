@@ -229,8 +229,9 @@ ALWAYS return valid markdown.
           </Card>
         </div>
 
-        {/* Pricing Card (self-contained: renders nothing without a price mapping) */}
+        {/* Pricing Card (self-contained; keyed by provider so the region resets) */}
         <PriceSection
+          key={provider}
           resourceId={activeElement.id}
           provider={provider}
           pricingUrl={activeElement.pricingReferenceUrl}
