@@ -15,7 +15,7 @@ import { Icons } from './ui/icons';
 import { ChatBox } from './chatbox';
 import { URLBox } from './ui/url-box';
 import { useTranslation } from '@/i18n/LanguageContext';
-import { LifecycleNotice, NamingSourceDetails } from './catalog-notes';
+import { LifecycleNotice, NamingSourceDetails, RetiredCodeNotice } from './catalog-notes';
 import { PrivateEndpointsCard } from './private-endpoints-card';
 import type { PrivateEndpointInfo } from '@/lib/private-endpoint-types';
 import type { SnippetVersions } from '@/lib/snippet-versions';
@@ -280,6 +280,7 @@ ALWAYS return valid markdown.
               <CardDescription>{t('sidebar.codeDescription')}</CardDescription>
             </CardHeader>
             <CardContent>
+              <RetiredCodeNotice item={activeElement} />
               <Tabs defaultValue="terraform">
                 <TabsList>
                   <TabsTrigger value="terraform">Terraform</TabsTrigger>

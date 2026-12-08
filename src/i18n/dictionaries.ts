@@ -98,6 +98,8 @@ const en = {
     'This resource is not listed on the Microsoft page: these values are maintained in the catalog.',
   'catalogNotes.lifecycle': 'Lifecycle notice',
   'catalogNotes.retired': 'Retired service',
+  'catalogNotes.retiredCode':
+    'This service is retired: the snippets below are kept as a reference for existing deployments and are unlikely to deploy.',
   'catalogNotes.namingSource': 'Naming source',
   'catalogNotes.namingKey': 'Key in the naming utility',
   'catalogNotes.catalogAbbreviation': 'Abbreviation chosen by the catalog (no official source)',
@@ -234,6 +236,8 @@ const fr: Dictionary = {
     'Cette ressource ne figure pas sur la page Microsoft : ces valeurs sont tenues à jour dans le catalogue.',
   'catalogNotes.lifecycle': 'Cycle de vie',
   'catalogNotes.retired': 'Service retiré',
+  'catalogNotes.retiredCode':
+    'Ce service est retiré : les extraits ci-dessous restent une référence pour les déploiements existants et ont peu de chances de se déployer.',
   'catalogNotes.namingSource': 'Source de la règle de nommage',
   'catalogNotes.namingKey': "Clé dans l'outil de nommage",
   'catalogNotes.catalogAbbreviation': 'Abréviation choisie par le catalogue (pas de source officielle)',

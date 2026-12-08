@@ -57,3 +57,18 @@ export function NamingSourceDetails({ item }: { item: Item }) {
     </div>
   );
 }
+
+/**
+ * Shown above the snippets of a retired or discontinued service: they are kept
+ * for existing deployments, but new ones are likely to fail.
+ */
+export function RetiredCodeNotice({ item }: { item: Item }) {
+  const t = useTranslation();
+  if (lifecycleStatus(item.lifecycle) !== 'retired') return null;
+
+  return (
+    <div role="note" className="mb-4 rounded border-l-4 border-red-600 bg-red-50 px-4 py-3 text-sm dark:bg-red-950/40">
+      {t('catalogNotes.retiredCode')}
+    </div>
+  );
+}

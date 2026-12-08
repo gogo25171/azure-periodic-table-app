@@ -56,6 +56,10 @@ the table and add what is missing with `yarn add:resource`:
 
 ## 4. Retired services
 
+- When Microsoft retires an Azure service, set its `lifecycle` to a sentence
+  that starts with `Retired` (or `Discontinued`) and names the replacement: the
+  sheet shows it in red, warns above the snippets and drops the Private
+  Endpoints card. Keep the resource and its snippets for existing deployments.
 - Resources whose `terraformUrl` is pinned to an old provider release instead
   of `/latest/`: the resource sheet flags them, and they usually mean the
   resource was removed from the provider. Decide whether to keep, replace or

@@ -49,7 +49,9 @@ were not imported.
 Follow-up (2026-12-08): the two duplicate prefixes became the official CAF ones
 (`cosno-` for a Cosmos DB account, `evgs-` for an Event Grid subscription), the
 13 lengths kept by the fork were checked against Microsoft's naming rules, and
-the sidebar shows `lifecycle` and the naming source. The snippets that still
+the sidebar shows `lifecycle` and the naming source, with a warning above the
+snippets of a retired service (upstream deleted those snippets; the fork keeps
+them for existing deployments). The snippets that still
 differ from upstream were compared again and kept: the Terraform files are
 regenerated every week from the provider docs, and the upstream Bicep, ARM and
 `azapi` files that differ only read an existing resource. The private endpoint
