@@ -49,7 +49,7 @@ Next.js 15 App Router + React 19 + Tailwind + shadcn/ui (`src/components/ui/`, c
 
 ### The page is rendered by the layout, not by `page.tsx`
 
-`src/app/page.tsx` is an empty fragment. The entire table UI lives in [layout.tsx](src/app/layout.tsx), which wraps `{children}` in `ThemeProvider` → `LanguageProvider` → `CloudProviderProvider` → [table-wrapper.tsx](src/components/table-wrapper.tsx). `TableWrapper` is the real client-side root: it owns search text, active category, full-screen state, and renders `Header`, `Topbar` and `PeriodicTable` *around* its children.
+`src/app/page.tsx` is an empty fragment. The entire table UI lives in [layout.tsx](src/app/layout.tsx), which wraps `{children}` in `ThemeProvider` → `LanguageProvider` → `CloudProviderProvider` → [table-wrapper.tsx](src/components/table-wrapper.tsx). `TableWrapper` is the real client-side root: it owns search text, active category, full-screen state, and renders `Header`, `Topbar` and the current view *around* its children: `PeriodicTable` or [Mindmap](src/components/mindmap.tsx), picked by the toolbar view selector (`VIEW_MODES` in [src/lib/views.ts](src/lib/views.ts), persisted in `localStorage`, see docs/features/views.md).
 
 The consequence is that `/resource/[id]` renders the sidebar as `children` **on top of** the still-mounted table — clicking a cell is a shallow navigation, not a page swap. [ConditionalLink](src/lib/ConditionalLink.tsx) wraps each cell.
 
@@ -104,7 +104,7 @@ Icons are referenced by an `icon` path string on each `Item`, resolved against `
 - `src/lib/logger.ts` is the shared leveled logger (`NEXT_PUBLIC_LOG_LEVEL`, `warn` in production).
 - AI chat ([chatbox.tsx](src/components/chatbox.tsx) → [src/pages/api/generate.tsx](src/pages/api/generate.tsx), a Pages-Router API route proxying streamed OpenAI completions) is off by default via `ENABLE_CHAT = false` in `constants.ts` and needs `OPENAI_API_KEY`.
 - Google Analytics in `layout.tsx` needs `GA_TRACKING_ID`.
-- PNG export ([download.tsx](src/components/download.tsx)) waits for every `<img>` of `#exportable-table-container` to settle, then rasterizes it with html2canvas — any DOM change to that container's id affects the exported image.
+- PNG export ([download.tsx](src/components/download.tsx)) waits for every `<img>` of `#exportable-table-container` to settle, then rasterizes it with html2canvas — any DOM change to that container's id affects the exported image. Only the visible view is mounted, so it alone carries that id; its `data-export-name` names the PNG.
 - `.env.example` documents every variable; the reference is [docs/reference/environment-variables.md](docs/reference/environment-variables.md).
 
 ## Updating the project

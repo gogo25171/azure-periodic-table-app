@@ -13,8 +13,9 @@ flowchart TD
     LP --> CP["CloudProviderProvider"]
     CP --> TW["TableWrapper (client)"]
     TW --> H["Header + provider and language selectors"]
-    TW --> TB["Topbar: search, filters, share, export"]
-    TW --> PT["PeriodicTable > Column > Cell"]
+    TW --> TB["Topbar: search, filters, view selector, share, export"]
+    TW --> PT["PeriodicTable > Column > Cell (table view)"]
+    TW --> MM["Mindmap (mindmap view)"]
     TW --> CH["children"]
     CH --> R["/resource/[id] > Sidebar"]
     CH --> A["/admin > dashboard"]
@@ -39,7 +40,7 @@ Two consequences:
 ```mermaid
 flowchart LR
     D["src/app/data/&lt;provider&gt;.ts"] --> TW["TableWrapper"]
-    TW --> PT["PeriodicTable"]
+    TW --> PT["PeriodicTable or Mindmap"]
     D --> RR["resource/[id]/page.tsx (server)"]
     FS["public/&lt;provider&gt;/code/**"] --> RR
     RR --> SB["Sidebar (client)"]
