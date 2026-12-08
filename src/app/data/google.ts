@@ -1066,4 +1066,208 @@ export const columns: ColumnType[] = [
       },
     ],
   },
+  {
+    items: [
+      {
+        id: 'gcp-vertex-ai-agent-engine',
+        name: 'Vertex AI Agent Engine',
+        slug: 'agent-',
+        description:
+          'Managed runtime that deploys, scales and serves AI agents built with ADK, LangGraph or other frameworks, with sessions and a memory bank.',
+        length: 'N/A',
+        category: Categories.AIANDML,
+        learnUrl: 'https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/vertex_ai_reasoning_engine',
+        restrictions:
+          'Identified by a generated numeric id; the display name is free text.',
+        resource: 'google_vertex_ai_reasoning_engine',
+        entity: 'reasoningEngines',
+        scope: 'region',
+        icon: '/google/icons/AI and ML/gcp-vertexai.svg',
+        terraformCode: `resource "google_vertex_ai_reasoning_engine" "main" {
+  display_name = "agent-main"
+  region       = "europe-west1"
+
+  spec {
+    source_code_spec {
+      inline_source {
+        source_archive = filebase64("agent.tar.gz")
+      }
+
+      python_spec {
+        entrypoint_module = "agent"
+        entrypoint_object = "root_agent"
+      }
+    }
+  }
+}`,
+        pricingReferenceUrl: 'https://cloud.google.com/vertex-ai/pricing',
+        portalUrl: 'https://console.cloud.google.com/vertex-ai/agents/agent-engines',
+      },
+      {
+        id: 'gcp-cloud-scheduler-job',
+        name: 'Cloud Scheduler Job',
+        slug: 'job-',
+        description:
+          'Managed cron job that calls an HTTP endpoint, publishes to a Pub/Sub topic or starts a workflow on a schedule, with retries.',
+        length: '1-500',
+        category: Categories.INTEGRATION,
+        learnUrl: 'https://cloud.google.com/scheduler/docs',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_scheduler_job',
+        restrictions: 'Letters, numbers, hyphens and underscores.',
+        resource: 'google_cloud_scheduler_job',
+        entity: 'jobs',
+        scope: 'region',
+        icon: '/google/icons/Integration/gcp-cloud-scheduler.svg',
+        terraformCode: `resource "google_cloud_scheduler_job" "main" {
+  name     = "job-main"
+  region   = "europe-west1"
+  schedule = "0 * * * *"
+
+  pubsub_target {
+    topic_name = google_pubsub_topic.main.id
+    data       = base64encode("tick")
+  }
+}`,
+        pricingReferenceUrl: 'https://cloud.google.com/scheduler/pricing',
+        portalUrl: 'https://console.cloud.google.com/cloudscheduler',
+      },
+      {
+        id: 'gcp-cloud-tasks-queue',
+        name: 'Cloud Tasks Queue',
+        slug: 'queue-',
+        description:
+          'Queue that dispatches asynchronous tasks to HTTP or App Engine handlers with rate limits, retries and scheduled delivery.',
+        length: '1-100',
+        category: Categories.INTEGRATION,
+        learnUrl: 'https://cloud.google.com/tasks/docs',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_tasks_queue',
+        restrictions: 'Letters, numbers and hyphens.',
+        resource: 'google_cloud_tasks_queue',
+        entity: 'queues',
+        scope: 'region',
+        icon: '/google/icons/Integration/gcp-cloud-tasks.svg',
+        terraformCode: `resource "google_cloud_tasks_queue" "main" {
+  name     = "queue-main"
+  location = "europe-west1"
+}`,
+        pricingReferenceUrl: 'https://cloud.google.com/tasks/pricing',
+        portalUrl: 'https://console.cloud.google.com/cloudtasks',
+      },
+      {
+        id: 'gcp-workflows-workflow',
+        name: 'Workflow',
+        slug: 'wf-',
+        description:
+          'Serverless orchestration of services and APIs described in YAML or JSON steps, with retries, callbacks and parallel branches.',
+        length: '1-64',
+        category: Categories.INTEGRATION,
+        learnUrl: 'https://cloud.google.com/workflows/docs',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/workflows_workflow',
+        restrictions:
+          'Letters, numbers, underscores and hyphens. Start with a letter, end with a letter or a number.',
+        resource: 'google_workflows_workflow',
+        entity: 'workflows',
+        scope: 'region',
+        icon: '/google/icons/Integration/gcp-workflows.svg',
+        terraformCode: `resource "google_workflows_workflow" "main" {
+  name            = "wf-main"
+  region          = "europe-west1"
+  service_account = google_service_account.main.id
+
+  source_contents = <<-EOF
+  - getTime:
+      call: http.get
+      args:
+        url: https://timeapi.io/api/Time/current/zone?timeZone=UTC
+      result: time
+  - done:
+      return: $\${time.body}
+  EOF
+}`,
+        pricingReferenceUrl: 'https://cloud.google.com/workflows/pricing',
+        portalUrl: 'https://console.cloud.google.com/workflows',
+      },
+      {
+        id: 'gcp-cloud-armor-policy',
+        name: 'Cloud Armor Policy',
+        slug: 'armor-',
+        description:
+          'Security policy attached to load balancer backends: IP and geo rules, preconfigured WAF rules, rate limiting and adaptive DDoS protection.',
+        length: '1-63',
+        category: Categories.NETWORKING,
+        learnUrl: 'https://cloud.google.com/armor/docs',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_security_policy',
+        restrictions:
+          'Lowercase letters, numbers and hyphens (RFC 1035). Start with a letter, cannot end with a hyphen.',
+        resource: 'google_compute_security_policy',
+        entity: 'securityPolicies',
+        scope: 'project',
+        icon: '/google/icons/Networking/gcp-cloud-armor.svg',
+        terraformCode: `resource "google_compute_security_policy" "main" {
+  name = "armor-main"
+
+  rule {
+    action   = "deny(403)"
+    priority = 1000
+    match {
+      versioned_expr = "SRC_IPS_V1"
+      config {
+        src_ip_ranges = ["192.0.2.0/24"]
+      }
+    }
+  }
+
+  rule {
+    action   = "allow"
+    priority = 2147483647
+    match {
+      versioned_expr = "SRC_IPS_V1"
+      config {
+        src_ip_ranges = ["*"]
+      }
+    }
+    description = "default rule"
+  }
+}`,
+        pricingReferenceUrl: 'https://cloud.google.com/armor/pricing',
+        portalUrl: 'https://console.cloud.google.com/net-security/securitypolicies/list',
+      },
+      {
+        id: 'gcp-composer-environment',
+        name: 'Cloud Composer Environment',
+        slug: 'composer-',
+        description:
+          'Managed Apache Airflow environment that schedules and monitors data pipelines written as Python DAGs.',
+        length: '1-63',
+        category: Categories.ANALYTICSANDIOT,
+        learnUrl: 'https://cloud.google.com/composer/docs',
+        terraformUrl:
+          'https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/composer_environment',
+        restrictions:
+          'Lowercase letters, numbers and hyphens. Start with a lowercase letter, cannot end with a hyphen.',
+        resource: 'google_composer_environment',
+        entity: 'environments',
+        scope: 'region',
+        icon: '/google/icons/Analytics and IoT/gcp-cloud-composer.svg',
+        terraformCode: `resource "google_composer_environment" "main" {
+  name   = "composer-main"
+  region = "europe-west1"
+
+  config {
+    software_config {
+      image_version = "composer-3-airflow-2"
+    }
+  }
+}`,
+        pricingReferenceUrl: 'https://cloud.google.com/composer/pricing',
+        portalUrl: 'https://console.cloud.google.com/composer/environments',
+      },
+    ],
+  },
 ];
