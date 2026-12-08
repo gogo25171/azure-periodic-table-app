@@ -99,22 +99,23 @@ export default function TableWrapper({ children }: { children: ReactNode }) {
   return (
     <main
       className={`relative flex-col min-h-screen items-center justify-center ${
-        isFullScreen ? 'p-0' : 'p-8'
+        isFullScreen ? 'p-0' : 'p-8 short:py-3'
       }`}
     >
       <div className="static lg:relative top-0 left-0 w-full lg:flex flex-col items-center justify-center">
         {isFullScreen ? null : (
           <>
             <Header />
-            <div className="flex flex-col gap-2 justify-center w-full md:items-center items-center mt-2 mb-8">
+            {/* On short windows (`short:`) the title block is compact: smaller icon, no subtitle. */}
+            <div className="flex flex-col gap-2 justify-center w-full md:items-center items-center mt-2 mb-8 short:mt-0 short:mb-2">
               {/* Wrapper div to house provider icon, main title, and subtitle */}
               <div className="flex items-center justify-center">
-                <ProviderIcon className="h-12 w-12 md:h-16 md:w-16 self-center mr-4" />
+                <ProviderIcon className="h-12 w-12 md:h-16 md:w-16 short:h-10 short:w-10 self-center mr-4" />
                 <div className="flex flex-col">
                   <h1 className="md:text-4xl font-bold leading-tight tracking-tighter lg:leading-[1.1] text-2xl">
                     {t('table.title', { provider: config.name })}
                   </h1>
-                  <Label className="mt-2">
+                  <Label className="mt-2 short:hidden">
                     {isMobile
                       ? t('table.subtitleMobile', { provider: config.name })
                       : t('table.subtitle', { provider: config.name })}
@@ -153,7 +154,8 @@ export default function TableWrapper({ children }: { children: ReactNode }) {
             setOpen={setOpen}
             zoomLevel={isFullScreen ? 2 : 0}
             columns={data.columns}
-            fitHeight={isFullScreen}
+            // Phones keep the horizontal scroll: the height fit is for desktop windows.
+            fitHeight={isFullScreen || !isMobile}
           />
         </main>
       </div>

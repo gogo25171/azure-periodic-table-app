@@ -36,7 +36,7 @@ export default function Topbar({
   const t = useTranslation();
 
   return (
-    <div className="flex justify-center  items-center w-full border-b border-border p-4">
+    <div className="flex justify-center  items-center w-full border-b border-border p-4 short:py-2">
       <div className="hidden lg:flex flex-1 mr-auto w-full xl:w-auto">
         <Share />
         <Download />

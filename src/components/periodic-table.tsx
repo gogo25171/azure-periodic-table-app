@@ -4,6 +4,7 @@ import { CategorySelector, type CategoryData } from './category-selector';
 import { Item, ColumnType } from '@/app/data/azure';
 import { Categories } from '@/app/constants';
 import { colorConfig } from '@/config';
+import { computeFitScale } from '@/lib/fit-scale';
 
 export const categoryData: CategoryData = [
   { name: Categories.GENERAL, color: colorConfig.gray },
@@ -39,7 +40,7 @@ export default function PeriodicTable({
   textSearch: string;
   zoomLevel: 0 | 1 | 2;
   columns: ColumnType[];
-  /** Also shrink the table to the height left in the window (full screen). */
+  /** Also shrink the table to the height left in the window (desktop and full screen). */
   fitHeight?: boolean;
 }) {
   const { outerRef, innerRef, scale, offset, width, height } = useFitToWindow(fitHeight, columns);
@@ -80,8 +81,15 @@ export default function PeriodicTable({
   );
 }
 
-/** Below this scale the tiles become unreadable: scroll sideways instead. */
-const MIN_SCALE = 0.5;
+/** Sum of the bottom paddings and borders of the ancestors: the page margin under the table. */
+function bottomGap(element: HTMLElement): number {
+  let gap = 0;
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const style = getComputedStyle(node);
+    gap += (parseFloat(style.paddingBottom) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+  }
+  return gap;
+}
 
 /**
  * Shrinks the table (tiles and category legend) so that it fits the available
@@ -107,12 +115,16 @@ function useFitToWindow(fitHeight: boolean, columns: ColumnType[]) {
       const width = inner.offsetWidth;
       const naturalHeight = inner.offsetHeight;
       const available = outer.clientWidth;
-      let scale = Math.min(1, available / width);
-      if (fitHeight) {
-        const top = Math.max(outer.getBoundingClientRect().top, 0);
-        scale = Math.min(scale, (window.innerHeight - top - 8) / naturalHeight);
-      }
-      scale = Math.max(MIN_SCALE, scale);
+      // Page coordinates, so that a scrolled page gives the same result.
+      const top = Math.max(outer.getBoundingClientRect().top + window.scrollY, 0);
+      const scale = computeFitScale({
+        naturalWidth: width,
+        naturalHeight,
+        availableWidth: available,
+        availableHeight: fitHeight
+          ? window.innerHeight - top - bottomGap(outer) - 4
+          : undefined,
+      });
       const next = {
         scale,
         offset: Math.max(0, (available - width * scale) / 2),
@@ -133,6 +145,8 @@ function useFitToWindow(fitHeight: boolean, columns: ColumnType[]) {
     const observer = new ResizeObserver(update);
     observer.observe(outer);
     observer.observe(inner);
+    // The header above the table changes height too (language, provider name).
+    observer.observe(document.body);
     window.addEventListener('resize', update);
     return () => {
       observer.disconnect();
