@@ -38,6 +38,9 @@ falls back to the default.
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | *(empty)* | Password of the `/admin` dashboard. Empty means disabled: `/admin` and `/api/admin/*` answer 404. |
 | `OPENAI_API_KEY` | *(empty)* | Needed by the AI chat when `ENABLE_CHAT` is `true`. |
+| `CHAT_QUOTA_PER_MINUTE` | `5` | Questions a visitor may ask the AI chat per minute (429 beyond). |
+| `CHAT_QUOTA_PER_DAY` | `20` | Questions a visitor may ask the AI chat per day. |
+| `CHAT_CLIENT_IP_HEADER` | *(empty)* | Header written by your reverse proxy with the visitor address (e.g. `x-forwarded-for`); its last address identifies the visitor for the quota. Empty uses the TCP peer. |
 | `GA_TRACKING_ID` | *(empty)* | Google Analytics measurement id. |
 
 ## Code level switches

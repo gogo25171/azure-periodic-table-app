@@ -3,6 +3,7 @@
 import { Readable } from 'node:stream';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { logger } from '@/lib/logger';
+import { chatQuota, clientAddress, visitorKey } from '@/server/chat-quota';
 
 /**
  * Proxies a streamed completion from OpenAI to the browser as Server-Sent
@@ -13,6 +14,24 @@ const handleRequest = async (req: NextApiRequest, res: NextApiResponse) => {
   if (!process.env.OPENAI_API_KEY) {
     logger.warn('chat', 'OPENAI_API_KEY is missing, refusing the request');
     return res.status(503).json({ error: 'not-configured' });
+  }
+
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ error: 'method-not-allowed' });
+  }
+
+  // Counted before calling OpenAI, so a refused question costs nothing.
+  const address = clientAddress(
+    req.headers,
+    req.socket.remoteAddress,
+    process.env.CHAT_CLIENT_IP_HEADER
+  );
+  const quota = chatQuota.consume(visitorKey(address));
+  if (!quota.allowed) {
+    logger.info('chat', `Quota reached, retry in ${quota.retryAfterSeconds}s`);
+    res.setHeader('Retry-After', String(quota.retryAfterSeconds));
+    return res.status(429).json({ error: 'quota', retryAfter: quota.retryAfterSeconds });
   }
 
   try {

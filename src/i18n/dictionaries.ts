@@ -45,6 +45,9 @@ const en = {
   'share.copy': 'Copy the link',
   'share.copied': 'Copied',
 
+  'chat.quota':
+    'You have reached the question limit of the assistant. Try again in {minutes} min.',
+
   'mcp.button': 'Connect an agent',
   'mcp.title': 'Connect a coding agent to the MCP server',
   'mcp.description':
@@ -185,6 +188,9 @@ const fr: Dictionary = {
   'share.link': 'Lien',
   'share.copy': 'Copier le lien',
   'share.copied': 'Copié',
+
+  'chat.quota':
+    'Vous avez atteint la limite de questions de l\'assistant. Réessayez dans {minutes} min.',
 
   'mcp.button': 'Connecter un agent',
   'mcp.title': 'Connecter un agent de code au serveur MCP',

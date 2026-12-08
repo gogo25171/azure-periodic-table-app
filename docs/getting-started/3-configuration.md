@@ -88,6 +88,28 @@ The chat panel of the resource sheet is off by default. Set `ENABLE_CHAT` to
 OPENAI_API_KEY=sk-...
 ```
 
+Every visitor gets a quota, checked by `/api/generate` before OpenAI is called:
+5 questions per minute and 20 per day by default. Beyond it the route answers
+`429` with a `Retry-After` header and the panel says when to try again.
+
+```bash
+CHAT_QUOTA_PER_MINUTE=5
+CHAT_QUOTA_PER_DAY=20
+# Behind a reverse proxy, the header it writes with the visitor address:
+CHAT_CLIENT_IP_HEADER=x-forwarded-for
+```
+
+Visitors are identified by the SHA-256 hash of their address, never the address
+itself. Without `CHAT_CLIENT_IP_HEADER` the TCP peer is used, which behind a
+proxy is the proxy itself, so every visitor would share one quota. Only set the
+header your own proxy writes: the last address of the list is used, the earlier
+ones come from the client and can be forged.
+
+The counters live in the memory of the Node.js process
+(`src/server/chat-quota.ts`): they reset on restart and are not shared between
+instances, which suits the single Docker container but not a serverless
+deployment with many instances.
+
 ## MCP server
 
 ```bash
