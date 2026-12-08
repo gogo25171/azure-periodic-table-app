@@ -41,7 +41,7 @@ repository untouched.
 | 6 | `src/components/sidebar.tsx` | Branch with the provider labels and links. |
 | 7 | `src/app/resource/[id]/page.tsx` | Entry of the `providers` array. |
 | 8 | `src/lib/data-audit.ts` | Dataset, id prefix, keywords and Terraform namespace. |
-| 9 | `scripts/add-resource.mjs` | Adds the provider to the guided prompts. |
+| 9 | `scripts/add-resource.mjs`, `scripts/lib/detect-resources.mjs` | Adds the provider to the guided prompts and to `yarn detect:resources`. |
 | 10 | `python/terraform-collector.py` | Adds the provider to the snippet collector. |
 
 ## After the script
@@ -49,7 +49,9 @@ repository untouched.
 1. **Replace the placeholder icon** in `src/components/ui/icons.tsx` with the
    official logo (an inline `<svg>` using `currentColor`).
 2. **Replace the starter resource** in `src/app/data/<id>.ts`, or add real ones
-   with `yarn add:resource`.
+   with `yarn add:resource`. `yarn detect:resources --provider <id> --out detected.json`
+   lists the provider's Terraform resources as payloads to start from
+   ([details](adding-resources.md#finding-the-missing-resources)).
 3. **Drop the icon pack** under `public/<id>/icons/<Category>/` if you have one,
    then point the `icon` field of each resource at it.
 4. **Run the checks**: `yarn validate:data` then `yarn verify`.

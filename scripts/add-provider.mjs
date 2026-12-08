@@ -272,6 +272,22 @@ patch('scripts/add-resource.mjs', [
   ],
   ["  azure: '',", `  ${config.id}: '${config.prefix}',\n  azure: '',`],
 ]);
+// The Terraform resource types of a provider start with its local name
+// (`oci_` for oracle/oci, `hcloud_` for hetznercloud/hcloud).
+patch('scripts/lib/detect-resources.mjs', [
+  [
+    'export const PROVIDERS = {',
+    `export const PROVIDERS = {
+  ${config.id}: {
+    label: '${config.name.replace(/'/g, "\\'")}',
+    namespace: '${config.namespace}',
+    aliases: [],
+    typePrefix: '${config.namespace.split('/')[1]}_',
+    idPrefix: '${config.prefix}',
+    resourceIsTerraformType: true,
+  },`,
+  ],
+]);
 
 // 10. Terraform collector --------------------------------------------------
 patch('python/terraform-collector.py', [
