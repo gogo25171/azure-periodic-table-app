@@ -22,6 +22,8 @@ The project started as the **Azure** periodic table and now ships five datasets:
   selected dataset.
 - **Read a resource sheet**: naming rules, scope, Terraform snippet (plus Bicep
   and ARM templates for Azure), private endpoint details for Azure.
+- **See the whole table at once**: it shrinks to fit the window, and the
+  [theme](features/display.md) can be light, dark or follow the system.
 - **Export the table** as a PNG image.
 - **Switch language** between English and French, in the app and in these docs.
 - **Audit the datasets** from the [admin dashboard](features/admin.md).
