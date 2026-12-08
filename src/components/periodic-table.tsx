@@ -5,6 +5,8 @@ import { Item, ColumnType } from '@/app/data/azure';
 import { Categories } from '@/app/constants';
 import { colorConfig } from '@/config';
 import { computeFitScale } from '@/lib/fit-scale';
+import { hasSearchMatch } from '@/lib/search';
+import { useTranslation } from '@/i18n/LanguageContext';
 
 export const categoryData: CategoryData = [
   { name: Categories.GENERAL, color: colorConfig.gray },
@@ -44,9 +46,21 @@ export default function PeriodicTable({
   fitHeight?: boolean;
 }) {
   const { outerRef, innerRef, scale, offset, width, height } = useFitToWindow(fitHeight, columns);
+  const t = useTranslation();
+  const noMatch = textSearch !== '' && !hasSearchMatch(columns, textSearch);
 
   return (
-    <div ref={outerRef} className="w-full overflow-x-auto overflow-y-hidden">
+    <div ref={outerRef} className="relative w-full overflow-x-auto overflow-y-hidden">
+      {/* Empty state, laid over the greyed-out table: it changes neither the
+          layout (and so the fit) nor the exported image. */}
+      {noMatch && (
+        <p
+          role="status"
+          className="pointer-events-none absolute inset-x-0 top-1/3 z-20 mx-auto w-fit max-w-[90%] rounded-md border border-border bg-background/90 px-4 py-2 text-center text-sm shadow-lg"
+        >
+          {t('table.noMatch', { query: textSearch })}
+        </p>
+      )}
       {/* Takes the scaled size, so the page only scrolls when the table is at its minimum scale. */}
       <div className="overflow-hidden" style={{ width, height, marginLeft: offset }}>
         <div

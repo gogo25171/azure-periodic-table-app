@@ -33,6 +33,7 @@ const en = {
   'table.subtitle':
     'Bringing together core {provider} content to supercharge your productivity.',
   'table.subtitleMobile': 'Supercharge your productivity in {provider}.',
+  'table.noMatch': 'No resource matches "{query}".',
 
   'topbar.share': 'Share',
   'topbar.download': 'Download',
@@ -157,6 +158,7 @@ const fr: Dictionary = {
   'table.subtitle':
     'Toutes les ressources {provider} essentielles réunies pour booster votre productivité.',
   'table.subtitleMobile': 'Boostez votre productivité sur {provider}.',
+  'table.noMatch': 'Aucune ressource ne correspond à « {query} ».',
 
   'topbar.share': 'Partager',
   'topbar.download': 'Télécharger',
