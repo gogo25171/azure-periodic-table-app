@@ -72,6 +72,7 @@ plugins:
             Running locally: Lancer en local
             Features: Fonctionnalités
             Cloud providers: Fournisseurs cloud
+            Table and mindmap views: Vues tableau et mindmap
             Languages: Langues
             Admin dashboard: Interface admin
             Deployment: Déploiement
@@ -146,6 +147,7 @@ nav:
       - Running locally: getting-started/4-running-locally.md
   - Features:
       - Cloud providers: features/providers.md
+      - Table and mindmap views: features/views.md
       - Languages: features/languages.md
       - Admin dashboard: features/admin.md
   - Deployment:

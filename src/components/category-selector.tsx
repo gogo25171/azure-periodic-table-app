@@ -27,6 +27,7 @@ export const CategorySelector = ({
         return (
           <div
             key={i}
+            title={t(`categorySubtitle.${item.name}`)}
             className={` flex-row-reverse flex-wrap md:flex-row lg:flex-nowrap lg:flex items-center dark:text-white text-stone-800 justify-end cursor-pointer filter transition-colors ${
               isActive ? 'brightness-100' : 'brightness-75'
             }  hover:brightness-90`}

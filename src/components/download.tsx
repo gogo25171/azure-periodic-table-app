@@ -6,6 +6,9 @@ import { useCloudProvider } from '@/contexts/CloudProviderContext';
 import { useTranslation } from '@/i18n/LanguageContext';
 import { logger } from '@/lib/logger';
 
+/** Longest wait for one image before the export goes on without it. */
+const IMAGE_TIMEOUT_MS = 5000;
+
 export function Download() {
   const [isDownloading, setIsDownloading] = useState(false);
   const { provider } = useCloudProvider();
@@ -20,15 +23,20 @@ export function Download() {
       // html2canvas paints whatever is decoded at that instant, so icons that
       // are still loading (or that just fell back to the default one) would be
       // missing from the export. Wait for every image of the table first.
+      // next/image defers off-screen images (loading="lazy") and a deferred
+      // image never fires `load`: the mindmap is taller than the window, so
+      // its images are switched to eager, and a timeout bounds the wait.
       await Promise.all(
-        Array.from(element.querySelectorAll('img')).map((image) =>
-          image.complete
+        Array.from(element.querySelectorAll('img')).map((image) => {
+          image.loading = 'eager';
+          return image.complete
             ? Promise.resolve()
             : new Promise<void>((resolve) => {
                 image.addEventListener('load', () => resolve(), { once: true });
                 image.addEventListener('error', () => resolve(), { once: true });
-              })
-        )
+                setTimeout(resolve, IMAGE_TIMEOUT_MS);
+              });
+        })
       );
 
       const canvas = await html2canvas(element, {
@@ -54,7 +62,8 @@ export function Download() {
 
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${provider}-periodic-table.png`;
+      // The mindmap view names its export through data-export-name.
+      a.download = `${provider}-${element.dataset.exportName ?? 'periodic-table'}.png`;
       a.click();
     } catch (error) {
       logger.error('download', 'Failed to generate the table image', error);

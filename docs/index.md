@@ -18,11 +18,13 @@ The project started as the **Azure** periodic table and now ships five datasets:
 ## What you can do with it
 
 - **Browse and filter** the table by category, search by name or naming prefix.
+- **Switch view** between the periodic table and a [mindmap](features/views.md)
+  of the categories, from the toolbar.
 - **Switch provider** from the header: the whole table is rebuilt from the
   selected dataset.
 - **Read a resource sheet**: naming rules, scope, Terraform snippet (plus Bicep
   and ARM templates for Azure), private endpoint details for Azure.
-- **Export the table** as a PNG image.
+- **Export the table or the mindmap** as a PNG image.
 - **Switch language** between English and French, in the app and in these docs.
 - **Audit the datasets** from the [admin dashboard](features/admin.md).
 

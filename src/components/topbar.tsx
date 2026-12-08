@@ -13,6 +13,8 @@ import {
 import { categoryData } from './periodic-table';
 import { Categories } from '@/app/constants';
 import { useTranslation } from '@/i18n/LanguageContext';
+import { ViewSwitcher } from './view-switcher';
+import type { ViewMode } from '@/lib/views';
 
 export default function Topbar({
   setTextSearch,
@@ -23,6 +25,8 @@ export default function Topbar({
   activeCategory,
   setActiveCategory,
   providerName,
+  view,
+  setView,
 }: {
   setTextSearch: Function;
   toggleFullScreen: Function;
@@ -32,6 +36,8 @@ export default function Topbar({
   activeCategory: Categories | null;
   setActiveCategory: Function;
   providerName: string;
+  view: ViewMode;
+  setView: (view: ViewMode) => void;
 }) {
   const t = useTranslation();
 
@@ -93,6 +99,7 @@ export default function Topbar({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+        <ViewSwitcher className="ml-2" view={view} setView={setView} />
       </div>
 
       <div className=" hidden lg:flex flex-1 justify-end items-center ml-auto">
