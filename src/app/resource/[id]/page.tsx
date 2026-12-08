@@ -1,9 +1,6 @@
-import * as azureData from '@/app/data/azure';
-import * as awsData from '@/app/data/aws';
-import * as googleData from '@/app/data/google';
-import * as ovhData from '@/app/data/ovh';
-import * as scalewayData from '@/app/data/scaleway';
 import Sidebar from '@/components/sidebar';
+import { findResource } from '@/lib/resource-catalog';
+import { readCodeSnippets } from '@/lib/resource-code';
 import {
   parseArmApiVersion,
   parseBicepApiVersion,
@@ -11,84 +8,23 @@ import {
   type SnippetVersions,
 } from '@/lib/snippet-versions';
 import { fetchLatestProviderRelease } from '@/lib/terraform-registry';
-import fs from 'fs';
-import path from 'path';
-
-const providers = [
-  { id: 'azure', data: azureData },
-  { id: 'aws', data: awsData },
-  { id: 'google', data: googleData },
-  { id: 'ovh', data: ovhData },
-  { id: 'scaleway', data: scalewayData },
-];
 
 // Next 15 passes the route params as a promise.
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { id: paramsId } = await params;
+  const { id } = await params;
 
-  // Find which cloud provider this resource belongs to
-  let cloud = '';
-  let activeElement: any = null;
-
-  for (const provider of providers) {
-    const found = provider.data.columns
-      .flatMap((column) => column.items)
-      .find((item) => item.id === paramsId);
-    
-    if (found) {
-      cloud = provider.id;
-      activeElement = found;
-      break;
-    }
-  }
-
-  if (!activeElement) {
+  // Ids are unique across the providers: the lookup also tells the provider.
+  const entry = findResource(id);
+  if (!entry) {
     return null;
   }
+  const { item, provider } = entry;
 
-  const terraformFilePath = path.join(process.cwd(), 'public', cloud, 'code', 'terraform', `${paramsId}.tf`);
-  const bicepFilePath = path.join(process.cwd(), 'public', cloud, 'code', 'bicep', `${paramsId}.bicep`);
-  const armFilePath = path.join(process.cwd(), 'public', cloud, 'code', 'arm', `${paramsId}.json`);
+  // The snippet files under public/<provider>/code/ win over the inline strings.
+  const code = readCodeSnippets(provider, item);
+  const elementWithCodeSnippet = { ...item, ...code };
 
-  let terraformCodeSnippet = activeElement.terraformCode || '';
-  let bicepCodeSnippet = activeElement.bicepCode || '';
-  let armCodeSnippet = activeElement.armCode || '';
-
-  // Read Terraform file
-  try {
-    if (fs.existsSync(terraformFilePath)) {
-      terraformCodeSnippet = fs.readFileSync(terraformFilePath, 'utf8');
-    }
-  } catch (err) {
-    console.error(`Failed to read Terraform file for ${paramsId}`);
-  }
-
-  // Read Bicep file
-  try {
-    if (fs.existsSync(bicepFilePath)) {
-      bicepCodeSnippet = fs.readFileSync(bicepFilePath, 'utf8');
-    }
-  } catch (err) {
-    console.error(`Failed to read Bicep file for ${paramsId}`);
-  }
-
-  // Read ARM file
-  try {
-    if (fs.existsSync(armFilePath)) {
-      armCodeSnippet = fs.readFileSync(armFilePath, 'utf8');
-    }
-  } catch (err) {
-    console.error(`Failed to read ARM file for ${paramsId}`);
-  }
-
-  const elementWithCodeSnippet = {
-    ...activeElement,
-    terraformCode: terraformCodeSnippet,
-    bicepCode: bicepCodeSnippet,
-    armCode: armCodeSnippet,
-  };
-
-  const terraform = parseTerraformUrl(activeElement.terraformUrl);
+  const terraform = parseTerraformUrl(item.terraformUrl);
   const latest = terraform && (await fetchLatestProviderRelease(terraform.source));
   const versions: SnippetVersions = {
     terraform: terraform && {
@@ -96,11 +32,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       latestVersion: latest?.version,
       latestPublishedAt: latest?.publishedAt,
     },
-    bicep: parseBicepApiVersion(bicepCodeSnippet),
-    arm: parseArmApiVersion(armCodeSnippet),
+    bicep: parseBicepApiVersion(code.bicepCode),
+    arm: parseArmApiVersion(code.armCode),
   };
 
   return (
-    <Sidebar activeElement={elementWithCodeSnippet} provider={cloud} versions={versions} />
+    <Sidebar activeElement={elementWithCodeSnippet} provider={provider} versions={versions} />
   );
 }
