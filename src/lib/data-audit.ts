@@ -112,6 +112,8 @@ const KNOWN_CATEGORIES = new Set<string>(Object.values(Categories));
 export const SHARED_SLUGS: Record<string, Record<string, string[]>> = {
   azure: {
     'vmss-': ['virtual-machine-scale-set-windows', 'virtual-machine-scale-set-linux'],
+    // CAF abbreviates both Foundry project kinds (new and hub-based) `proj`.
+    'proj-': ['microsoft-foundry-project', 'microsoft-foundry-hub-project'],
   },
 };
 
