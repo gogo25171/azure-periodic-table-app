@@ -3,7 +3,9 @@
 import { Readable } from 'node:stream';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { logger } from '@/lib/logger';
+import { UsageEvent } from '@/lib/analytics';
 import { chatQuota, clientAddress, visitorKey } from '@/server/chat-quota';
+import { eventHostname, recordUsage } from '@/server/usage';
 
 /**
  * Proxies a streamed completion from OpenAI to the browser as Server-Sent
@@ -28,6 +30,10 @@ const handleRequest = async (req: NextApiRequest, res: NextApiResponse) => {
     process.env.CHAT_CLIENT_IP_HEADER
   );
   const quota = chatQuota.consume(visitorKey(address));
+  void recordUsage([{ name: quota.allowed ? UsageEvent.chatQuestion : UsageEvent.chatQuotaReached }], {
+    hostname: eventHostname(process.env.NEXT_PUBLIC_SITE_URL, req.headers.host),
+    url: '/api/generate',
+  });
   if (!quota.allowed) {
     logger.info('chat', `Quota reached, retry in ${quota.retryAfterSeconds}s`);
     res.setHeader('Retry-After', String(quota.retryAfterSeconds));

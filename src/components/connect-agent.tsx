@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { UsageEvent, trackEvent } from '@/lib/analytics';
 import { mcpConfig } from '@/lib/mcp-config';
 import { prefix } from '@/prefix';
 import { useTranslation } from '@/i18n/LanguageContext';
@@ -71,6 +72,7 @@ export function ConnectAgent() {
       onOpenChange={(open) => {
         if (!open) return;
         setEndpoint(new URL(`${prefix}/api/mcp`, window.location.origin).href);
+        trackEvent(UsageEvent.mcpSetupOpened);
       }}
     >
       <DialogTrigger asChild>

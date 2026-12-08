@@ -1,8 +1,10 @@
 /* src/app/api/mcp/route.ts */
 
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
+import { UsageEvent } from '@/lib/analytics';
 import { createCatalogServer } from '@/server/catalog-mcp';
 import { isAllowedOrigin, mcpConfig, mcpSiteUrl } from '@/lib/mcp-config';
+import { eventHostname, recordUsageAfterResponse, type UsageRecord } from '@/server/usage';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,7 +25,12 @@ export async function POST(request: Request) {
     return new Response(null, { status: 403 });
   }
 
-  const server = createCatalogServer({ siteUrl: mcpSiteUrl(request) });
+  const siteUrl = mcpSiteUrl(request);
+  const usage: UsageRecord[] = [];
+  const server = createCatalogServer({
+    siteUrl,
+    onLookup: (tool) => usage.push({ name: UsageEvent.mcpLookup, data: { tool } }),
+  });
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
@@ -33,7 +40,18 @@ export async function POST(request: Request) {
     await server.connect(transport);
     // With JSON responses the transport resolves once every answer is ready,
     // so closing the per-request server afterwards is safe.
-    return await transport.handleRequest(request);
+    const response = await transport.handleRequest(request);
+    // Stateless: only the request carrying `initialize` knows the client, and
+    // every connection sends exactly one, so it counts the connections.
+    const client = server.server.getClientVersion();
+    if (client) {
+      usage.push({ name: UsageEvent.mcpConnected, data: { client: client.name.slice(0, 64) } });
+    }
+    recordUsageAfterResponse(usage, {
+      hostname: eventHostname(siteUrl, request.headers.get('host') ?? undefined),
+      url: new URL(request.url).pathname,
+    });
+    return response;
   } finally {
     await server.close();
   }

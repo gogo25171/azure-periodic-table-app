@@ -21,8 +21,6 @@ export type CatalogServerOptions = {
   siteUrl: string;
   /** Called after each successful tool call, e.g. to record usage. */
   onLookup?: (tool: CatalogTool) => void;
-  /** Called when a client completes the handshake (notifications/initialized). */
-  onConnected?: () => void;
 };
 
 const annotations = {
@@ -45,7 +43,7 @@ const providerList = providerIds.map(providerName).join(', ');
  * Builds a stateless MCP server exposing the catalog through two read-only
  * tools. A new instance is created per HTTP request (see /api/mcp).
  */
-export function createCatalogServer({ siteUrl, onLookup, onConnected }: CatalogServerOptions) {
+export function createCatalogServer({ siteUrl, onLookup }: CatalogServerOptions) {
   const page = (id: string) => `${siteUrl}/resource/${encodeURIComponent(id)}`;
   const server = new McpServer(
     { name: 'cloud-periodic-table', title: 'Cloud Periodic Table', version: '1.0.0' },
@@ -171,8 +169,6 @@ export function createCatalogServer({ siteUrl, onLookup, onConnected }: CatalogS
       });
     }
   );
-
-  if (onConnected) server.server.oninitialized = onConnected;
 
   return server;
 }
