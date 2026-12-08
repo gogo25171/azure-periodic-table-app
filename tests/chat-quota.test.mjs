@@ -1,13 +1,19 @@
 /* tests/chat-quota.test.mjs
  *
  * The per-visitor quota of the AI chat (src/server/chat-quota.ts), driven by a
- * fake clock.
+ * fake clock, then through the /api/generate handler with OpenAI stubbed out.
  */
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { ROOT, loadTsModule } from '../scripts/lib/load-ts.mjs';
+
+// Read when the modules load, by the shared quota of /api/generate.
+process.env.OPENAI_API_KEY = 'sk-test';
+process.env.CHAT_QUOTA_PER_MINUTE = '2';
+process.env.CHAT_QUOTA_PER_DAY = '10';
+process.env.NEXT_PUBLIC_LOG_LEVEL = 'silent';
 
 const { clientAddress, createQuota, quotaLimit, visitorKey } = loadTsModule(
   path.join(ROOT, 'src', 'server', 'chat-quota.ts')
@@ -92,4 +98,65 @@ test('the visitor key is a SHA-256 hash, never the address', () => {
   const key = visitorKey('203.0.113.7');
   assert.match(key, /^[0-9a-f]{64}$/);
   assert.notEqual(key, visitorKey('203.0.113.8'));
+});
+
+/* The quota as enforced by /api/generate, with OpenAI stubbed out. */
+
+function fakeExchange(address) {
+  const req = {
+    method: 'POST',
+    headers: { host: 'localhost:3000' },
+    socket: { remoteAddress: address },
+    body: { messages: [] },
+  };
+  const res = {
+    statusCode: 200,
+    headers: {},
+    body: undefined,
+    setHeader(name, value) {
+      this.headers[name.toLowerCase()] = value;
+    },
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(body) {
+      this.body = body;
+      return this;
+    },
+  };
+  return { req, res };
+}
+
+test('/api/generate answers 429 with Retry-After once the quota is spent, before calling OpenAI', async () => {
+  const { default: handler } = loadTsModule(path.join(ROOT, 'src', 'pages', 'api', 'generate.tsx'));
+
+  const calls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    return new Response(null, { status: 500 });
+  };
+  try {
+    for (let i = 0; i < 2; i += 1) {
+      const { req, res } = fakeExchange('198.51.100.4');
+      await handler(req, res);
+      assert.equal(res.statusCode, 502, 'the stubbed OpenAI failure is reported');
+    }
+    assert.equal(calls.length, 2);
+
+    const { req, res } = fakeExchange('198.51.100.4');
+    await handler(req, res);
+    assert.equal(res.statusCode, 429);
+    assert.equal(res.body.error, 'quota');
+    assert.ok(Number(res.headers['retry-after']) > 0);
+    assert.equal(res.body.retryAfter, Number(res.headers['retry-after']));
+    assert.equal(calls.length, 2, 'a refused question never reaches OpenAI');
+
+    const other = fakeExchange('198.51.100.5');
+    await handler(other.req, other.res);
+    assert.equal(other.res.statusCode, 502, 'another visitor keeps its own quota');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
