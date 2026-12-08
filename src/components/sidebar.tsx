@@ -1,8 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Maximize2 } from 'lucide-react';
 
 import type { Item } from '@/app/data/azure';
 import { categoryData } from './periodic-table';
@@ -16,6 +18,7 @@ import { ChatBox } from './chatbox';
 import { URLBox } from './ui/url-box';
 import { useTranslation } from '@/i18n/LanguageContext';
 import type { SnippetVersions } from '@/lib/snippet-versions';
+import { resourceDetailsPath } from '@/lib/routes';
 import {
   ApiVersionInfoBox,
   TerraformVersionInfoBox,
@@ -171,6 +174,14 @@ ALWAYS return valid markdown.
           />
           <h1 className="font-bold text-3xl">{toProperCase(activeElement.name)}</h1>
         </div>
+        {/* Detailed, printable view of the same resource (standalone route). */}
+        <Link
+          href={resourceDetailsPath(activeElement.id)}
+          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+        >
+          <Maximize2 className="h-4 w-4" aria-hidden />
+          {t('sidebar.openFullPage')}
+        </Link>
       </SheetHeader>
 
 

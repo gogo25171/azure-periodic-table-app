@@ -21,6 +21,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useTranslation } from '@/i18n/LanguageContext';
 import { NAVIGATION_START_EVENT } from '@/components/navigation-progress';
 import { logger } from '@/lib/logger';
+import { isStandalonePath } from '@/lib/routes';
 
 const providerData = {
   azure: azureData,
@@ -55,9 +56,9 @@ export default function TableWrapper({ children }: { children: ReactNode }) {
   const navigate = useRouter();
   const pathname = usePathname();
 
-  // Standalone routes (the admin dashboard for instance) render on their own:
+  // Standalone routes (the admin dashboard, the detailed resource pages) render on their own:
   // the layout always mounts this wrapper, so the table is opted out here.
-  const isStandaloneRoute = pathname?.startsWith('/admin') ?? false;
+  const isStandaloneRoute = isStandalonePath(pathname);
 
   // when there's one result left after user searches for an element, set that element as active element only if they hit enter
   // to listen for keystroke it needs to be a usEffect
