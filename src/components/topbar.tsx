@@ -2,6 +2,7 @@ import { Expand, FilterIcon, Shrink } from 'lucide-react';
 import { Download } from './download';
 import Search from './search';
 import { Share } from './share';
+import { ConnectAgent } from './connect-agent';
 import { Button } from './ui/button';
 
 import {
@@ -40,6 +41,7 @@ export default function Topbar({
       <div className="hidden lg:flex flex-1 mr-auto w-full xl:w-auto">
         <Share />
         <Download />
+        <ConnectAgent />
       </div>
 
       <div className="flex justify-center items-center w-full xl:w-auto">

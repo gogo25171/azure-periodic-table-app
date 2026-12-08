@@ -45,6 +45,25 @@ const en = {
   'share.copy': 'Copy the link',
   'share.copied': 'Copied',
 
+  'mcp.button': 'Connect an agent',
+  'mcp.title': 'Connect a coding agent to the MCP server',
+  'mcp.description':
+    'Give your agent read-only access to the catalog of every provider over HTTP. No account or API key required.',
+  'mcp.chooseAgent': 'Choose your coding agent',
+  'mcp.prompt':
+    'Connect {agent} to the Cloud Periodic Table. Check whether {server} is already configured with "{check}". If it is missing, run "{command}". If it points somewhere else, ask me before changing it. Then use search_resources to find Azure Files. If the tool is not available in this session, tell me how to reconnect and try it.',
+  'mcp.pasteInto': 'Paste into {agent}',
+  'mcp.copyPrompt': 'Copy the setup prompt',
+  'mcp.copy': 'Copy',
+  'mcp.copied': 'Copied',
+  'mcp.manual': 'Manual setup and server URL',
+  'mcp.command': '{agent} command',
+  'mcp.serverUrl': 'Server URL',
+  'mcp.vscode':
+    'In VS Code, run "MCP: Add Server", choose HTTP and paste the server URL.',
+  'mcp.tryAsking':
+    'Try asking: "Using the Cloud Periodic Table, which private DNS zone should I use for Azure Files, and what is the naming rule of an S3 bucket?"',
+
   'sidebar.general': 'General',
   'sidebar.generalDescription': 'General information about the service.',
   'sidebar.description': 'Description',
@@ -166,6 +185,25 @@ const fr: Dictionary = {
   'share.link': 'Lien',
   'share.copy': 'Copier le lien',
   'share.copied': 'Copié',
+
+  'mcp.button': 'Connecter un agent',
+  'mcp.title': 'Connecter un agent de code au serveur MCP',
+  'mcp.description':
+    'Donnez à votre agent un accès en lecture seule au catalogue de tous les fournisseurs, en HTTP. Ni compte ni clé d\'API.',
+  'mcp.chooseAgent': 'Choisissez votre agent de code',
+  'mcp.prompt':
+    'Connecte {agent} au Cloud Periodic Table. Vérifie si {server} est déjà configuré avec « {check} ». S\'il manque, lance « {command} ». S\'il pointe ailleurs, demande-moi avant de le modifier. Utilise ensuite search_resources pour trouver Azure Files. Si l\'outil n\'est pas disponible dans cette session, explique-moi comment me reconnecter pour l\'essayer.',
+  'mcp.pasteInto': 'À coller dans {agent}',
+  'mcp.copyPrompt': 'Copier la consigne d\'installation',
+  'mcp.copy': 'Copier',
+  'mcp.copied': 'Copié',
+  'mcp.manual': 'Installation manuelle et URL du serveur',
+  'mcp.command': 'Commande {agent}',
+  'mcp.serverUrl': 'URL du serveur',
+  'mcp.vscode':
+    'Dans VS Code, lancez « MCP: Add Server », choisissez HTTP et collez l\'URL du serveur.',
+  'mcp.tryAsking':
+    'Essayez : « Avec le Cloud Periodic Table, quelle zone DNS privée utiliser pour Azure Files, et quelle est la règle de nommage d\'un bucket S3 ? »',
 
   'sidebar.general': 'Général',
   'sidebar.generalDescription': 'Informations générales sur le service.',
