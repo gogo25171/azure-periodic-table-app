@@ -732,4 +732,141 @@ resource "scaleway_mnq_sqs_credentials" "main" {
       },
     ],
   },
+  {
+    items: [
+      {
+        id: 'scaleway-inference-deployment',
+        name: 'Generative APIs Dedicated Deployment',
+        slug: 'inf-',
+        description:
+          'Dedicated GPU deployment of an open model (Llama, Mistral, Qwen...) behind an OpenAI-compatible endpoint, formerly Managed Inference and now part of Generative APIs.',
+        length: 'N/A',
+        category: Categories.AIANDML,
+        learnUrl: 'https://www.scaleway.com/en/docs/generative-apis/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/inference_deployment',
+        restrictions: 'Identified by a generated id; the name is optional free text.',
+        resource: 'scaleway_inference_deployment',
+        entity: 'deployments',
+        scope: 'region',
+        icon: '',
+        terraformCode: `data "scaleway_inference_model" "main" {
+  name = "meta/llama-3.1-8b-instruct:fp8"
+}
+
+resource "scaleway_inference_deployment" "main" {
+  name        = "inf-main"
+  node_type   = "L4"
+  model_id    = data.scaleway_inference_model.main.id
+  accept_eula = true
+
+  public_endpoint {
+    is_enabled = true
+  }
+}`,
+        pricingReferenceUrl: 'https://www.scaleway.com/en/pricing/',
+        portalUrl: 'https://console.scaleway.com/',
+      },
+      {
+        id: 'scaleway-mongodb-instance',
+        name: 'Managed MongoDB',
+        slug: 'mgdb-',
+        description:
+          'Managed MongoDB-compatible document database with automated backups, snapshots and optional private network attachment.',
+        length: 'N/A',
+        category: Categories.DATABASES,
+        learnUrl: 'https://www.scaleway.com/en/docs/managed-mongodb-databases/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/mongodb_instance',
+        restrictions: 'Identified by a generated id; the name is optional free text.',
+        resource: 'scaleway_mongodb_instance',
+        entity: 'instances',
+        scope: 'region',
+        icon: '',
+        terraformCode: `resource "scaleway_mongodb_instance" "main" {
+  name              = "mgdb-main"
+  version           = "7.0.12"
+  node_type         = "MGDB-PLAY2-NANO"
+  node_number       = 1
+  user_name         = "admin"
+  password          = var.mongodb_password
+  volume_size_in_gb = 5
+}`,
+        pricingReferenceUrl: 'https://www.scaleway.com/en/pricing/',
+        portalUrl: 'https://console.scaleway.com/',
+      },
+      {
+        id: 'scaleway-file-filesystem',
+        name: 'File Storage Filesystem',
+        slug: 'fs-',
+        description:
+          'Managed NFS filesystem shared by several Instances or Kubernetes nodes attached to the same private network.',
+        length: 'N/A',
+        category: Categories.STORAGE,
+        learnUrl: 'https://www.scaleway.com/en/docs/file-storage/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/file_filesystem',
+        restrictions:
+          'Identified by a generated id; a random name is generated when none is given.',
+        resource: 'scaleway_file_filesystem',
+        entity: 'filesystems',
+        scope: 'region',
+        icon: '',
+        terraformCode: `resource "scaleway_file_filesystem" "main" {
+  name       = "fs-main"
+  size_in_gb = 100
+}`,
+        pricingReferenceUrl: 'https://www.scaleway.com/en/pricing/',
+        portalUrl: 'https://console.scaleway.com/',
+      },
+      {
+        id: 'scaleway-key-manager-key',
+        name: 'Key Manager Key',
+        slug: 'key-',
+        description:
+          'Encryption or signing key held by Key Manager: applications call the API to encrypt data keys or sign payloads without ever reading the key material.',
+        length: 'N/A',
+        category: Categories.MANAGEMENT,
+        learnUrl: 'https://www.scaleway.com/en/docs/key-manager/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/key_manager_key',
+        restrictions: 'Identified by a generated id; the name is free text.',
+        resource: 'scaleway_key_manager_key',
+        entity: 'keys',
+        scope: 'region',
+        icon: '',
+        terraformCode: `resource "scaleway_key_manager_key" "main" {
+  name      = "key-main"
+  usage     = "symmetric_encryption"
+  algorithm = "aes_256_gcm"
+}`,
+        pricingReferenceUrl: 'https://www.scaleway.com/en/pricing/',
+        portalUrl: 'https://console.scaleway.com/',
+      },
+      {
+        id: 'scaleway-tem-domain',
+        name: 'Transactional Email Domain',
+        slug: 'tem-',
+        description:
+          'Sending domain of Transactional Email, verified with SPF, DKIM and MX records, for application emails sent over SMTP or the API.',
+        length: 'N/A',
+        category: Categories.INTEGRATION,
+        learnUrl: 'https://www.scaleway.com/en/docs/transactional-email/',
+        terraformUrl:
+          'https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/tem_domain',
+        restrictions:
+          'A domain name you own, not used by another Transactional Email domain.',
+        resource: 'scaleway_tem_domain',
+        entity: 'domains',
+        scope: 'region',
+        icon: '',
+        terraformCode: `resource "scaleway_tem_domain" "main" {
+  name       = "mail.example.com"
+  accept_tos = true
+}`,
+        pricingReferenceUrl: 'https://www.scaleway.com/en/pricing/',
+        portalUrl: 'https://console.scaleway.com/',
+      },
+    ],
+  },
 ];
