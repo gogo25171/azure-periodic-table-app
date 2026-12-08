@@ -163,3 +163,29 @@ test('the snippet files on disk all belong to a resource', () => {
   );
   assert.deepEqual(orphans.map((finding) => finding.message), []);
 });
+
+test('the audit reports a price mapping that matches no resource', () => {
+  const catalog = loadTsModule(path.join(ROOT, 'src', 'lib', 'price-catalog.ts'));
+  catalog.PRICE_MAPPED_IDS.scaleway.push('scaleway-renamed-resource');
+  try {
+    const orphan = auditProviders().findings.find(
+      (finding) => finding.rule === 'orphan-price-mapping'
+    );
+    assert.ok(orphan, 'the orphan-price-mapping rule did not fire');
+    assert.equal(orphan.severity, 'error');
+    assert.equal(orphan.provider, 'scaleway');
+    assert.equal(orphan.resourceId, 'scaleway-renamed-resource');
+  } finally {
+    catalog.PRICE_MAPPED_IDS.scaleway.pop();
+  }
+});
+
+test('the audit lists resources without a price mapping as notices only', () => {
+  const unmapped = report.findings.filter((finding) => finding.rule === 'no-price-mapping');
+  assert.ok(unmapped.length > 0);
+  assert.ok(unmapped.every((finding) => finding.severity === 'info'));
+  const ids = new Set(unmapped.map((finding) => finding.resourceId));
+  assert.ok(ids.has('storsimple'), 'an Azure resource without mapping is listed');
+  assert.ok(!ids.has('key-vault'), 'a mapped resource is not listed');
+  assert.ok(!ids.has('resource-group'), 'a free resource counts as covered');
+});
