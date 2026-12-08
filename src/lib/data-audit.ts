@@ -7,6 +7,7 @@ import * as googleData from '@/app/data/google';
 import * as ovhData from '@/app/data/ovh';
 import * as scalewayData from '@/app/data/scaleway';
 import type { Item } from '@/app/data/azure';
+import { versionGap, type SyncFile } from '@/lib/provider-sync';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -82,6 +83,14 @@ const TERRAFORM_NAMESPACES: Record<string, string[]> = {
   scaleway: ['/scaleway/scaleway/'],
 };
 
+/** Registry address of the default Terraform provider of each dataset. */
+export const TERRAFORM_SOURCES: Record<string, string> = Object.fromEntries(
+  Object.entries(TERRAFORM_NAMESPACES).map(([provider, namespaces]) => [
+    provider,
+    namespaces[0].replace(/^\/|\/$/g, ''),
+  ])
+);
+
 /** Missing one of these breaks the table or the resource route. */
 const CRITICAL_FIELDS: (keyof Item)[] = ['id', 'name', 'slug', 'category'];
 
@@ -117,6 +126,18 @@ export type AuditOptions = {
    * directory does not exist). Skipped like `iconExists` when absent.
    */
   listSnippetFiles?: (provider: string, language: string) => string[];
+  /**
+   * Parsed public/<provider>/code/sync.json, written by the collectors.
+   * Undefined when the file is missing: the sync rules are then skipped.
+   */
+  readSync?: (provider: string) => SyncFile | undefined;
+  /**
+   * Latest published release per registry address (`hashicorp/azurerm` ->
+   * `4.50.0`). Needs the network, so only the admin route and
+   * `validate:data --online` pass it; `provider-version-outdated` is skipped
+   * otherwise and CI stays offline.
+   */
+  latestReleases?: Record<string, string>;
 };
 
 export function auditProviders(options: AuditOptions = {}): AuditReport {
@@ -318,6 +339,48 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
             null,
             `Snippet file "public/${provider}/code/${language}/${file}" matches no resource id ` +
               `(expected <id>${extension}): renamed or deleted resource?`
+          );
+        }
+      }
+    }
+
+    const sync = options.readSync?.(provider)?.terraform;
+    if (sync) {
+      const byId = new Map(items.map((item) => [item.id, item]));
+
+      // Never an error: CI must not break because a vendor published a release.
+      const latest = options.latestReleases?.[sync.provider.source];
+      const gap = versionGap(sync.version, latest);
+      if (gap === 'major' || gap === 'minor' || gap === 'patch') {
+        push(
+          gap === 'major' ? 'warning' : 'info',
+          'provider-version-outdated',
+          null,
+          `The Terraform snippets were collected from ${sync.provider.source} ${sync.version}, ` +
+            `the latest release is ${latest} (${gap} version behind): run the collector.`
+        );
+      }
+
+      for (const [id, facts] of Object.entries(sync.resources)) {
+        const item = byId.get(id) ?? null;
+        if (!item) continue; // Removed since the last run: orphan-snippet reports the file.
+        if (facts.deprecated) {
+          const replacement = facts.deprecated.replacement
+            ? ` Replacement named by the documentation: \`${facts.deprecated.replacement}\`.`
+            : '';
+          push(
+            'warning',
+            'deprecated-resource',
+            item,
+            `\`${facts.type}\` is deprecated in the provider documentation.${replacement}`
+          );
+        }
+        if (facts.error) {
+          push(
+            'info',
+            'snippet-not-collected',
+            item,
+            `The last collection could not refresh the snippet of \`${facts.type}\` (${facts.error}).`
           );
         }
       }

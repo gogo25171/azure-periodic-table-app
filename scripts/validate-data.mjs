@@ -8,11 +8,13 @@
  *   node scripts/validate-data.mjs --strict         # warnings fail too
  *   node scripts/validate-data.mjs --json           # machine readable output
  *   node scripts/validate-data.mjs --provider aws   # restrict to one provider
+ *   node scripts/validate-data.mjs --online         # also compare the collected
+ *                                                   # provider releases to the registry
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, loadDataAudit } from './lib/load-ts.mjs';
+import { ROOT, loadDataAudit, loadTsModule } from './lib/load-ts.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -38,8 +40,52 @@ function listSnippetFiles(provider, language) {
   return fs.existsSync(directory) ? fs.readdirSync(directory) : [];
 }
 
-const { auditProviders } = loadDataAudit();
-const report = auditProviders({ iconExists, listSnippetFiles });
+const { asSyncFile } = loadTsModule(path.join(ROOT, 'src', 'lib', 'provider-sync.ts'));
+
+/** public/<provider>/code/sync.json, written by the snippet collectors. */
+function readSync(provider) {
+  const file = path.join(ROOT, 'public', provider, 'code', 'sync.json');
+  if (!fs.existsSync(file)) return undefined;
+  try {
+    return asSyncFile(JSON.parse(fs.readFileSync(file, 'utf8')));
+  } catch (error) {
+    console.warn(`Ignoring unreadable ${file}: ${error.message}`);
+    return undefined;
+  }
+}
+
+/**
+ * Latest release of every provider a sync.json names, from the Terraform
+ * registry. Only with --online: CI stays offline, and a release published by a
+ * vendor must not break it (the rule is a warning at most anyway).
+ */
+async function latestReleases(providers) {
+  const sources = new Set(
+    providers.map((provider) => readSync(provider)?.terraform?.provider.source).filter(Boolean)
+  );
+  const releases = {};
+  for (const source of sources) {
+    try {
+      const response = await fetch(`https://registry.terraform.io/v1/providers/${source}`, {
+        signal: AbortSignal.timeout(10000),
+      });
+      const body = response.ok ? await response.json() : null;
+      if (typeof body?.version === 'string') releases[source] = body.version;
+      else console.warn(`The registry did not answer for ${source} (HTTP ${response.status}).`);
+    } catch (error) {
+      console.warn(`The registry is unreachable for ${source}: ${error.message}`);
+    }
+  }
+  return releases;
+}
+
+const { auditProviders, providerDatasets } = loadDataAudit();
+const report = auditProviders({
+  iconExists,
+  listSnippetFiles,
+  readSync,
+  latestReleases: flag('online') ? await latestReleases(Object.keys(providerDatasets)) : undefined,
+});
 
 const providerFilter = option('provider');
 const findings = providerFilter
