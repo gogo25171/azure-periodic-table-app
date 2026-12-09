@@ -42,6 +42,15 @@ ignores failures during the first 90 s, then marks the container `unhealthy`
 after 5 failures in a row. Without `compose.dev.yml` it uses the
 `production` stage.
 
+It also sets `DATA_DIR=/var/lib/periodic-table` and mounts the named volume
+`app-data` there, so what the admin page changes (runtime settings, API token
+hashes, call log; see
+[Access, tokens and runtime settings](../features/access-control.md))
+survives a rebuild or a new container. `docker compose down` keeps the volume;
+`down --volumes` (and the `clean` action of the launchers) deletes it, which
+brings back the environment defaults and revokes the tokens created from the
+admin page.
+
 **`docs`** serves this documentation with `mkdocs serve` on
 <http://localhost:8000>. It runs `python:3.12` with the repository
 bind-mounted on `/repo` and disables the git dates plugin to keep rebuilds
@@ -80,7 +89,7 @@ service only.
 | `build` | `compose.yml` | Builds the `production` image without starting it. |
 | `check` | `compose.yml` + `compose.dev.yml` | Builds the `development` image and runs `yarn verify` in a disposable container. |
 | `stop` | `compose.yml` | Stops the container but keeps it. |
-| `clean` | `compose.yml` | Removes the `app` and `docs` containers, the network, anonymous volumes and the `<project>-app` and `<project>-app-dev` images. The `node` and `python` base images and the build cache stay. |
+| `clean` | `compose.yml` | Removes the `app` and `docs` containers, the network, the `app-data` volume (runtime settings, created tokens, call log) and anonymous volumes, and the `<project>-app` and `<project>-app-dev` images. The `node` and `python` base images and the build cache stay. |
 | `restart` | `compose.yml` | Restarts the existing container in its current mode, waits for `healthy` and prints the app URL. |
 | `status`, `logs` | `compose.yml` | `docker compose ps` and the last 80 log lines, followed. |
 
@@ -152,6 +161,20 @@ docker run -d -p 3000:3000 \
   -e ADMIN_PASSWORD=a-long-random-password \
   cloud-periodic-table
 ```
+
+To keep what the admin page changes, give the container a volume and point
+`DATA_DIR` at it:
+
+```bash
+docker run -d -p 3000:3000 \
+  -e ADMIN_PASSWORD=a-long-random-password \
+  -e DATA_DIR=/var/lib/periodic-table \
+  -v periodic-table-data:/var/lib/periodic-table \
+  cloud-periodic-table
+```
+
+The switches of the MCP server, the REST API and the chat (`MCP_ENABLED`,
+`API_ENABLED`, `CHAT_ENABLED`...) are read at run time too: no rebuild needed.
 
 To change a public variable, add it to the `Dockerfile` before `yarn build`
 (`ENV NEXT_PUBLIC_SITE_URL=...`) and rebuild the image. The list is documented

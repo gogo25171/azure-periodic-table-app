@@ -81,10 +81,12 @@ Leaving it empty disables the dashboard: `/admin` and `/api/admin/*` answer
 
 ## AI chat
 
-The chat panel of the resource sheet is off by default. Set `ENABLE_CHAT` to
-`true` in `src/app/constants.ts` and provide an OpenAI key:
+The chat panel of the resource sheet is off by default. Turn it on with
+`CHAT_ENABLED=true` (or from the admin page) and provide an OpenAI key; the
+panel only shows when both are set:
 
 ```bash
+CHAT_ENABLED=true
 OPENAI_API_KEY=sk-...
 ```
 
@@ -95,29 +97,46 @@ Every visitor gets a quota, checked by `/api/generate` before OpenAI is called:
 ```bash
 CHAT_QUOTA_PER_MINUTE=5
 CHAT_QUOTA_PER_DAY=20
-# Behind a reverse proxy, the header it writes with the visitor address:
-CHAT_CLIENT_IP_HEADER=x-forwarded-for
+# Behind a reverse proxy, the header it writes with the visitor address
+# (CHAT_CLIENT_IP_HEADER, its older name, still works):
+CLIENT_IP_HEADER=x-forwarded-for
 ```
 
 Visitors are identified by the SHA-256 hash of their address, never the address
-itself. Without `CHAT_CLIENT_IP_HEADER` the TCP peer is used, which behind a
+itself. Without `CLIENT_IP_HEADER` the TCP peer is used, which behind a
 proxy is the proxy itself, so every visitor would share one quota. Only set the
 header your own proxy writes: the last address of the list is used, the earlier
 ones come from the client and can be forged.
 
 The counters live in the memory of the Node.js process
-(`src/server/chat-quota.ts`): they reset on restart and are not shared between
+(`src/server/chat-quota.ts`, through the shared limiter of
+`src/server/access.ts`): they reset on restart and are not shared between
 instances, which suits the single Docker container but not a serverless
-deployment with many instances.
+deployment with many instances. The quota can also be changed from the admin
+page.
 
-## MCP server
+## MCP server and REST API
 
 ```bash
-NEXT_PUBLIC_ENABLE_MCP=true
+MCP_ENABLED=true   # POST /api/mcp and the Connect an agent button
+API_ENABLED=true   # GET /api/v1/*
 ```
 
-Exposes the catalog to coding agents at `POST /api/mcp` and shows the
-**Connect an agent** button. See [MCP server](../features/mcp.md).
+Both are off by default and can also be switched from the admin page, along
+with their access mode (public or token) and rate limits. See
+[MCP server](../features/mcp.md), [REST API](../features/rest-api.md) and
+[Access, tokens and runtime settings](../features/access-control.md).
+
+## Runtime settings and DATA_DIR
+
+```bash
+DATA_DIR=/var/lib/periodic-table
+```
+
+Where the server keeps what the admin page changes (settings, API tokens as
+hashes, call log). Without it, those changes are lost on restart. Never point
+it inside `public/` (refused). The Docker Compose setup sets it to a named
+volume.
 
 ## Analytics
 

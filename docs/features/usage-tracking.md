@@ -19,6 +19,16 @@ so the page script and the server events are always on or off together. With
 Docker, add them as `ENV` lines before `yarn build` in `docker/Dockerfile`
 (see [Docker](../deployment/docker.md)).
 
+Once Umami is configured, tracking can be paused without a rebuild: set
+`USAGE_TRACKING_ENABLED=false`, or untick *Usage tracking* on the admin page
+(see [Access, tokens and runtime settings](access-control.md)). The page then
+stops loading the Umami script (it reads the switch from
+`GET /api/settings/public`) and the server stops posting events.
+
+Independently of Umami, the server keeps its own
+[call log](access-control.md#call-log) of MCP, REST API, chat and admin calls,
+shown on the admin page.
+
 ## What is recorded
 
 | Event | Sent by | When | Data |

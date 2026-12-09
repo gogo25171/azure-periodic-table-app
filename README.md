@@ -45,7 +45,7 @@ repository root. The app is available at <http://localhost:3000> once healthy.
 | Follow logs | `.\project.ps1 logs` | `bash project.sh logs` |
 | Restart the current mode | `.\project.ps1 restart` | `bash project.sh restart` |
 | Stop the app | `.\project.ps1 stop` | `bash project.sh stop` |
-| Remove containers, network and images | `.\project.ps1 clean` | `bash project.sh clean` |
+| Remove containers, network, data volume and images | `.\project.ps1 clean` | `bash project.sh clean` |
 
 `dev` stays in the foreground to copy changes from `src/` and `public/` into
 the container (`docker compose watch`). Ctrl+C stops the sync, not the app.
@@ -63,7 +63,9 @@ yarn dev          # http://localhost:3000
 
 Optional configuration lives in `.env.local` (copy `.env.example`): social
 icons can be hidden or retargeted, the default language and the log level can be
-changed, and `ADMIN_PASSWORD` unlocks the `/admin` data dashboard.
+changed, and `ADMIN_PASSWORD` unlocks the `/admin` dashboard (data checks, and
+switches, access tokens and call log of the [MCP server](docs/features/mcp.md)
+and the read-only [REST API](docs/features/rest-api.md)).
 
 ## Everyday commands
 
