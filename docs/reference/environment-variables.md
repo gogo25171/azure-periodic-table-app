@@ -38,6 +38,10 @@ falls back to the default.
 | `ADMIN_PASSWORD` | *(empty)* | Password of the `/admin` dashboard. Empty means disabled: `/admin` and `/api/admin/*` answer 404. |
 | `OPENAI_API_KEY` | *(empty)* | Needed by the AI chat when `ENABLE_CHAT` is `true`. |
 | `GA_TRACKING_ID` | *(empty)* | Google Analytics measurement id. |
+| `PRICING_ENABLED` | `true` | Live list prices in the resource sheet; `false` turns them off and `/api/pricing/*` answers `disabled`. See [Pricing](../features/pricing.md). |
+| `PRICING_CACHE_TTL_SECONDS` | `86400` | Lifetime of the in-memory price caches (catalogues and price sheets); `0` disables them. |
+| `PRICING_AWS_MAX_OFFER_MB` | `400` | Largest AWS Price List offer file downloaded. `AmazonEC2` weighs 170 to 300 MB per region; `64` leaves EC2, EBS and NAT gateway prices out. |
+| `GOOGLE_CLOUD_PRICING_API_KEY` | *(empty)* | Cloud Billing Catalog API key. Empty: Google Cloud sheets show the pricing page link only. |
 
 ## Code level switches
 

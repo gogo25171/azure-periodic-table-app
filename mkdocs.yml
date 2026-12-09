@@ -73,6 +73,7 @@ plugins:
             Features: Fonctionnalités
             Cloud providers: Fournisseurs cloud
             Languages: Langues
+            Pricing: Prix
             Admin dashboard: Interface admin
             Deployment: Déploiement
             Docker: Docker
@@ -82,6 +83,7 @@ plugins:
             Overview: Vue d'ensemble
             Adding new providers: Ajouter un fournisseur
             Adding new resources: Ajouter une ressource
+            Adding prices: Ajouter des prix
             Tooling and CI: Outillage et CI
             Reference: Référence
             Environment variables: Variables d'environnement
@@ -147,6 +149,7 @@ nav:
   - Features:
       - Cloud providers: features/providers.md
       - Languages: features/languages.md
+      - Pricing: features/pricing.md
       - Admin dashboard: features/admin.md
   - Deployment:
       - Docker: deployment/docker.md
@@ -156,6 +159,7 @@ nav:
       - Overview: contributing/index.md
       - Adding new providers: contributing/adding-providers.md
       - Adding new resources: contributing/adding-resources.md
+      - Adding prices: contributing/adding-prices.md
       - Tooling and CI: contributing/tooling.md
       - Update checklist: contributing/maintenance.md
   - Reference:
