@@ -9,7 +9,7 @@ Usage: bash project.sh [dev|prod|start|build|check|stop|clean|restart|status|log
   build     Verify and build the production image
   check     Run lint, types, tests and data checks
   stop      Stop the app
-  clean     Remove the containers, network and project images
+  clean     Remove the containers, network, data volume and project images
   restart   Restart the existing app in its current mode
   status    List the app container and its health
   logs      Follow the app logs (Ctrl+C to leave)
@@ -51,7 +51,7 @@ case "$action" in
       # shellcheck disable=SC2086 # one image id per word
       docker image rm --force $images
     fi
-    echo 'Containers, network and project images removed.' ;;
+    echo 'Containers, network, data volume and project images removed.' ;;
   restart)
     container=$("${compose[@]}" ps --all --quiet app)
     if [[ -z $container ]]; then echo 'Start the app with dev or prod first.' >&2; exit 1; fi

@@ -43,9 +43,16 @@ if (files.length === 0) {
   process.exit(1);
 }
 
+// The runtime settings of the server (src/server/settings.ts) read these at
+// start-up. A developer's .env (loaded by Docker Compose) must neither change
+// what the tests expect nor let them write into the real DATA_DIR.
+const RUNTIME_VARIABLES = /^(DATA_DIR|API_TOKENS|ADMIN_PASSWORD|(MCP|API)_(ENABLED|ACCESS|RATE_LIMIT_PER_MINUTE|RATE_LIMIT_PER_DAY)|CHAT_ENABLED|USAGE_TRACKING_ENABLED|CLIENT_IP_HEADER|CHAT_CLIENT_IP_HEADER|CALL_LOG_SIZE|CALL_LOG_MAX_BYTES)$/;
+const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !RUNTIME_VARIABLES.test(name)));
+
 const result = spawnSync(process.execPath, ['--test', ...nodeOptions, ...files], {
   cwd: ROOT,
   stdio: 'inherit',
+  env,
 });
 
 process.exit(result.status ?? 1);
