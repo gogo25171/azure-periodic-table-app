@@ -46,6 +46,10 @@ flowchart LR
     D --> AU["lib/data-audit.ts"]
     AU --> API["/api/admin/audit"]
     AU --> CLI["scripts/validate-data.mjs"]
+    PM["lib/price-mappings/*"] --> PR["lib/pricing.ts (cache)"]
+    PS["lib/price-sources/*"] --> PR
+    PR --> PAPI["/api/pricing/[id]"]
+    PAPI --> SB
 ```
 
 - Every provider module exports the same three things: `Item`, `ColumnType` and
@@ -58,6 +62,12 @@ flowchart LR
 - The audit rules are written once and consumed both by the API route (with the
   filesystem check for icons) and by the CLI, which loads the TypeScript
   through `scripts/lib/load-ts.mjs`.
+- Live prices are read by the server from each provider's official pricing
+  API (`src/lib/price-sources/`, self-contained so a future price database
+  importer can reuse them), filtered by the hand-written mappings of
+  `src/lib/price-mappings/`, cached in memory by `src/lib/pricing.ts` and
+  served by `/api/pricing/[id]` to the price card of the sidebar. See
+  [Pricing](../features/pricing.md).
 
 ## Directory map
 
@@ -69,6 +79,9 @@ flowchart LR
 | `src/i18n/` | Dictionaries and language context. |
 | `src/lib/data-audit.ts` | Dataset rules shared by the dashboard and the CLI. |
 | `src/lib/logger.ts` | Leveled logger driven by `NEXT_PUBLIC_LOG_LEVEL`. |
+| `src/lib/price-sources/` | Readers of the official pricing APIs, one per provider; they import nothing outside their folder. |
+| `src/lib/price-mappings/` | Hand-written resource → pricing API mappings and region pickers. |
+| `src/lib/price-catalog.ts`, `src/lib/pricing.ts` | What the price card can ask for, and the server-side request handling and cache. |
 | `src/components/` | UI, including `table-wrapper.tsx` and `sidebar.tsx`. |
 | `scripts/` | Node CLIs: data checks, resource and provider scaffolding, dependencies. |
 | `python/` | Terraform snippet collectors. |

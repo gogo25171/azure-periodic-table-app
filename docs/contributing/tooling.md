@@ -64,6 +64,11 @@ node --test tests/i18n.test.mjs  # a single file
 | `tests/edit-data-file.test.mjs` | The parser behind `yarn add:resource`, which rewrites real source files. |
 | `tests/i18n.test.mjs` | Dictionary parity between languages, no empty string, matching placeholders. |
 | `tests/config.test.mjs` | The environment variable defaults of the header and the branding block. |
+| `tests/pricing.test.mjs` | Units, headline, the Azure Retail Prices source and the price request with its cache. |
+| `tests/pricing-sources.test.mjs` | Shared plumbing and every source against fixtures: missing prices, unknown SKUs, currencies, API errors, timeouts, cache expiry. |
+| `tests/pricing-providers.test.mjs` | Mappings point to real resources, and the AWS, OVHcloud, Scaleway and Google Cloud sources end to end with a fetch double. |
+| `tests/pricing-edge-cases.test.mjs` | The price sources stay self-contained, configuration helpers, the cache, and the rarer branches of each source. |
+| `tests/pricing-route.test.mjs` | `GET /api/pricing/[id]` status codes and cache headers. |
 
 Tests load the TypeScript sources directly through `scripts/lib/load-ts.mjs`,
 so they always run against the real code rather than a copy.
