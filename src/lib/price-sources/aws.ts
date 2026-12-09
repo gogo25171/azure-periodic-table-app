@@ -14,6 +14,7 @@
  */
 
 import {
+  HOURS_PER_MONTH,
   TooLargeError,
   cachedDataset,
   includesAny,
@@ -238,13 +239,17 @@ export async function filterOfferLines(
   return records;
 }
 
-/** "Hrs", "Hours", "hour" → "1 Hour"; "Mo", "Months" → "1 Month"; others as published. */
+/**
+ * "Hrs", "Hours", "hour" → "1 Hour"; "Day" → "1 Day"; "Mo", "Months" →
+ * "1 Month"; any other unit (usage-based, or a quantity such as "100 Hours")
+ * as published, so the price keeps the unit it applies to.
+ */
 export function awsUnit(unit: string): string {
   const factor = monthlyFactor(unit);
-  if (factor === undefined) return unit;
-  if (factor === 1) return '1 Month';
+  if (factor === HOURS_PER_MONTH) return '1 Hour';
   if (factor === 30) return '1 Day';
-  return '1 Hour';
+  if (factor === 1) return '1 Month';
+  return unit;
 }
 
 /** Usage type without the region prefix: "EUW3-BoxUsage:t3.micro" → "BoxUsage:t3.micro". */

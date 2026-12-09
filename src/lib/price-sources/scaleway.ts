@@ -140,7 +140,8 @@ export async function fetchScalewayCatalog(context: SourceContext): Promise<Scal
     }
     items.push(...body.products);
     const total = typeof body.total_count === 'number' ? body.total_count : 0;
-    if (body.products.length < PAGE_SIZE || items.length >= total) break;
+    // A short page is the last one; total_count, when given, ends it sooner.
+    if (body.products.length < PAGE_SIZE || (total > 0 && items.length >= total)) break;
   }
   return normalizeScalewayProducts(items);
 }
