@@ -16,7 +16,7 @@ process.env.CHAT_QUOTA_PER_MINUTE = '2';
 process.env.CHAT_QUOTA_PER_DAY = '10';
 process.env.NEXT_PUBLIC_LOG_LEVEL = 'silent';
 
-const { clientAddress, createQuota, quotaLimit, visitorKey } = loadTsModule(
+const { MAX_TRACKED_CLIENTS, clientAddress, createQuota, quotaLimit, visitorKey } = loadTsModule(
   path.join(ROOT, 'src', 'server', 'chat-quota.ts')
 );
 
@@ -200,4 +200,13 @@ test('/api/generate follows the quota changed at runtime', async () => {
     settingsStore().reset();
     globalThis.fetch = realFetch;
   }
+});
+
+test('the number of tracked clients is capped, the oldest dropped first', () => {
+  const quota = createQuota({ perMinute: 1, perDay: 10 }, () => 0, 3);
+  for (const client of ['a', 'b', 'c', 'd']) assert.equal(quota.consume(client).allowed, true);
+  assert.equal(quota.size(), 3);
+  assert.equal(quota.consume('a').allowed, true, 'a was dropped, so it starts a new window');
+  assert.equal(quota.consume('d').allowed, false, 'recent clients keep their counters');
+  assert.ok(MAX_TRACKED_CLIENTS >= 10_000);
 });

@@ -18,11 +18,17 @@ export type QuotaDecision =
 
 const MINUTE = 60_000;
 const DAY = 86_400_000;
+/**
+ * Clients tracked at most. Beyond, the oldest entry is dropped: a flood of
+ * forged addresses cannot grow the map without bound (the dropped client
+ * merely starts a new window).
+ */
+export const MAX_TRACKED_CLIENTS = 100_000;
 
 type Window = { start: number; count: number };
 type Counters = { minute: Window; day: Window };
 
-export function createQuota(limits: QuotaLimits, now: () => number = Date.now) {
+export function createQuota(limits: QuotaLimits, now: () => number = Date.now, maxClients = MAX_TRACKED_CLIENTS) {
   const visitors = new Map<string, Counters>();
   let lastPrune = now();
 
@@ -58,6 +64,10 @@ export function createQuota(limits: QuotaLimits, now: () => number = Date.now) {
 
       minute.count += 1;
       day.count += 1;
+      if (!current && visitors.size >= maxClients) {
+        const oldest = visitors.keys().next().value;
+        if (oldest !== undefined) visitors.delete(oldest);
+      }
       visitors.set(visitor, { minute, day });
       return {
         allowed: true,
