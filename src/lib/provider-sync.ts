@@ -242,3 +242,18 @@ export function resourceCompatibility(
     changelogUrl: changelog?.files[0] ?? section.changelog?.files[0],
   };
 }
+
+/**
+ * Parts of a CHANGELOG line or a deprecation notice, alternating plain text
+ * and `code` spans. An unmatched backtick stays in the text.
+ */
+export function codeSpans(text: string): { text: string; code: boolean }[] {
+  const parts = text.split('`');
+  const spans = parts.map((part, index) => ({ text: part, code: index % 2 === 1 }));
+  if (parts.length % 2 === 0) {
+    // Odd number of backticks: the last one opens nothing.
+    const last = spans.pop()!;
+    spans.push({ text: `\`${last.text}`, code: false });
+  }
+  return spans.filter((span) => span.text !== '');
+}

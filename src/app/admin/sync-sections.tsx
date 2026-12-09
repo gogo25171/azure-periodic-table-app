@@ -13,6 +13,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import type { TranslationKey } from '@/i18n/dictionaries';
 import type { ProviderSyncOverview } from '@/lib/admin-sync';
 import type { VersionGap } from '@/lib/provider-sync';
+import { formatRelative, formatUtcDate } from '@/lib/relative-time';
 import { weeklySchedule, type ScheduledTaskReport } from '@/lib/scheduled-tasks';
 
 const LINK = 'underline underline-offset-2';
@@ -31,22 +32,15 @@ const RUN_STYLES: Record<string, string> = {
   cancelled: 'bg-slate-500 hover:bg-slate-500',
 };
 
+/** Dates of the GitHub API and sync.json: an unreadable one renders as « — ». */
 function useDates() {
   const { language } = useLanguage();
-  const format = (iso: string) =>
-    new Intl.DateTimeFormat(language, {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-      timeZone: 'UTC',
-    }).format(new Date(iso)) + ' UTC';
-  /** « 3 days ago », « in 2 days ». */
-  const relative = (iso: string) => {
-    const minutes = (new Date(iso).getTime() - Date.now()) / 60000;
-    const formatter = new Intl.RelativeTimeFormat(language, { numeric: 'auto' });
-    if (Math.abs(minutes) < 60) return formatter.format(Math.round(minutes), 'minute');
-    if (Math.abs(minutes) < 60 * 24) return formatter.format(Math.round(minutes / 60), 'hour');
-    return formatter.format(Math.round(minutes / (60 * 24)), 'day');
+  const format = (iso: string) => {
+    const date = formatUtcDate(iso, language, true);
+    return date ? `${date} UTC` : '—';
   };
+  /** « 3 days ago », « in 2 days ». */
+  const relative = (iso: string) => formatRelative(iso, language) || '—';
   return { format, relative, language };
 }
 

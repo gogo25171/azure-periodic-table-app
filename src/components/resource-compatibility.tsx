@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { Badge } from './ui/badge';
 import { useLanguage } from '@/i18n/LanguageContext';
 import type { TranslationKey } from '@/i18n/dictionaries';
-import type { ChangeKind, ResourceCompatibility } from '@/lib/provider-sync';
+import { codeSpans, type ChangeKind, type ResourceCompatibility } from '@/lib/provider-sync';
+import { formatUtcDate } from '@/lib/relative-time';
 
 const LINK = 'underline underline-offset-2 hover:text-foreground';
 
@@ -25,13 +26,13 @@ const ERROR_REASONS: Partial<Record<string, TranslationKey>> = {
 
 /** Renders the `code` spans of a CHANGELOG line. */
 function withCode(text: string): ReactNode[] {
-  return text.split('`').map((part, index) =>
-    index % 2 === 1 ? (
+  return codeSpans(text).map((span, index) =>
+    span.code ? (
       <code key={index} className="font-mono text-xs">
-        {part}
+        {span.text}
       </code>
     ) : (
-      part
+      span.text
     )
   );
 }
@@ -53,10 +54,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
  */
 export function ResourceCompatibilityBox({ info }: { info: ResourceCompatibility }) {
   const { t, language } = useLanguage();
-  const date = (iso: string) =>
-    new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' }).format(
-      new Date(iso)
-    );
+  const date = (iso: string) => formatUtcDate(iso, language);
   const provider = info.source.split('/')[1] ?? info.source;
   const errorReason = info.error ? ERROR_REASONS[info.error] : undefined;
 
