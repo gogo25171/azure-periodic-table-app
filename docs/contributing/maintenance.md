@@ -83,7 +83,36 @@ of `azure.ts`) rather than the generated file.
   one.
 - Run `yarn validate:data` to catch broken paths.
 
-## 7. Dependencies
+## 7. Price mappings
+
+The [Pricing](../features/pricing.md) card reads the official APIs live, but
+the mappings in `src/lib/price-mappings/` are written by hand and go stale when
+a provider renames a service, a product or a plan. Nothing fails loudly: the
+sheet just shows an empty table or a different "from" amount.
+
+- Start the app, open a few sheets per provider (a VM, a database, a storage
+  account, a load balancer) and check that the table is filled in the default
+  region and that the "from" amount is plausible against the provider's
+  pricing page.
+- **Azure**: the API keeps old service names (AI Search is still `Azure Cognitive Search`) but sometimes moves products: an
+  empty table means the `serviceName` or `productName` changed.
+- **AWS**: compare the offer codes with
+  `https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json`, and the
+  instance types of `COMMON_EC2_SIZES` / `RDS_SIZES` with the current
+  generations. Check that the `AmazonEC2` file still fits under
+  `PRICING_AWS_MAX_OFFER_MB` (`curl -sI .../AmazonEC2/current/us-east-1/index.csv`).
+- **Google Cloud** (with a key): service display names and SKU descriptions
+  (new machine families for `computeEngine`).
+- **OVHcloud**: new instance ranges and plan names (`databases.*` plans were
+  renamed from essential/business to discovery/production), new location
+  suffixes besides `.3AZ`.
+- **Scaleway**: `v2alpha1` of the catalog API may move to a stable version;
+  new product categories and instance ranges.
+- `yarn validate:data --verbose` lists the resources without a mapping
+  (`no-price-mapping`): map the most used ones, see
+  [Adding prices](adding-prices.md).
+
+## 8. Dependencies
 
 ```bash
 yarn check:deps
@@ -92,7 +121,7 @@ yarn check:deps
 Upgrade by steps (see the dependency notes in `TODO.md`), never with
 `npm install`.
 
-## 8. Documentation
+## 9. Documentation
 
 - Resource counts per provider in `docs/index.md` and
   `docs/features/providers.md`.
