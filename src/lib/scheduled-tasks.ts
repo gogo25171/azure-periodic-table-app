@@ -94,7 +94,8 @@ export function nextCronRun(expression: string, from: Date): Date | undefined {
   const date = new Date(from.getTime());
   date.setUTCSeconds(0, 0);
   date.setUTCMinutes(date.getUTCMinutes() + 1);
-  // A year of minutes is the worst case of a valid expression.
+  // Each step moves by a minute, an hour or a day: enough to reach a leap day
+  // years away, and a bound for a date that never exists (`0 0 31 4 *`).
   for (let step = 0; step < 366 * 24 * 60; step += 1) {
     const dayMatches = cron.dayOr
       ? cron.days.has(date.getUTCDate()) || cron.weekdays.has(date.getUTCDay())

@@ -16,7 +16,7 @@ import { ROOT, loadTsModule, loadDataAudit } from '../scripts/lib/load-ts.mjs';
 const { readSyncFile, readChangelogFile } = loadTsModule(
   path.join(ROOT, 'src', 'lib', 'provider-sync-files.ts')
 );
-const { buildAdminReport, latestReleases } = loadTsModule(
+const { buildAdminReport, buildSyncOverview, latestReleases } = loadTsModule(
   path.join(ROOT, 'src', 'lib', 'admin-sync.ts')
 );
 const { providerDatasets, TERRAFORM_SOURCES } = loadDataAudit();
@@ -175,4 +175,117 @@ test('buildAdminReport joins the audit, the sync overview and the scheduled task
     [azureIds[1]]
   );
   assert.ok(rules('orphan-snippet').some((finding) => finding.message.includes('renamed-long-ago.tf')));
+});
+
+test('buildSyncOverview leaves out the resources removed since the last run', () => {
+  const overview = buildSyncOverview({
+    provider: 'azure',
+    ids: ['kept'],
+    terraformFiles: ['kept.tf'],
+    sync: {
+      ...azureSync,
+      terraform: {
+        ...azureSync.terraform,
+        resources: {
+          kept: { type: 'azurerm_kept', error: 'not-found' },
+          removed: {
+            type: 'azurerm_removed',
+            error: 'not-found',
+            manual: true,
+            deprecated: { text: 'x' },
+          },
+        },
+      },
+    },
+  });
+  assert.deepEqual(overview.failed, ['kept']);
+  assert.deepEqual(overview.manual, []);
+  assert.deepEqual(overview.deprecated, []);
+});
+
+test('buildSyncOverview only counts .tf files as snippets', () => {
+  const overview = buildSyncOverview({
+    provider: 'aws',
+    ids: ['a', 'b', 'c'],
+    terraformFiles: ['a.tf', 'b.TF', 'c.tf.bak', 'README.md', 'orphan.tf'],
+  });
+  assert.equal(overview.snippets, 1);
+  assert.equal(overview.withoutSnippet, 2);
+  assert.equal(overview.orphans, 1);
+  assert.equal(overview.resources, 3);
+  // Duplicate ids of a broken dataset are counted once.
+  assert.equal(
+    buildSyncOverview({ provider: 'aws', ids: ['a', 'a'], terraformFiles: ['a.tf'] }).resources,
+    1
+  );
+});
+
+test('buildSyncOverview copies the run facts of sync.json', () => {
+  const overview = buildSyncOverview({
+    provider: 'azure',
+    ids: [],
+    terraformFiles: [],
+    sync: {
+      ...azureSync,
+      terraform: { ...azureSync.terraform, ref: 'v5.10.0', commit: 'abc' },
+    },
+    latest: { version: '5.10.0' },
+    fallbackSource: 'ignored/when-sync-exists',
+  });
+  assert.equal(overview.source, 'hashicorp/azurerm');
+  assert.equal(overview.repository, 'https://github.com/hashicorp/terraform-provider-azurerm');
+  assert.equal(overview.collectedAt, '2026-12-01T00:00:00Z');
+  assert.equal(overview.ref, 'v5.10.0');
+  assert.equal(overview.commit, 'abc');
+  assert.equal(overview.latestPublishedAt, undefined);
+  assert.equal(overview.gap, 'current');
+});
+
+test('latestReleases asks each registry address once', async () => {
+  const asked = [];
+  await latestReleases({
+    // Every dataset names its default provider again.
+    readSync: (provider) =>
+      provider === 'azure' ? azureSync : undefined,
+    fetchRelease: async (source) => {
+      asked.push(source);
+      return undefined;
+    },
+  });
+  assert.equal(asked.length, new Set(asked).size);
+  assert.equal(asked.filter((source) => source === 'hashicorp/azurerm').length, 1);
+});
+
+test('buildAdminReport works offline: no release, no version rule', async () => {
+  const report = await buildAdminReport({
+    iconExists: () => true,
+    listSnippetFiles: () => [],
+    readSync: (provider) => (provider === 'azure' ? azureSync : undefined),
+    fetchRelease: async () => undefined,
+    schedules: async () => [],
+    github: { tokenConfigured: false },
+  });
+  assert.ok(report.sync.every((overview) => overview.latestVersion === undefined));
+  assert.equal(report.sync.find((overview) => overview.provider === 'azure').gap, 'unknown');
+  assert.equal(
+    report.findings.some((finding) => finding.rule === 'provider-version-outdated'),
+    false
+  );
+  assert.deepEqual(report.schedules, []);
+  assert.equal(report.github.repository, undefined);
+});
+
+test('readSyncFile serves the cached parse while the file is unchanged', (t) => {
+  const root = temporaryRoot(t);
+  writeCodeFile(root, 'azure', 'sync.json', JSON.stringify(azureSync));
+  const first = readSyncFile('azure', root);
+  assert.equal(readSyncFile('azure', root), first);
+});
+
+test('readSyncFile ignores a sync.json without a known layout', (t) => {
+  const root = temporaryRoot(t);
+  writeCodeFile(root, 'azure', 'sync.json', JSON.stringify([1, 2, 3]));
+  assert.equal(readSyncFile('azure', root), undefined);
+  writeCodeFile(root, 'aws', 'sync.json', 'null');
+  assert.equal(readSyncFile('aws', root), undefined);
 });

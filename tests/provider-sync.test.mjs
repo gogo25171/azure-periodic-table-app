@@ -11,7 +11,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadTsModule, loadDataAudit } from '../scripts/lib/load-ts.mjs';
 
-const { asSyncFile, asChangelogFile, compareVersions, versionGap, resourceCompatibility } =
+const {
+  SYNC_SCHEMA,
+  asSyncFile,
+  asChangelogFile,
+  compareVersions,
+  versionGap,
+  resourceCompatibility,
+  codeSpans,
+} =
   loadTsModule(path.join(ROOT, 'src', 'lib', 'provider-sync.ts'));
 const { buildSyncOverview } = loadTsModule(path.join(ROOT, 'src', 'lib', 'admin-sync.ts'));
 const { auditProviders, providerDatasets, TERRAFORM_SOURCES } = loadDataAudit();
@@ -292,4 +300,195 @@ test('versionGap and compareVersions tolerate malformed versions', () => {
   assert.equal(versionGap('5.0.0', 'v5.0.0'), 'current');
   assert.equal(versionGap('5.0.0-beta1', '5.0.0'), 'current');
   assert.equal(compareVersions('nonsense', '0.0.0'), 0);
+});
+
+test('SYNC_SCHEMA matches the schema the Python collector writes', () => {
+  const python = fs.readFileSync(path.join(ROOT, 'python', 'collector_common.py'), 'utf8');
+  assert.equal(Number(python.match(/^SYNC_SCHEMA = (\d+)/m)?.[1]), SYNC_SCHEMA);
+});
+
+test('compareVersions compares each part, not the strings', () => {
+  assert.ok(compareVersions('1.10.0', '1.9.9') > 0);
+  assert.ok(compareVersions('1.0.10', '1.0.9') > 0);
+  assert.ok(compareVersions('2.0.0', '10.0.0') < 0);
+  assert.equal(compareVersions('v1.2.3', '1.2.3'), 0);
+  // Only the numeric core counts: a suffix does not order releases.
+  assert.equal(compareVersions('1.2.3-beta', '1.2.3'), 0);
+  assert.equal(Math.sign(compareVersions('1.2.3', '1.2.4')), -Math.sign(compareVersions('1.2.4', '1.2.3')));
+});
+
+test('versionGap reports the largest part that differs', () => {
+  assert.equal(versionGap('4.9.9', '5.0.0'), 'major');
+  assert.equal(versionGap('5.0.9', '5.1.0'), 'minor');
+  assert.equal(versionGap('5.1.0', '5.1.10'), 'patch');
+  // A collection ahead of the registry (a cached answer) is not « behind ».
+  assert.equal(versionGap('6.0.0', '5.99.0'), 'current');
+  assert.equal(versionGap('', ''), 'unknown');
+});
+
+test('asSyncFile rejects primitives, arrays and wrong section shapes', () => {
+  assert.equal(asSyncFile(undefined), undefined);
+  assert.equal(asSyncFile('{"schema":1}'), undefined);
+  assert.equal(asSyncFile(42), undefined);
+  assert.equal(asSyncFile([]), undefined);
+  assert.equal(asSyncFile({ schema: '1' }), undefined);
+  assert.equal(asSyncFile({ schema: 1, terraform: [] }), undefined);
+  assert.equal(asSyncFile({ schema: 1, terraform: section({ resources: [] }) }), undefined);
+  assert.equal(asSyncFile({ schema: 1, terraform: section({ history: {} }) }), undefined);
+  assert.equal(
+    asSyncFile({ schema: 1, terraform: section({ provider: { source: 42 } }) }),
+    undefined
+  );
+});
+
+test('asChangelogFile needs the files list and the resources map', () => {
+  assert.equal(asChangelogFile(null), undefined);
+  assert.equal(asChangelogFile('x'), undefined);
+  assert.equal(asChangelogFile({ files: [] }), undefined);
+  assert.equal(asChangelogFile({ files: [], resources: [] }), undefined);
+  const empty = { source: 's', ref: 'r', files: [], resources: {} };
+  assert.equal(asChangelogFile(empty), empty);
+});
+
+test('resourceCompatibility keeps five changes by default', () => {
+  const many = {
+    ...changelog,
+    resources: {
+      azurerm_storage_account: {
+        since: '0.1.0',
+        firstSeen: '0.1.0',
+        total: 8,
+        changes: Array.from({ length: 8 }, (_, index) => ({
+          version: `5.${8 - index}.0`,
+          date: null,
+          kind: 'bugfix',
+          text: `fix ${index}`,
+        })),
+      },
+    },
+  };
+  const info = resourceCompatibility(sync, many, 'storage-account');
+  assert.equal(info.changes.length, 5);
+  assert.equal(info.changes[0].version, '5.8.0');
+  assert.equal(info.totalChanges, 8);
+  assert.equal(resourceCompatibility(sync, many, 'storage-account', 0).changes.length, 0);
+});
+
+test('resourceCompatibility falls back to the CHANGELOG files recorded in sync.json', () => {
+  const info = resourceCompatibility(
+    sync,
+    { ...changelog, files: [] },
+    'storage-account'
+  );
+  assert.equal(info.changelogUrl, 'https://example.test/v5.16.0/CHANGELOG.md');
+  const noLink = resourceCompatibility(
+    { schema: 1, terraform: section({ changelog: null }) },
+    undefined,
+    'storage-account'
+  );
+  assert.equal(noLink.changelogUrl, undefined);
+});
+
+test('resourceCompatibility claims no release for a run read on the default branch', () => {
+  const info = resourceCompatibility(
+    { schema: 1, terraform: section({ version: undefined }) },
+    undefined,
+    'storage-account'
+  );
+  assert.equal(info.checkedIn, undefined);
+  assert.equal(info.checkedAt, undefined);
+  // The pinned release is still known: the page was read at that tag.
+  const pinned = resourceCompatibility(
+    { schema: 1, terraform: section({ version: undefined }) },
+    undefined,
+    'data-lake-store'
+  );
+  assert.equal(pinned.checkedIn, '2.99.0');
+  assert.equal(pinned.checkedAt, '2026-12-01T00:00:00Z');
+});
+
+test('resourceCompatibility of a snippet that never collected successfully', () => {
+  const info = resourceCompatibility(
+    {
+      schema: 1,
+      terraform: section({
+        resources: { fresh: { type: 'azurerm_fresh', error: 'not-found' } },
+      }),
+    },
+    undefined,
+    'fresh'
+  );
+  assert.equal(info.error, 'not-found');
+  assert.equal(info.checkedIn, undefined);
+  assert.equal(info.checkedAt, undefined);
+  assert.equal(info.totalChanges, 0);
+  assert.equal(info.since, undefined);
+  assert.equal(info.firstSeen, undefined);
+});
+
+test('resourceCompatibility of a file without a terraform section', () => {
+  assert.equal(resourceCompatibility({ schema: 1 }, changelog, 'storage-account'), undefined);
+});
+
+test('codeSpans splits the code spans of a CHANGELOG line', () => {
+  assert.deepEqual(codeSpans('`azurerm_a` - add `foo`'), [
+    { text: 'azurerm_a', code: true },
+    { text: ' - add ', code: false },
+    { text: 'foo', code: true },
+  ]);
+  assert.deepEqual(codeSpans('plain text'), [{ text: 'plain text', code: false }]);
+  assert.deepEqual(codeSpans(''), []);
+  // An unmatched backtick is kept as text, never opens a code span.
+  assert.deepEqual(codeSpans('a `b` c `d'), [
+    { text: 'a ', code: false },
+    { text: 'b', code: true },
+    { text: ' c ', code: false },
+    { text: '`d', code: false },
+  ]);
+  assert.deepEqual(codeSpans('ends with `'), [{ text: 'ends with ', code: false }, { text: '`', code: false }]);
+});
+
+test('the audit messages name the release, the replacement and the reason', () => {
+  const realId = providerDatasets.azure.columns[0].items[0].id;
+  const terraform = section({
+    resources: {
+      [realId]: { type: 'azurerm_x', error: 'no-example', deprecated: { text: 'gone' } },
+    },
+  });
+  const findings = auditProviders({
+    readSync: (provider) => (provider === 'azure' ? { schema: 1, terraform } : undefined),
+    latestReleases: { 'hashicorp/azurerm': '6.1.0' },
+  }).findings.filter((finding) => finding.provider === 'azure');
+  const byRule = (rule) => findings.find((finding) => finding.rule === rule);
+
+  assert.match(byRule('provider-version-outdated').message, /5\.16\.0.*6\.1\.0.*major/);
+  assert.equal(byRule('provider-version-outdated').resourceId, undefined);
+  assert.doesNotMatch(byRule('deprecated-resource').message, /Replacement/);
+  assert.match(byRule('snippet-not-collected').message, /no-example/);
+  // None of the sync rules is an error: CI must not break on a vendor release.
+  assert.ok(
+    findings
+      .filter((finding) =>
+        ['provider-version-outdated', 'deprecated-resource', 'snippet-not-collected'].includes(
+          finding.rule
+        )
+      )
+      .every((finding) => finding.severity !== 'error')
+  );
+});
+
+test('the version rule compares with the release of the provider sync.json names', () => {
+  const terraform = section({
+    provider: { ...section().provider, source: 'azure/azapi' },
+    version: '2.0.0',
+  });
+  const outdated = auditProviders({
+    readSync: (provider) => (provider === 'azure' ? { schema: 1, terraform } : undefined),
+    latestReleases: { 'hashicorp/azurerm': '9.0.0', 'azure/azapi': '2.1.0' },
+  }).findings.filter((finding) => finding.rule === 'provider-version-outdated');
+  assert.deepEqual(
+    outdated.map((finding) => finding.severity),
+    ['info']
+  );
+  assert.match(outdated[0].message, /azure\/azapi/);
 });
