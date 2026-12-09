@@ -8,21 +8,13 @@
  */
 
 import type { BaseMeters } from '@/lib/price-catalog';
+import type { AwsPriceQuery } from '@/lib/price-sources/aws';
 
-export type AwsPriceQuery = {
-  /** Offer code of the Price List (AmazonEC2, AmazonS3, AWSLambda...). */
-  offer: string;
-  /** The service is priced in the "aws-other" file instead of per region. */
-  global?: boolean;
-  /** Column → accepted values (exact match). */
-  where?: Record<string, string[]>;
-  /** Only the rows whose PriceDescription contains one of these (case-insensitive). */
-  descriptionIncludes?: string[];
-  /** Drops the rows whose PriceDescription contains one of these (case-insensitive). */
-  excludeDescriptions?: string[];
-  /** Column shown under the product name (instance type, storage class...). */
-  skuColumn?: string;
-  /** Base meters, matched against the usage type without its region prefix. */
+export type { AwsPriceQuery };
+
+/** What the source reads for one resource, plus the base meters of the headline. */
+export type AwsPriceMapping = AwsPriceQuery & {
+  /** Prices that bill running the resource itself (see BaseMeters in src/lib/price-catalog.ts). */
   startingAt?: BaseMeters;
 };
 
@@ -40,7 +32,7 @@ const COMMON_EC2_SIZES = [
   'r7i.large',
 ];
 
-const ec2Linux: AwsPriceQuery = {
+const ec2Linux: AwsPriceMapping = {
   offer: 'AmazonEC2',
   where: {
     'Product Family': ['Compute Instance'],
@@ -68,7 +60,7 @@ const RDS_SIZES = [
 ];
 
 /** Catalogue id (src/app/data/aws.ts) → offer file filter. */
-export const AWS_PRICE_QUERIES: Record<string, AwsPriceQuery> = {
+export const AWS_PRICE_QUERIES: Record<string, AwsPriceMapping> = {
   // Compute
   'aws-ec2-instance': ec2Linux,
   'aws-auto-scaling-group': ec2Linux,
@@ -229,7 +221,7 @@ export const AWS_PRICE_QUERIES: Record<string, AwsPriceQuery> = {
   'aws-cognito-user-pool': { offer: 'AmazonCognito' },
 };
 
-/** Regions offered in the picker, with the prefix of their usage types. */
+/** Regions offered in the picker (their usage type prefixes are in src/lib/price-sources/aws.ts). */
 export const AWS_REGIONS: Record<string, string> = {
   'eu-west-3': 'Europe (Paris)',
   'eu-west-1': 'Europe (Ireland)',
@@ -245,24 +237,6 @@ export const AWS_REGIONS: Record<string, string> = {
   'ap-northeast-1': 'Asia Pacific (Tokyo)',
   'ap-south-1': 'Asia Pacific (Mumbai)',
   'ap-southeast-2': 'Asia Pacific (Sydney)',
-};
-
-/** Prefix of the usage types of each region ("EUW3-BoxUsage:t3.micro"). */
-export const AWS_USAGE_PREFIXES: Record<string, string> = {
-  'eu-west-3': 'EUW3-',
-  'eu-west-1': 'EU-',
-  'eu-central-1': 'EUC1-',
-  'eu-west-2': 'EUW2-',
-  'eu-north-1': 'EUN1-',
-  'us-east-1': 'USE1-',
-  'us-east-2': 'USE2-',
-  'us-west-2': 'USW2-',
-  'ca-central-1': 'CAN1-',
-  'sa-east-1': 'SAE1-',
-  'ap-southeast-1': 'APS1-',
-  'ap-northeast-1': 'APN1-',
-  'ap-south-1': 'APS3-',
-  'ap-southeast-2': 'APS2-',
 };
 
 export const DEFAULT_AWS_REGION = 'eu-west-3';

@@ -3,12 +3,41 @@
  * Azure Retail Prices API (https://prices.azure.com/api/retail/prices): public,
  * no key, filtered server-side with OData by service, product, SKU and region.
  * Each resource is one filtered query, so nothing is cached here besides the
- * price sheet itself (src/lib/pricing.ts).
+ * price sheet the caller keeps (src/lib/pricing.ts on the site).
  */
 
-import { sortRows, uniqueRows, type PriceRow } from '@/lib/price-catalog';
-import type { AzurePriceQuery } from '@/lib/price-mappings/azure';
-import { TIMEOUT_MS, text, type FetchLike, type SourceContext, type SourceResult } from './shared';
+import {
+  TIMEOUT_MS,
+  sortRows,
+  text,
+  uniqueRows,
+  type FetchLike,
+  type PriceRow,
+  type SourceContext,
+  type SourceResult,
+} from './shared';
+
+/**
+ * How to query the Azure Retail Prices API for one resource. The source always
+ * adds `priceType eq 'Consumption'` (pay-as-you-go, no reservation or savings
+ * plan) and the region.
+ */
+export type AzurePriceQuery = {
+  /** Exact `serviceName` of the API. */
+  serviceName: string;
+  /** Only these products (exact `productName`). */
+  productNames?: string[];
+  /** Only the products whose name contains this text. */
+  productNameContains?: string;
+  /** Drops the products whose name contains one of these words. */
+  excludeProducts?: string[];
+  /** Only these `armSkuName` values (VM sizes). */
+  armSkuNames?: string[];
+  /** Drops the meters or SKUs whose name contains one of these words. */
+  excludeMeters?: string[];
+  /** The service is not priced per region: its rows use armRegionName 'Global'. */
+  global?: boolean;
+};
 
 export const AZURE_RETAIL_PRICES_URL = 'https://prices.azure.com/api/retail/prices';
 
@@ -120,7 +149,7 @@ export async function fetchAzurePriceRows(
 
   for (let page = 0; url && page < MAX_PAGES; page += 1) {
     const response: Response = await fetchImpl(url, {
-      // Cached in memory by src/lib/pricing.ts: the Next data cache would only duplicate it.
+      // Cached in memory by the caller: the Next data cache would only duplicate it.
       cache: 'no-store',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

@@ -4,18 +4,33 @@
  * 8 MB) per subsidiary, listing every plan ("addon") with its plan code and
  * its prices in hundred-millionths of the subsidiary currency. Read once per
  * cache lifetime and currency, reduced to the consumption prices, then
- * filtered per resource with src/lib/price-mappings/ovh.ts.
+ * filtered per resource with an OvhPriceQuery (src/lib/price-mappings/ovh.ts
+ * on the site).
  */
 
-import { sortRows, uniqueRows, type PriceRow } from '@/lib/price-catalog';
-import type { OvhPriceQuery } from '@/lib/price-mappings/ovh';
 import {
   cachedDataset,
   fetchJson,
+  sortRows,
   text,
+  uniqueRows,
+  type PriceRow,
   type SourceContext,
   type SourceResult,
 } from './shared';
+
+/** How to pick the plans of one resource. */
+export type OvhPriceQuery = {
+  /** Plan codes starting with one of these. */
+  planPrefixes: string[];
+  /** Drops the plan codes containing one of these. */
+  excludePlans?: string[];
+  /**
+   * Quantity the price applies to besides time, e.g. 'GB' for storage billed
+   * per GB and per hour: the unit then reads "1 GB/Hour".
+   */
+  per?: string;
+};
 
 export const OVH_CATALOG_URL = 'https://api.ovh.com/1.0/order/catalog/public/cloud';
 

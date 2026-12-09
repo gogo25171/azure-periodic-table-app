@@ -8,23 +8,20 @@
  */
 
 import type { BaseMeters } from '@/lib/price-catalog';
+import type { ScalewayPriceQuery } from '@/lib/price-sources/scaleway';
 
-export type ScalewayPriceQuery = {
-  /** Exact `product_category` values. */
-  categories: string[];
-  /** Only the products whose SKU path starts with one of these. */
-  codePrefixes?: string[];
-  /** Only the products whose name contains one of these words (case-insensitive). */
-  productIncludes?: string[];
-  /** Drops the products whose name contains one of these words (case-insensitive). */
-  excludeProducts?: string[];
+export type { ScalewayPriceQuery };
+
+/** What the source reads for one resource, plus the base meters of the headline. */
+export type ScalewayPriceMapping = ScalewayPriceQuery & {
+  /** Prices that bill running the resource itself (see BaseMeters in src/lib/price-catalog.ts). */
   startingAt?: BaseMeters;
 };
 
 /** GPU and render sizes are listed on their own pages: keep the sheet on general purpose. */
 const GPU_SIZES = ['GPU', 'H100', 'L4-', 'L40S', 'RENDER', 'B200', 'B300'];
 
-const instances: ScalewayPriceQuery = {
+const instances: ScalewayPriceMapping = {
   categories: ['Instance'],
   codePrefixes: ['/instance/server/'],
   excludeProducts: GPU_SIZES,
@@ -32,7 +29,7 @@ const instances: ScalewayPriceQuery = {
 };
 
 /** Catalogue id (src/app/data/scaleway.ts) → product catalog filter. */
-export const SCALEWAY_PRICE_QUERIES: Record<string, ScalewayPriceQuery> = {
+export const SCALEWAY_PRICE_QUERIES: Record<string, ScalewayPriceMapping> = {
   'scaleway-instance': instances,
   'scaleway-kubernetes-pool': instances,
   'scaleway-elastic-metal': {

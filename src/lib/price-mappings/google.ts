@@ -9,14 +9,13 @@
  */
 
 import type { BaseMeters } from '@/lib/price-catalog';
+import type { GooglePriceQuery } from '@/lib/price-sources/google';
 
-export type GooglePriceQuery = {
-  /** Service display names; the SKUs of every one that exists are read. */
-  services: string[];
-  /** Only the SKUs whose description contains one of these (case-insensitive). */
-  descriptionIncludes?: string[];
-  /** Drops the SKUs whose description contains one of these (case-insensitive). */
-  excludeDescriptions?: string[];
+export type { GooglePriceQuery };
+
+/** What the source reads for one resource, plus the base meters of the headline. */
+export type GooglePriceMapping = GooglePriceQuery & {
+  /** Prices that bill running the resource itself (see BaseMeters in src/lib/price-catalog.ts). */
   startingAt?: BaseMeters;
 };
 
@@ -24,7 +23,7 @@ export type GooglePriceQuery = {
  * Compute Engine bills a VM per vCPU and per GB of memory: the sheet lists
  * those unit prices for the common families, without a "from" amount.
  */
-const computeEngine: GooglePriceQuery = {
+const computeEngine: GooglePriceMapping = {
   services: ['Compute Engine'],
   descriptionIncludes: [
     'E2 Instance',
@@ -39,7 +38,7 @@ const computeEngine: GooglePriceQuery = {
 };
 
 /** Catalogue id (src/app/data/google.ts) → Cloud Billing Catalog filter. */
-export const GOOGLE_PRICE_QUERIES: Record<string, GooglePriceQuery> = {
+export const GOOGLE_PRICE_QUERIES: Record<string, GooglePriceMapping> = {
   // Compute
   'gcp-compute-engine': computeEngine,
   'gcp-instance-group-manager': computeEngine,

@@ -3,20 +3,34 @@
  * Scaleway public product catalog: one paginated list of every product (about
  * 6,000, a few MB) with its retail price in euros, its locality (zone, region
  * or global) and its unit. Read once per cache lifetime, then filtered per
- * resource with the mapping of src/lib/price-mappings/scaleway.ts.
+ * resource with a ScalewayPriceQuery (src/lib/price-mappings/scaleway.ts on
+ * the site).
  */
 
-import { sortRows, uniqueRows, type PriceRow } from '@/lib/price-catalog';
-import type { ScalewayPriceQuery } from '@/lib/price-mappings/scaleway';
 import {
   cachedDataset,
   fetchJson,
   includesAny,
   moneyValue,
+  sortRows,
   text,
+  uniqueRows,
+  type PriceRow,
   type SourceContext,
   type SourceResult,
 } from './shared';
+
+/** How to pick the products of one resource. */
+export type ScalewayPriceQuery = {
+  /** Exact `product_category` values. */
+  categories: string[];
+  /** Only the products whose SKU path starts with one of these. */
+  codePrefixes?: string[];
+  /** Only the products whose name contains one of these words (case-insensitive). */
+  productIncludes?: string[];
+  /** Drops the products whose name contains one of these words (case-insensitive). */
+  excludeProducts?: string[];
+};
 
 export const SCALEWAY_CATALOG_URL =
   'https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products';

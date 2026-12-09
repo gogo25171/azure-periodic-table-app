@@ -8,34 +8,13 @@
  */
 
 import type { BaseMeters } from '@/lib/price-catalog';
+import type { AzurePriceQuery } from '@/lib/price-sources/azure';
 
-/**
- * How to query the Azure Retail Prices API for one resource. The server always
- * adds `priceType eq 'Consumption'` (pay-as-you-go, no reservation or savings
- * plan) and the region.
- */
-export type AzurePriceQuery = {
-  /** Exact `serviceName` of the API. */
-  serviceName: string;
-  /** Only these products (exact `productName`). */
-  productNames?: string[];
-  /** Only the products whose name contains this text. */
-  productNameContains?: string;
-  /** Drops the products whose name contains one of these words. */
-  excludeProducts?: string[];
-  /** Only these `armSkuName` values (VM sizes). */
-  armSkuNames?: string[];
-  /** Drops the meters or SKUs whose name contains one of these words. */
-  excludeMeters?: string[];
-  /** The service is not priced per region: its rows use armRegionName 'Global'. */
-  global?: boolean;
-  /**
-   * Meters (exact `meterName`) that price running the resource itself, from
-   * which the "from X / month" headline is computed; 'all' when every
-   * hourly, daily or monthly row qualifies (VM sizes). Without it the sheet
-   * shows the table only: the cheapest meter of a service is often an add-on
-   * (a capacity unit, a disk mount, a relay hour) and would mislead.
-   */
+export type { AzurePriceQuery };
+
+/** What the source reads for one resource, plus the base meters of the headline. */
+export type AzurePriceMapping = AzurePriceQuery & {
+  /** Prices that bill running the resource itself (see BaseMeters in src/lib/price-catalog.ts). */
   startingAt?: BaseMeters;
 };
 
@@ -56,7 +35,7 @@ const COMMON_VM_SIZES = [
 /** Spot and low priority capacity can be evicted: not the price to show. */
 const EVICTABLE = ['Spot', 'Low Priority'];
 
-const linuxVm: AzurePriceQuery = {
+const linuxVm: AzurePriceMapping = {
   serviceName: 'Virtual Machines',
   armSkuNames: COMMON_VM_SIZES,
   excludeProducts: ['Windows'],
@@ -64,7 +43,7 @@ const linuxVm: AzurePriceQuery = {
   startingAt: 'all',
 };
 
-const windowsVm: AzurePriceQuery = {
+const windowsVm: AzurePriceMapping = {
   serviceName: 'Virtual Machines',
   armSkuNames: COMMON_VM_SIZES,
   productNameContains: 'Windows',
@@ -72,30 +51,30 @@ const windowsVm: AzurePriceQuery = {
   startingAt: 'all',
 };
 
-const managedDisks: AzurePriceQuery = {
+const managedDisks: AzurePriceMapping = {
   serviceName: 'Storage',
   productNameContains: 'Managed Disks',
 };
 
-const blockBlob: AzurePriceQuery = { serviceName: 'Storage', productNames: ['General Block Blob v2'] };
-const containerApps: AzurePriceQuery = { serviceName: 'Azure Container Apps' };
-const vpnGateway: AzurePriceQuery = {
+const blockBlob: AzurePriceMapping = { serviceName: 'Storage', productNames: ['General Block Blob v2'] };
+const containerApps: AzurePriceMapping = { serviceName: 'Azure Container Apps' };
+const vpnGateway: AzurePriceMapping = {
   serviceName: 'VPN Gateway',
   startingAt: ['Basic Gateway', 'VpnGw1', 'VpnGw1AZ'],
 };
-const loadBalancer: AzurePriceQuery = {
+const loadBalancer: AzurePriceMapping = {
   serviceName: 'Load Balancer',
   global: true,
   startingAt: ['Standard Included LB Rules and Outbound Rules'],
 };
-const flexibleServer = (serviceName: string): AzurePriceQuery => ({
+const flexibleServer = (serviceName: string): AzurePriceMapping => ({
   serviceName,
   productNameContains: 'Flexible Server',
   startingAt: ['B1MS'],
 });
 
 /** Catalogue id (src/app/data/azure.ts) → Retail Prices API query. */
-export const AZURE_PRICE_QUERIES: Record<string, AzurePriceQuery> = {
+export const AZURE_PRICE_QUERIES: Record<string, AzurePriceMapping> = {
   // Networking
   'application-gateway': {
     serviceName: 'Application Gateway',

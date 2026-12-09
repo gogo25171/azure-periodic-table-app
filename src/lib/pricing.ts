@@ -13,6 +13,12 @@
  *
  * Any failure (offline, timeout, unexpected answer) is reported to the route
  * as `upstream-error`: prices enrich a sheet, they never break it.
+ *
+ * The sources only depend on each other (src/lib/price-sources/shared.ts):
+ * this file is the site side, the mappings, the request checks and the price
+ * sheet cache. When prices move to the planned price database service (its
+ * importers reusing the sources), this cache becomes a reader of that
+ * database and the sources leave the request path.
  */
 
 import {
@@ -26,11 +32,12 @@ import {
   type PriceError,
   type PriceSheet,
 } from '@/lib/price-catalog';
-import type { AzurePriceQuery } from '@/lib/price-mappings/azure';
-import type { AwsPriceQuery } from '@/lib/price-mappings/aws';
-import type { GooglePriceQuery } from '@/lib/price-mappings/google';
-import type { OvhPriceQuery } from '@/lib/price-mappings/ovh';
-import type { ScalewayPriceQuery } from '@/lib/price-mappings/scaleway';
+import { AWS_PRICE_QUERIES } from '@/lib/price-mappings/aws';
+import type { AzurePriceQuery } from '@/lib/price-sources/azure';
+import type { AwsPriceQuery } from '@/lib/price-sources/aws';
+import type { GooglePriceQuery } from '@/lib/price-sources/google';
+import type { OvhPriceQuery } from '@/lib/price-sources/ovh';
+import type { ScalewayPriceQuery } from '@/lib/price-sources/scaleway';
 import { TtlCache } from '@/lib/ttl-cache';
 import { logger } from '@/lib/logger';
 import { loadAzurePrices } from '@/lib/price-sources/azure';
@@ -98,6 +105,14 @@ export function cacheTtlMs(env: Env = process.env): number {
 const sharedSheets = new TtlCache<PriceSheet>({ maxEntries: 500 });
 const sharedDatasets = new TtlCache<Dataset<unknown>>({ maxEntries: 100 });
 
+/**
+ * Every AWS mapping reading the same offer file: the source keeps, once per
+ * offer and region, the rows all of them need.
+ */
+export function awsOfferQueries(query: AwsPriceQuery): AwsPriceQuery[] {
+  return Object.values(AWS_PRICE_QUERIES).filter((candidate) => candidate.offer === query.offer);
+}
+
 /** Reads the prices of one mapping from the source of its provider. */
 function loadRows(
   provider: string,
@@ -109,8 +124,10 @@ function loadRows(
   switch (provider) {
     case 'azure':
       return loadAzurePrices(query as AzurePriceQuery, region, currency, context);
-    case 'aws':
-      return loadAwsPrices(query as AwsPriceQuery, region, context);
+    case 'aws': {
+      const aws = query as AwsPriceQuery;
+      return loadAwsPrices(aws, region, context, awsOfferQueries(aws));
+    }
     case 'google':
       return loadGooglePrices(query as GooglePriceQuery, region, currency, context);
     case 'ovh':

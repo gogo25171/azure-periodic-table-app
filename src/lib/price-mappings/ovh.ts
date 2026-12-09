@@ -8,28 +8,24 @@
  */
 
 import type { BaseMeters } from '@/lib/price-catalog';
+import type { OvhPriceQuery } from '@/lib/price-sources/ovh';
 
-export type OvhPriceQuery = {
-  /** Plan codes starting with one of these. */
-  planPrefixes: string[];
-  /** Drops the plan codes containing one of these. */
-  excludePlans?: string[];
-  /**
-   * Quantity the price applies to besides time, e.g. 'GB' for storage billed
-   * per GB and per hour: the unit then reads "1 GB/Hour".
-   */
-  per?: string;
+export type { OvhPriceQuery };
+
+/** What the source reads for one resource, plus the base meters of the headline. */
+export type OvhPriceMapping = OvhPriceQuery & {
+  /** Prices that bill running the resource itself (see BaseMeters in src/lib/price-catalog.ts). */
   startingAt?: BaseMeters;
 };
 
 /** General purpose, compute, memory and discovery ranges (GPU sizes have their own page). */
-const instances: OvhPriceQuery = {
+const instances: OvhPriceMapping = {
   planPrefixes: ['d2-', 'b3-', 'c3-', 'r3-'],
   startingAt: 'all',
 };
 
 /** Catalogue id (src/app/data/ovh.ts) → plan code filter. */
-export const OVH_PRICE_QUERIES: Record<string, OvhPriceQuery> = {
+export const OVH_PRICE_QUERIES: Record<string, OvhPriceMapping> = {
   'ovh-public-cloud-instance': instances,
   'ovh-kube-node-pool': instances,
   // The free control plane is the usual choice: no "from" amount that would hide it.

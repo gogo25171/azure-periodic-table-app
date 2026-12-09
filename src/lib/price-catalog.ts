@@ -27,6 +27,17 @@ import {
   DEFAULT_SCALEWAY_REGION,
 } from '@/lib/price-mappings/scaleway';
 
+// Rows and units are defined with the price sources, which must not import
+// site code (src/lib/price-sources/shared.ts); re-exported for the site.
+import { monthlyFactor, type PriceRow } from '@/lib/price-sources/shared';
+export {
+  HOURS_PER_MONTH,
+  monthlyFactor,
+  sortRows,
+  uniqueRows,
+  type PriceRow,
+} from '@/lib/price-sources/shared';
+
 export {
   AZURE_PRICE_QUERIES,
   AZURE_REGIONS,
@@ -34,25 +45,6 @@ export {
   AZURE_CALCULATOR_URL,
   type AzurePriceQuery,
 } from '@/lib/price-mappings/azure';
-
-/** One price of the provider's public catalogue. */
-export type PriceRow = {
-  product: string;
-  sku: string;
-  meter: string;
-  /** Billing unit, e.g. "1 Hour", "1/Month", "10K", "1 GB/Month". */
-  unit: string;
-  /** Price of one unit, in the sheet currency. */
-  price: number;
-  /** The price applies from this usage onwards (tiered meters); 0 otherwise. */
-  tierMinimumUnits: number;
-  /**
-   * Stable technical id of the price when the provider has one (AWS usage
-   * type without its region prefix, OVHcloud plan code, Scaleway SKU, Google
-   * SKU id). Base meters can name it instead of the meter label.
-   */
-  code?: string;
-};
 
 /**
  * Prices that bill running the resource itself, from which the "from X /
@@ -105,37 +97,6 @@ export type PriceError =
 
 export const MAX_PRICE_ROWS = 300;
 
-/** Hours in a month, as used by the Azure and AWS calculators. */
-export const HOURS_PER_MONTH = 730;
-
-const PERIODS: Record<string, number> = {
-  hour: HOURS_PER_MONTH,
-  hours: HOURS_PER_MONTH,
-  hr: HOURS_PER_MONTH,
-  hrs: HOURS_PER_MONTH,
-  hourly: HOURS_PER_MONTH,
-  day: 30,
-  days: 30,
-  month: 1,
-  months: 1,
-  mo: 1,
-};
-
-/**
- * Factor turning the price of one unit into a monthly amount, or undefined for
- * usage-based units (per GB, per 10K operations...) that have no monthly
- * meaning without a usage estimate.
- */
-export function monthlyFactor(unit: string): number | undefined {
-  const match = /^\s*(\d+(?:\.\d+)?)?\s*\/?\s*([a-z]+)\s*$/i.exec(unit);
-  if (!match) return undefined;
-  const perMonth = PERIODS[match[2].toLowerCase()];
-  if (perMonth === undefined) return undefined;
-  const quantity = match[1] ? Number(match[1]) : 1;
-  if (!quantity) return undefined;
-  return perMonth / quantity;
-}
-
 /** True when the row is one of the base meters. */
 export function isBaseMeter(row: PriceRow, baseMeters: BaseMeters): boolean {
   if (baseMeters === 'all') return true;
@@ -164,31 +125,6 @@ export function startingAt(rows: PriceRow[], baseMeters?: BaseMeters): StartingA
     if (!best || monthly < best.monthly) best = { monthly, row, estimated: factor !== 1 };
   }
   return best;
-}
-
-/** Sorts rows by product, SKU, meter, tier, then price. */
-export function sortRows(rows: PriceRow[]): PriceRow[] {
-  return rows.sort(
-    (a, b) =>
-      a.product.localeCompare(b.product) ||
-      a.sku.localeCompare(b.sku, undefined, { numeric: true }) ||
-      a.meter.localeCompare(b.meter, undefined, { numeric: true }) ||
-      a.tierMinimumUnits - b.tierMinimumUnits ||
-      a.price - b.price
-  );
-}
-
-/** Drops the rows that repeat another one exactly. */
-export function uniqueRows(rows: PriceRow[]): PriceRow[] {
-  const seen = new Set<string>();
-  return rows.filter((row) => {
-    const key = [row.product, row.sku, row.meter, row.unit, row.tierMinimumUnits, row.price].join(
-      '|'
-    );
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
 }
 
 // ---------------------------------------------------------------------------

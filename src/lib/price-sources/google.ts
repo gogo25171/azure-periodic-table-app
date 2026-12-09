@@ -8,22 +8,33 @@
  *
  * The list of services (display name → id) and the SKUs of each service, per
  * currency, are read once per cache lifetime, then filtered per resource with
- * src/lib/price-mappings/google.ts.
+ * a GooglePriceQuery (src/lib/price-mappings/google.ts on the site).
  */
 
-import { sortRows, uniqueRows, type PriceRow } from '@/lib/price-catalog';
-import type { GooglePriceQuery } from '@/lib/price-mappings/google';
 import {
   NotConfiguredError,
   cachedDataset,
   fetchJson,
   includesAny,
   moneyValue,
+  sortRows,
   text,
+  uniqueRows,
   type Env,
+  type PriceRow,
   type SourceContext,
   type SourceResult,
 } from './shared';
+
+/** How to pick the SKUs of one resource. */
+export type GooglePriceQuery = {
+  /** Service display names; the SKUs of every one that exists are read. */
+  services: string[];
+  /** Only the SKUs whose description contains one of these (case-insensitive). */
+  descriptionIncludes?: string[];
+  /** Drops the SKUs whose description contains one of these (case-insensitive). */
+  excludeDescriptions?: string[];
+};
 
 export const GOOGLE_BILLING_URL = 'https://cloudbilling.googleapis.com/v1';
 

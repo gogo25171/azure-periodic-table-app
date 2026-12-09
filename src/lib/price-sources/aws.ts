@@ -3,32 +3,64 @@
  * AWS Price List Bulk API: one public CSV offer file per service and region,
  * no key. Most files weigh a few kB to a few MB, but AmazonEC2 (instances,
  * EBS volumes, NAT gateways) weighs 170 to 300 MB per region. Files are
- * streamed line by line, and only the on-demand rows some mapping of
- * src/lib/price-mappings/aws.ts can use are kept in memory, once per cache
- * lifetime. PRICING_AWS_MAX_OFFER_MB bounds what the server agrees to download
- * (400 MB by default, enough for AmazonEC2 in every offered region; 64 leaves
+ * streamed line by line, and only the on-demand rows one of the queries of
+ * the offer can use are kept in memory, once per cache lifetime.
+ * PRICING_AWS_MAX_OFFER_MB bounds what the server agrees to download (400 MB
+ * by default, enough for AmazonEC2 in every offered region; 64 leaves
  * AmazonEC2 out). Streaming the 170 MB Paris file takes about ten seconds.
  *
  * The Price List Query API would answer with a few rows instead, but it needs
  * signed AWS credentials, which this public, keyless feature avoids.
  */
 
-import { sortRows, uniqueRows, monthlyFactor, type PriceRow } from '@/lib/price-catalog';
-import {
-  AWS_PRICE_QUERIES,
-  AWS_USAGE_PREFIXES,
-  type AwsPriceQuery,
-} from '@/lib/price-mappings/aws';
 import {
   TooLargeError,
   cachedDataset,
   includesAny,
+  monthlyFactor,
+  sortRows,
+  uniqueRows,
   type Env,
+  type PriceRow,
   type SourceContext,
   type SourceResult,
 } from './shared';
 
+/** How to filter one offer file for one resource. */
+export type AwsPriceQuery = {
+  /** Offer code of the Price List (AmazonEC2, AmazonS3, AWSLambda...). */
+  offer: string;
+  /** The service is priced in the "aws-other" file instead of per region. */
+  global?: boolean;
+  /** Column → accepted values (exact match). */
+  where?: Record<string, string[]>;
+  /** Only the rows whose PriceDescription contains one of these (case-insensitive). */
+  descriptionIncludes?: string[];
+  /** Drops the rows whose PriceDescription contains one of these (case-insensitive). */
+  excludeDescriptions?: string[];
+  /** Column shown under the product name (instance type, storage class...). */
+  skuColumn?: string;
+};
+
 export const AWS_OFFERS_URL = 'https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws';
+
+/** Prefix of the usage types of each region ("EUW3-BoxUsage:t3.micro"). */
+export const AWS_USAGE_PREFIXES: Record<string, string> = {
+  'eu-west-3': 'EUW3-',
+  'eu-west-1': 'EU-',
+  'eu-central-1': 'EUC1-',
+  'eu-west-2': 'EUW2-',
+  'eu-north-1': 'EUN1-',
+  'us-east-1': 'USE1-',
+  'us-east-2': 'USE2-',
+  'us-west-2': 'USW2-',
+  'ca-central-1': 'CAN1-',
+  'sa-east-1': 'SAE1-',
+  'ap-southeast-1': 'APS1-',
+  'ap-northeast-1': 'APN1-',
+  'ap-south-1': 'APS3-',
+  'ap-southeast-2': 'APS2-',
+};
 
 /** Region of the files of global services (Route 53, Global Accelerator...). */
 export const AWS_GLOBAL_REGION = 'aws-other';
@@ -240,13 +272,16 @@ export function awsRows(records: AwsRecord[], query: AwsPriceQuery, region: stri
   return sortRows(uniqueRows(rows));
 }
 
-/** Downloads and filters one offer file for every mapping that reads it. */
+/**
+ * Downloads one offer file and keeps the records at least one of `queries`
+ * can use, reduced to the columns they read.
+ */
 export async function fetchAwsOffer(
   offer: string,
   region: string,
+  queries: AwsPriceQuery[],
   context: SourceContext
 ): Promise<AwsRecord[]> {
-  const queries = Object.values(AWS_PRICE_QUERIES).filter((query) => query.offer === offer);
   const maxBytes = maxOfferBytes(context.env);
   const response = await context.fetchImpl(offerUrl(offer, region), {
     cache: 'no-store',
@@ -265,14 +300,22 @@ export async function fetchAwsOffer(
   return filterOfferLines(csvLines(response.body, maxBytes), queries);
 }
 
+/**
+ * The rows of one resource. `offerQueries` lists every query that reads the
+ * same offer (only this one by default): the filtered offer file is cached
+ * once per offer and region with the records all of them need, so give the
+ * same list on every call for a given offer.
+ */
 export async function loadAwsPrices(
   query: AwsPriceQuery,
   region: string,
-  context: SourceContext
+  context: SourceContext,
+  offerQueries: AwsPriceQuery[] = [query]
 ): Promise<SourceResult> {
   const fileRegion = query.global ? AWS_GLOBAL_REGION : region;
+  const queries = offerQueries.includes(query) ? offerQueries : [...offerQueries, query];
   const offer = await cachedDataset(context, `aws|${query.offer}|${fileRegion}`, () =>
-    fetchAwsOffer(query.offer, fileRegion, context)
+    fetchAwsOffer(query.offer, fileRegion, queries, context)
   );
   return { rows: awsRows(offer.value, query, fileRegion), fetchedAt: offer.fetchedAt };
 }
