@@ -76,7 +76,7 @@ export function quotaLimit(value: string | undefined, fallback: number): number 
 }
 
 /**
- * Address of the visitor. With CHAT_CLIENT_IP_HEADER set (the header written by
+ * Address of the visitor. With CLIENT_IP_HEADER (or CHAT_CLIENT_IP_HEADER) set (the header written by
  * the trusted reverse proxy, e.g. x-forwarded-for or cf-connecting-ip), the
  * last address of that header is used: it is the one the proxy appended, the
  * earlier ones are supplied by the client. Otherwise the TCP peer address.
@@ -101,7 +101,5 @@ export function visitorKey(address: string): string {
   return createHash('sha256').update(address).digest('hex');
 }
 
-export const chatQuota = createQuota({
-  perMinute: quotaLimit(process.env.CHAT_QUOTA_PER_MINUTE, 5),
-  perDay: quotaLimit(process.env.CHAT_QUOTA_PER_DAY, 20),
-});
+// The quota of /api/generate uses createQuota through the shared rate limiter
+// of src/server/access.ts, with the limits of the runtime settings (/admin).
