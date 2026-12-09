@@ -39,6 +39,8 @@ falls back to the default.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | *(empty)* | Password of the `/admin` dashboard. Empty means disabled: `/admin` and `/api/admin/*` answer 404. |
+| `GITHUB_TOKEN` | *(empty)* | Read-only GitHub token (Actions, Pull requests) for the *Scheduled tasks* section of `/admin`: latest workflow runs and snippet pull requests. Empty shows only the schedules. |
+| `GITHUB_REPOSITORY` | from `NEXT_PUBLIC_GITHUB_URL` | `owner/repo` whose workflow runs `/admin` lists. |
 | `OPENAI_API_KEY` | *(empty)* | Needed by the AI chat: the panel only shows when the chat switch is on and this key is set. |
 | `CLIENT_IP_HEADER` | *(empty)* | Header written by your reverse proxy with the client address (e.g. `x-forwarded-for`, `cf-connecting-ip`); its last address identifies the client for the chat quota and the MCP / API / admin rate limits. Empty uses the TCP peer (chat) or the last `X-Forwarded-For` address (App Router routes), which a client reaching Next directly can forge. |
 | `CHAT_CLIENT_IP_HEADER` | *(empty)* | Older name of `CLIENT_IP_HEADER`, used when that one is empty. |

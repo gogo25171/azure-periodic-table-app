@@ -81,6 +81,7 @@ plugins:
             REST API: API REST
             Access, tokens and runtime settings: Accès, jetons et réglages
             Usage tracking: Suivi d'usage
+            Provider versions: Versions des providers
             Deployment: Déploiement
             Docker: Docker
             Vercel: Vercel
@@ -164,6 +165,7 @@ nav:
       - REST API: features/rest-api.md
       - Access, tokens and runtime settings: features/access-control.md
       - Usage tracking: features/usage-tracking.md
+      - Provider versions: features/provider-versions.md
   - Deployment:
       - Docker: deployment/docker.md
       - Vercel: deployment/vercel.md

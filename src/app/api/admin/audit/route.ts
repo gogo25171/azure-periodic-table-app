@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { auditProviders } from '@/lib/data-audit';
+import { siteConfig } from '@/config';
+import { buildAdminReport } from '@/lib/admin-sync';
 import { logger } from '@/lib/logger';
 import { authorizeAdmin } from '@/server/admin-auth';
+import { readSyncFile } from '@/lib/provider-sync-files';
+import { githubRepository, scheduledTaskReports } from '@/lib/scheduled-tasks';
+import { fetchLatestProviderRelease } from '@/lib/terraform-registry';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,11 +47,21 @@ export async function POST(request: Request) {
   const admin = await authorizeAdmin(request, 'audit');
   if (!admin.ok) return admin.response;
 
-  const report = auditProviders({ iconExists, listSnippetFiles });
+  // GITHUB_REPOSITORY (owner/repo) overrides the repository of the GitHub link.
+  const repository = process.env.GITHUB_REPOSITORY || githubRepository(siteConfig.github);
+  const token = process.env.GITHUB_TOKEN || undefined;
+  const report = await buildAdminReport({
+    iconExists,
+    listSnippetFiles,
+    readSync: (provider) => readSyncFile(provider),
+    // Cached by Next for an hour (src/lib/terraform-registry.ts).
+    fetchRelease: fetchLatestProviderRelease,
+    schedules: () => scheduledTaskReports(repository, token),
+    github: { repository, tokenConfigured: Boolean(token) },
+  });
   logger.info(
     'admin',
     `Audit finished: ${report.totals.errors} error(s), ${report.totals.warnings} warning(s)`
   );
-
   return NextResponse.json(report);
 }

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "terraform": {
+    "provider": {
+      "source": "ovh/ovh",
+      "namespace": "ovh",
+      "name": "ovh",
+      "repository": "https://github.com/ovh/terraform-provider-ovh"
+    },
+    "collectedAt": "2026-12-08T23:31:37Z",
+    "version": "2.26.0",
+    "publishedAt": "2026-11-25T15:21:23Z",
+    "ref": "v2.26.0",
+    "commit": "be5768675df8a283aa653d631ee126b92c90b216",
+    "changelog": {
+      "files": [
+        "https://github.com/ovh/terraform-provider-ovh/blob/v2.26.0/CHANGELOG.md"
+      ],
+      "resources": 20
+    },
+    "summary": {
+      "resources": 20,
+      "failed": 0
+    },
+    "resources": {
+      "ovh-block-volume": {
+        "type": "ovh_cloud_project_volume"
+      },
+      "ovh-container-registry": {
+        "type": "ovh_cloud_project_containerregistry"
+      },
+      "ovh-dedicated-server": {
+        "type": "ovh_dedicated_server_update",
+        "deprecated": {
+          "text": "This resource is deprecated and will be removed in the next major version. Please use `ovh_dedicated_server` instead.",
+          "replacement": "ovh_dedicated_server"
+        }
+      },
+      "ovh-dns-record": {
+        "type": "ovh_domain_zone_record"
+      },
+      "ovh-failover-ip": {
+        "type": "ovh_cloud_project_failover_ip_attach"
+      },
+      "ovh-gateway": {
+        "type": "ovh_cloud_project_gateway"
+      },
+      "ovh-kube-node-pool": {
+        "type": "ovh_cloud_project_kube_nodepool",
+        "changedIn": "2.26.0",
+        "changedAt": "2026-12-08T23:31:37Z"
+      },
+      "ovh-load-balancer": {
+        "type": "ovh_iploadbalancing"
+      },
+      "ovh-load-balancer-frontend": {
+        "type": "ovh_iploadbalancing_http_frontend"
+      },
+      "ovh-managed-database": {
+        "type": "ovh_cloud_project_database"
+      },
+      "ovh-managed-kubernetes": {
+        "type": "ovh_cloud_project_kube"
+      },
+      "ovh-object-storage": {
+        "type": "ovh_cloud_project_storage"
+      },
+      "ovh-private-network": {
+        "type": "ovh_cloud_project_network_private"
+      },
+      "ovh-private-subnet": {
+        "type": "ovh_cloud_project_network_private_subnet"
+      },
+      "ovh-public-cloud-instance": {
+        "type": "ovh_cloud_project_instance",
+        "changedIn": "2.26.0",
+        "changedAt": "2026-12-08T23:31:37Z"
+      },
+      "ovh-rancher-service": {
+        "type": "ovh_cloud_project_rancher",
+        "changedIn": "2.26.0",
+        "changedAt": "2026-12-08T23:31:37Z"
+      },
+      "ovh-s3-credential": {
+        "type": "ovh_cloud_project_user_s3_credential"
+      },
+      "ovh-ssh-key": {
+        "type": "ovh_cloud_project_ssh_key"
+      },
+      "ovh-vrack-attachment": {
+        "type": "ovh_vrack_cloudproject"
+      },
+      "ovh-workflow-backup": {
+        "type": "ovh_cloud_project_workflow_backup"
+      }
+    },
+    "history": [
+      {
+        "collectedAt": "2026-12-08T23:31:37Z",
+        "version": "2.26.0",
+        "commit": "be5768675df8a283aa653d631ee126b92c90b216",
+        "added": [],
+        "modified": [
+          "ovh-kube-node-pool",
+          "ovh-public-cloud-instance",
+          "ovh-rancher-service"
+        ],
+        "removed": [],
+        "failed": []
+      }
+    ]
+  }
+}

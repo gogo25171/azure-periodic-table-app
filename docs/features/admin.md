@@ -3,6 +3,8 @@
 `/admin` runs consistency checks against every provider dataset and lists what
 looks wrong: duplicated ids, empty fields, a resource pointing at the wrong
 Terraform provider, a description mentioning another cloud, a missing icon file.
+It also tells whether the code snippets are up to date with the Terraform
+providers, and what the scheduled workflows did.
 
 ## Enabling it
 
@@ -52,10 +54,45 @@ see [Access, tokens and runtime settings](access-control.md).
 | `orphan-snippet` | warning | A file of `public/<provider>/code/{terraform,bicep,arm}/` matches no id (or has the wrong extension): the resource was renamed or deleted, and the file is never read. File names are case sensitive on Linux. |
 | `superseded-dns-configuration` | warning | An Azure resource carries a `dnsConfiguration` that is ignored, because the Microsoft private endpoint DNS snapshot covers its type: remove the field. |
 | `stale-private-endpoint-mapping` | warning | An id of `RELATED_TARGETS` or `GUIDANCE` in `src/lib/private-endpoints.ts` matches no Azure resource: the resource was renamed or deleted. |
+| `deprecated-resource` | warning | The provider documentation deprecates the resource (`sync.json`), with the replacement it names. |
+| `provider-version-outdated` | warning / notice | The snippets were collected from an older release than the latest on the registry: warning for a major version behind, notice for a minor or patch one. Only with the network (dashboard, `--online`). |
+| `snippet-not-collected` | notice | The last collection could not refresh the snippet (no documentation page or no example at that release). |
 | `missing-icon` | notice | No icon declared: the cell uses the default icon. |
 | `missing-terraform-code` | notice | No Terraform snippet. |
 | `missing-pricing`, `missing-portal` | notice | No pricing or console URL. |
 | `slug-format` | notice | The naming prefix does not end with a hyphen. |
+
+## Synchronisation
+
+The first section of the dashboard reads the `sync.json` file the collector
+writes for each provider (see [Provider versions and changelogs](provider-versions.md)):
+
+| Column | Meaning |
+| --- | --- |
+| Collected | Terraform release the snippets were read from, linked to the docs commit. |
+| Latest | Latest release on the Terraform registry (cached one hour) and how long ago it was published. |
+| Status | *up to date*, *patch / minor / major version behind*, *unknown* (registry unreachable) or *never collected* (no `sync.json`). |
+| Last recorded run | Date of the last collection that changed something: runs that change nothing are not recorded. |
+| Snippets, Without snippet, Orphans | Terraform snippet coverage of the dataset. |
+| Not refreshed, Hand-written, Deprecated | Resources the last run could not refresh, snippets listed in `python/manual-snippets.json`, resources deprecated by the provider docs (hover for the ids). |
+
+Below the table, the recorded runs of each provider list the resources they
+added, modified, removed or could not refresh.
+
+## Scheduled tasks
+
+Each cron workflow (`run-code-collector.yml` on Sundays at 00:00 UTC,
+`dependency-check.yml` on Mondays at 06:00 UTC) is listed with its schedule and
+next run. With a GitHub token on the server, the latest runs (status and link)
+and the pull requests opened by the snippet workflow are listed too:
+
+```bash
+# .env.local, server side
+GITHUB_TOKEN=github_pat_...        # read-only: Actions and Pull requests
+GITHUB_REPOSITORY=owner/repo       # optional, defaults to NEXT_PUBLIC_GITHUB_URL
+```
+
+Without a token, only the schedule and what `sync.json` records are shown.
 
 ## The same checks in a terminal
 
@@ -68,6 +105,7 @@ yarn validate:data --strict     # warnings fail it too
 yarn validate:data --verbose    # also print the notices
 yarn validate:data --provider aws
 yarn validate:data --json
+yarn validate:data --online     # also compare the collected releases to the registry
 ```
 
 `yarn validate:data` runs on every push through the

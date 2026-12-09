@@ -21,12 +21,12 @@ resource "aws_codebuild_project" "main" {
     host_kernel                 = "LINUX_KERNEL_6"
 
     environment_variable {
-      name  = "cb-${local.naming_suffix}"
+      name  = "SOME_KEY1"
       value = "SOME_VALUE1"
     }
 
     environment_variable {
-      name  = "cb-${local.naming_suffix}"
+      name  = "SOME_KEY2"
       value = "SOME_VALUE2"
       type  = "PARAMETER_STORE"
     }
@@ -40,13 +40,13 @@ resource "aws_codebuild_project" "main" {
 
     s3_logs {
       status   = "ENABLED"
-      location = var.location
+      location = "${aws_s3_bucket.main.id}/build-log"
     }
   }
 
   source {
     type            = "GITHUB"
-    location        = var.location
+    location        = "https://github.com/mitchellh/packer.git"
     git_clone_depth = 1
 
     git_submodules_config {
@@ -97,14 +97,14 @@ resource "aws_codebuild_project" "project-with-cache" {
     image_pull_credentials_type = "CODEBUILD"
 
     environment_variable {
-      name  = "cb-${local.naming_suffix}"
+      name  = "SOME_KEY1"
       value = "SOME_VALUE1"
     }
   }
 
   source {
     type            = "GITHUB"
-    location        = var.location
+    location        = "https://github.com/mitchellh/packer.git"
     git_clone_depth = 1
   }
 
@@ -129,7 +129,7 @@ resource "aws_codebuild_project" "project-using-github-app" {
 
   source {
     type     = "GITHUB"
-    location = var.location
+    location = "https://github.com/example/example.git"
     auth {
       type     = "CODECONNECTIONS"
       resource = "arn:aws:codestar-connections:us-east-1:123456789012:connection/guid-string"

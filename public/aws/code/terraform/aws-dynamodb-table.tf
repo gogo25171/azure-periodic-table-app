@@ -7,17 +7,17 @@ resource "aws_dynamodb_table" "basic-dynamodb-table" {
   range_key      = "GameTitle"
 
   attribute {
-    name = "ddb-${local.naming_suffix}"
+    name = "UserId"
     type = "S"
   }
 
   attribute {
-    name = "ddb-${local.naming_suffix}"
+    name = "GameTitle"
     type = "S"
   }
 
   attribute {
-    name = "ddb-${local.naming_suffix}"
+    name = "TopScore"
     type = "N"
   }
 
@@ -27,7 +27,7 @@ resource "aws_dynamodb_table" "basic-dynamodb-table" {
   }
 
   global_secondary_index {
-    name               = "ddb-${local.naming_suffix}"
+    name               = "GameTitleIndex"
     hash_key           = "GameTitle"
     range_key          = "TopScore"
     write_capacity     = 10

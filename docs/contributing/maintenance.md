@@ -13,20 +13,36 @@ order to go through it when updating the project.
 ## 1. Data health
 
 ```bash
-yarn validate:data --verbose
+yarn validate:data --verbose --online
 ```
 
 Triage every warning: `orphan-snippet` (a resource was renamed or deleted),
+`deprecated-resource` (see step 5), `provider-version-outdated` (the weekly
+collection did not run or its pull request is not merged),
 `incomplete-field`, `icon-not-found`, `foreign-content`... The rules and their
 meaning are listed on the [admin dashboard](../features/admin.md) page.
 
 ## 2. The weekly snippet pull request
 
 `run-code-collector.yml` opens a pull request on the
-`automated-code-snippet-update` branch every Sunday. Read its diff before
-merging: the collector takes the *first* Terraform block of the provider docs,
-which is sometimes a data source or a `provider` block rather than the
-resource itself.
+`automated-code-snippet-update` branch every Sunday when the collection changed
+something. Read its diff before merging:
+
+- `public/<provider>/code/sync.json` sums the run up: release collected, and
+  in `history[0]` the resources added, modified, removed or not refreshed. The
+  same list is on `/admin` (*Synchronisation*).
+- The collector keeps the first documentation example that declares the
+  resource, which is not always the best one (a page shared by several
+  resources, such as `azurerm_cognitive_account`, documents a single `kind`).
+  When a snippet gets worse, restore it, improve it by hand and add its id to
+  `python/manual-snippets.json` with the reason: the collector then never
+  overwrites it.
+- Resources in `failed` (`not-found`: the page is gone at that release, often a
+  retired resource; `no-example`) keep their previous snippet: decide whether
+  to pin their `terraformUrl` to the last release that had them, replace or
+  delete them.
+- Review the hand-written list itself from time to time: a snippet listed
+  there no longer follows the provider docs.
 
 The same run refreshes `src/app/data/private-endpoint-dns.json` from
 Microsoft's [private endpoint DNS page](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns).
@@ -36,9 +52,51 @@ step, the script refused the page (a group ID disappeared, or a table changed
 shape): read the error, compare the page with the snapshot, and fix
 `python/refresh-private-endpoint-dns.py` or update the snapshot by hand. A new
 ARM type on the page appears in the snapshot by itself; if the catalog has no
-resource for it, consider adding one (step 3).
+resource for it, consider adding one (step 4).
 
-## 3. New services
+## 3. Provider releases and pinned versions
+
+Open `/admin` (*Synchronisation* and *Scheduled tasks*), or run
+`yarn validate:data --online`, and check for each provider:
+
+- **Status** *behind*: the latest registry release is newer than the one the
+  snippets were read from. Either the weekly run has not happened yet, its
+  pull request is waiting (merge it), or it failed (*Scheduled tasks* lists the
+  run with a `GITHUB_TOKEN`; otherwise open the Actions tab). Start a run by
+  hand with *Run workflow* on `run-code-collector.yml`, or locally with
+  `cd python && python3 terraform-collector.py <provider>`. A **major**
+  release deserves a closer look at the pull request: breaking changes rename
+  arguments and remove resources, so expect `not-found` / `no-example`
+  entries.
+- **Never collected** or no release recorded: the collector read the default
+  branch (the repository does not tag `v<version>`) or never ran. A run that
+  cannot reach the registry, or cannot resolve the tag of a provider that had a
+  release recorded, is **skipped** and keeps the previous files: look at the
+  workflow log (`skipped, ...`) when the date of the last recorded run does
+  not move for weeks.
+- **Pinned documentation links**: a `terraformUrl` with a release instead of
+  `/latest/` is read at that release on purpose (the resource was removed from
+  the provider, e.g. `data-lake-store` at `2.99.0`). Bump the pinned release,
+  or go back to `/latest/`, only when the resource exists at a newer release:
+  open the registry page at `/latest/`, and if it answers, switch the link,
+  run the collector for the provider and review the snippet. Leave the pin
+  otherwise, and consider retiring the resource (step 5). The current pins:
+
+  ```bash
+  grep -n "registry.terraform.io/providers/[^/]*/[^/]*/[0-9]" src/app/data/*.ts
+  ```
+
+- **History**: the recorded runs (`history` of `sync.json`, the last 20 runs
+  that changed something) should match the merged pull requests. A resource
+  that shows up in `modified` week after week usually means the documentation
+  example changes often or the collector picks a different block each time:
+  pin it in `python/manual-snippets.json` if the churn is noise.
+- **Schema**: after an incompatible change of `sync.json`, bump
+  `SYNC_SCHEMA` in both `python/collector_common.py` and
+  `src/lib/provider-sync.ts` (a test fails when they differ) and rerun the
+  collector for every provider.
+
+## 4. New services
 
 The datasets only grow by hand. For each provider, compare its catalogue with
 the table and add what is missing with `yarn add:resource`:
@@ -66,7 +124,7 @@ the table and add what is missing with `yarn add:resource`:
   files of the new ids, and read every generated Terraform file: the collector
   replaces every `name = "..."` line, including the ones of data sources.
 
-## 4. Retired services
+## 5. Retired services
 
 - Cells whose resource left the registry: the *stale* section of the weekly
   issue, or `yarn detect:resources` (lines starting with `!`).
@@ -78,14 +136,16 @@ the table and add what is missing with `yarn add:resource`:
   of `/latest/`: the resource sheet flags them, and they usually mean the
   resource was removed from the provider. Decide whether to keep, replace or
   delete the resource.
-- Look for *deprecated* / *superseded by* notices on the provider docs of the
-  resources you touch.
+- `deprecated-resource` warnings: the collector reads the deprecation notices
+  of the provider docs (and the replacement they name) into `sync.json`; the
+  resource sheet shows a *Deprecated* badge. Notices phrased unusually are
+  missed, so still look at the docs of the resources you touch.
 
 ```bash
 grep -n "registry.terraform.io/providers/[^/]*/[^/]*/[0-9]" src/app/data/*.ts
 ```
 
-## 5. API versions of the Azure snippets
+## 6. API versions of the Azure snippets
 
 The Bicep and ARM tabs show the API version of each snippet. Look for:
 
@@ -100,7 +160,7 @@ The snippets are regenerated by `python/bicep-collector.py` and
 `python/arm-collector.py`, so fix the source (the `resource` / `entity` fields
 of `azure.ts`) rather than the generated file.
 
-## 6. Icons
+## 7. Icons
 
 - Prefer theSVG for new AWS and Google Cloud artwork and map the selected
   slugs in `scripts/icon-map.json`. Run `yarn icons:sync` to fill missing files.
@@ -111,7 +171,7 @@ of `azure.ts`) rather than the generated file.
   one.
 - Run `yarn validate:data` to catch broken paths.
 
-## 7. Dependencies
+## 8. Dependencies
 
 ```bash
 yarn check:deps
@@ -120,7 +180,7 @@ yarn check:deps
 Upgrade by steps (see the dependency notes in `TODO.md`), never with
 `npm install`.
 
-## 8. API access and tokens
+## 9. API access and tokens
 
 On a running deployment with `ADMIN_PASSWORD`, open `/admin`, section
 *API, MCP and features*:
@@ -132,7 +192,7 @@ On a running deployment with `ADMIN_PASSWORD`, open `/admin`, section
 - read the counters: many `429` means a limit too low or a client to contact,
   many `401` a client with a revoked token.
 
-## 9. Documentation
+## 10. Documentation
 
 - Resource counts per provider in `docs/index.md` and
   `docs/features/providers.md`.

@@ -4,7 +4,7 @@ resource "azurerm_route_filter" "main" {
   location            = var.location
 
   rule {
-    name        = "rf-${local.naming_suffix}"
+    name        = "rule"
     access      = "Allow"
     rule_type   = "Community"
     communities = ["12076:52004"]

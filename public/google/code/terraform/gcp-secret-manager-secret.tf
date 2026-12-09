@@ -8,10 +8,10 @@ resource "google_secret_manager_secret" "secret-basic" {
   replication {
     user_managed {
       replicas {
-        location = var.location
+        location = "us-central1"
       }
       replicas {
-        location = var.location
+        location = "us-east1"
       }
     }
   }

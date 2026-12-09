@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "terraform": {
+    "provider": {
+      "source": "hashicorp/aws",
+      "namespace": "hashicorp",
+      "name": "aws",
+      "repository": "https://github.com/hashicorp/terraform-provider-aws"
+    },
+    "collectedAt": "2026-12-08T23:30:54Z",
+    "version": "6.75.0",
+    "publishedAt": "2026-12-03T20:04:31Z",
+    "ref": "v6.75.0",
+    "commit": "1a255867a555566ae80f4af1ccc930e775c941c7",
+    "changelog": {
+      "files": [
+        "https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/CHANGELOG.md",
+        "https://github.com/hashicorp/terraform-provider-aws/blob/main/CHANGELOG.md",
+        "https://github.com/hashicorp/terraform-provider-aws/blob/release/5.x/CHANGELOG.md",
+        "https://github.com/hashicorp/terraform-provider-aws/blob/release/4.x/CHANGELOG.md",
+        "https://github.com/hashicorp/terraform-provider-aws/blob/release/3.x/CHANGELOG.md",
+        "https://github.com/hashicorp/terraform-provider-aws/blob/release/2.x/CHANGELOG.md"
+      ],
+      "resources": 72
+    },
+    "summary": {
+      "resources": 72,
+      "failed": 0
+    },
+    "resources": {
+      "aws-acm-certificate": {
+        "type": "aws_acm_certificate"
+      },
+      "aws-api-gateway": {
+        "type": "aws_apigatewayv2_api"
+      },
+      "aws-app-runner-service": {
+        "type": "aws_apprunner_service"
+      },
+      "aws-athena-workgroup": {
+        "type": "aws_athena_workgroup"
+      },
+      "aws-aurora-cluster": {
+        "type": "aws_rds_cluster"
+      },
+      "aws-auto-scaling-group": {
+        "type": "aws_autoscaling_group",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-backup-vault": {
+        "type": "aws_backup_vault"
+      },
+      "aws-batch-job-queue": {
+        "type": "aws_batch_job_queue"
+      },
+      "aws-bedrock-guardrail": {
+        "type": "aws_bedrock_guardrail",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-cloud-map-namespace": {
+        "type": "aws_service_discovery_http_namespace"
+      },
+      "aws-cloudfront-distribution": {
+        "type": "aws_cloudfront_distribution"
+      },
+      "aws-cloudtrail-trail": {
+        "type": "aws_cloudtrail"
+      },
+      "aws-cloudwatch-log-group": {
+        "type": "aws_cloudwatch_log_group"
+      },
+      "aws-codebuild-project": {
+        "type": "aws_codebuild_project",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-codepipeline": {
+        "type": "aws_codepipeline",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-cognito-user-pool": {
+        "type": "aws_cognito_user_pool"
+      },
+      "aws-comprehend-document-classifier": {
+        "type": "aws_comprehend_document_classifier"
+      },
+      "aws-dms-replication-instance": {
+        "type": "aws_dms_replication_instance"
+      },
+      "aws-documentdb-cluster": {
+        "type": "aws_docdb_cluster"
+      },
+      "aws-dx-connection": {
+        "type": "aws_dx_connection"
+      },
+      "aws-dynamodb-table": {
+        "type": "aws_dynamodb_table",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-ebs-volume": {
+        "type": "aws_ebs_volume"
+      },
+      "aws-ec2-instance": {
+        "type": "aws_instance",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-ecr-repository": {
+        "type": "aws_ecr_repository"
+      },
+      "aws-ecs-cluster": {
+        "type": "aws_ecs_cluster",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-ecs-service": {
+        "type": "aws_ecs_service"
+      },
+      "aws-ecs-task-definition": {
+        "type": "aws_ecs_task_definition",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-efs-file-system": {
+        "type": "aws_efs_file_system"
+      },
+      "aws-eks-cluster": {
+        "type": "aws_eks_cluster"
+      },
+      "aws-eks-node-group": {
+        "type": "aws_eks_node_group"
+      },
+      "aws-elastic-beanstalk-application": {
+        "type": "aws_elastic_beanstalk_application"
+      },
+      "aws-elasticache-cluster": {
+        "type": "aws_elasticache_cluster"
+      },
+      "aws-eventbridge-bus": {
+        "type": "aws_cloudwatch_event_bus"
+      },
+      "aws-fsx-lustre-file-system": {
+        "type": "aws_fsx_lustre_file_system"
+      },
+      "aws-glacier-vault": {
+        "type": "aws_glacier_vault"
+      },
+      "aws-global-accelerator": {
+        "type": "aws_globalaccelerator_accelerator"
+      },
+      "aws-glue-database": {
+        "type": "aws_glue_catalog_database"
+      },
+      "aws-iam-role": {
+        "type": "aws_iam_role"
+      },
+      "aws-imagebuilder-image-recipe": {
+        "type": "aws_imagebuilder_image_recipe",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-iot-thing": {
+        "type": "aws_iot_thing"
+      },
+      "aws-kinesis-stream": {
+        "type": "aws_kinesis_stream"
+      },
+      "aws-kms-key": {
+        "type": "aws_kms_key"
+      },
+      "aws-lambda-function": {
+        "type": "aws_lambda_function"
+      },
+      "aws-lex-bot": {
+        "type": "aws_lexv2models_bot"
+      },
+      "aws-lightsail-instance": {
+        "type": "aws_lightsail_instance"
+      },
+      "aws-load-balancer": {
+        "type": "aws_lb"
+      },
+      "aws-memorydb-cluster": {
+        "type": "aws_memorydb_cluster"
+      },
+      "aws-msk-cluster": {
+        "type": "aws_msk_cluster"
+      },
+      "aws-nat-gateway": {
+        "type": "aws_nat_gateway"
+      },
+      "aws-neptune-cluster": {
+        "type": "aws_neptune_cluster"
+      },
+      "aws-opensearch-domain": {
+        "type": "aws_opensearch_domain"
+      },
+      "aws-organizations-unit": {
+        "type": "aws_organizations_organizational_unit"
+      },
+      "aws-rds-instance": {
+        "type": "aws_db_instance"
+      },
+      "aws-redshift-cluster": {
+        "type": "aws_redshift_cluster"
+      },
+      "aws-rekognition-collection": {
+        "type": "aws_rekognition_collection"
+      },
+      "aws-route53-zone": {
+        "type": "aws_route53_zone"
+      },
+      "aws-s3-bucket": {
+        "type": "aws_s3_bucket"
+      },
+      "aws-sagemaker-domain": {
+        "type": "aws_sagemaker_domain"
+      },
+      "aws-sagemaker-endpoint": {
+        "type": "aws_sagemaker_endpoint"
+      },
+      "aws-secrets-manager-secret": {
+        "type": "aws_secretsmanager_secret"
+      },
+      "aws-security-group": {
+        "type": "aws_security_group"
+      },
+      "aws-serverless-application-stack": {
+        "type": "aws_serverlessapplicationrepository_cloudformation_stack"
+      },
+      "aws-sns-topic": {
+        "type": "aws_sns_topic"
+      },
+      "aws-sqs-queue": {
+        "type": "aws_sqs_queue"
+      },
+      "aws-ssm-parameter": {
+        "type": "aws_ssm_parameter"
+      },
+      "aws-step-functions-state-machine": {
+        "type": "aws_sfn_state_machine"
+      },
+      "aws-storage-gateway": {
+        "type": "aws_storagegateway_gateway",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-subnet": {
+        "type": "aws_subnet"
+      },
+      "aws-transit-gateway": {
+        "type": "aws_ec2_transit_gateway"
+      },
+      "aws-vpc": {
+        "type": "aws_vpc"
+      },
+      "aws-wafv2-web-acl": {
+        "type": "aws_wafv2_web_acl",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-08T23:30:54Z"
+      },
+      "aws-workspaces-workspace": {
+        "type": "aws_workspaces_workspace"
+      }
+    },
+    "history": [
+      {
+        "collectedAt": "2026-12-08T23:30:54Z",
+        "version": "6.75.0",
+        "commit": "1a255867a555566ae80f4af1ccc930e775c941c7",
+        "added": [
+          "aws-storage-gateway"
+        ],
+        "modified": [
+          "aws-auto-scaling-group",
+          "aws-bedrock-guardrail",
+          "aws-codebuild-project",
+          "aws-codepipeline",
+          "aws-dynamodb-table",
+          "aws-ec2-instance",
+          "aws-ecs-cluster",
+          "aws-ecs-task-definition",
+          "aws-imagebuilder-image-recipe",
+          "aws-wafv2-web-acl"
+        ],
+        "removed": [],
+        "failed": []
+      }
+    ]
+  }
+}

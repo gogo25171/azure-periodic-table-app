@@ -42,7 +42,7 @@ repository untouched.
 | 7 | `src/app/resource/[id]/page.tsx` | Entry of the `providers` array. |
 | 8 | `src/lib/data-audit.ts` | Dataset, id prefix, keywords and Terraform namespace. |
 | 9 | `scripts/add-resource.mjs`, `scripts/lib/detect-resources.mjs` | Adds the provider to the guided prompts and to `yarn detect:resources`. |
-| 10 | `python/terraform-collector.py` | Adds the provider to the snippet collector. |
+| 10 | `python/terraform-collector.py` | Adds the provider to the snippet collector, which writes its snippets, `sync.json` and `changelog.json`. |
 
 ## After the script
 
@@ -57,6 +57,18 @@ repository untouched.
 4. **Run the checks**: `yarn validate:data` then `yarn verify`.
 5. **Document it**: add a row to
    [Cloud providers](../features/providers.md).
+6. **Collect the snippets** (or wait for the weekly workflow):
+   `cd python && python3 terraform-collector.py <id>`. The first run writes
+   `public/<id>/code/terraform/`, `sync.json` and, when the provider keeps a
+   `CHANGELOG.md`, `changelog.json`; the admin dashboard shows *never
+   collected* until then. The collector reads the docs at the Git tag
+   `v<version>` of the latest registry release, and falls back to the default
+   branch (without recording a release) for a repository that tags otherwise.
+   Nothing else needs a version entry: the registry address comes from the
+   `namespace` / `provider` of the collector entry, and `TERRAFORM_SOURCES`
+   (the default provider the admin dashboard compares) is derived from the
+   Terraform namespace of step 8.
+   See [Provider versions and changelogs](../features/provider-versions.md).
 
 ## Doing it by hand
 

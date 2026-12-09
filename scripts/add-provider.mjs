@@ -323,4 +323,6 @@ Provider "${config.name}" scaffolded. Remaining manual steps:
      (or run: yarn add:resource).
   3. Drop the icon pack under public/${config.id}/icons/ if you have one.
   4. Document the provider in docs/ and run: yarn validate:data
+  5. Collect its snippets, sync.json and changelog.json (or wait for the
+     weekly workflow): cd python && python3 terraform-collector.py ${config.id}
 `);

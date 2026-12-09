@@ -1,0 +1,2328 @@
+{
+  "source": "hashicorp/google",
+  "ref": "v8.12.0",
+  "files": [
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v0.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v1.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v2.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v3.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v4.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v5.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v6.md",
+    "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v7.md"
+  ],
+  "resources": {
+    "google_alloydb_cluster": {
+      "since": "4.42.0",
+      "firstSeen": "4.42.0",
+      "total": 35,
+      "changes": [
+        {
+          "version": "7.30.0",
+          "date": "2026-04-28",
+          "kind": "bugfix",
+          "text": "alloydb: fixed `google_alloydb_cluster` so that `maintenance_update_policy.maintenance_windows.start_time.hours` can be set to `0` (midnight)"
+        },
+        {
+          "version": "7.23.0",
+          "date": "2026-03-10",
+          "kind": "enhancement",
+          "text": "alloydb: added `dataplex_config` field to `google_alloydb_cluster` resource"
+        },
+        {
+          "version": "7.20.0",
+          "date": "2026-02-17",
+          "kind": "enhancement",
+          "text": "alloydb: added write-only support for `initial_user.password_wo` to `google_alloydb_cluster`"
+        },
+        {
+          "version": "7.18.0",
+          "date": "2026-02-03",
+          "kind": "enhancement",
+          "text": "alloydb: added `restore_backupdr_backup_source`, `restore_backupdr_pitr_source`, and `backupdr_backup_source` to `google_alloydb_cluster`"
+        },
+        {
+          "version": "7.15.0",
+          "date": "2026-01-06",
+          "kind": "bugfix",
+          "text": "alloydb: fixed an issue where boolean fields were ignored when set to `false` for `google_alloydb_cluster` and `google_alloydb_instance`"
+        },
+        {
+          "version": "7.13.0",
+          "date": "2025-12-09",
+          "kind": "note",
+          "text": "alloydb: reverted requiring `initial_user.password` as required on create for new `google_alloydb_cluster` resources, instead `initial_user.password` or `initial_user.user` must be set if `initial_user` is specified for `google_alloydb_cluster` resources"
+        },
+        {
+          "version": "7.11.0",
+          "date": "2025-11-11",
+          "kind": "bugfix",
+          "text": "alloydb: fixed issue with creation when `initial_user.password` was set to a computed value in `google_alloydb_cluster`"
+        },
+        {
+          "version": "7.10.0",
+          "date": "2025-11-04",
+          "kind": "breaking",
+          "text": "alloydb: marked `initial_user.password` as required on create of new `google_alloydb_cluster` resources. This change aligns the provider with existing API constraints to surface errors earlier."
+        },
+        {
+          "version": "7.0.0",
+          "date": "2025-08-26",
+          "kind": "breaking",
+          "text": "alloydb: added `deletion_protection` field with a default value of `true` to `google_alloydb_cluster` resource #24024"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2025-04-01",
+          "kind": "bugfix",
+          "text": "alloydb: added a mutex to `google_alloydb_cluster` to prevent conflicts among multiple cluster operations"
+        }
+      ]
+    },
+    "google_app_engine_application": {
+      "since": "1.19.0",
+      "firstSeen": "1.19.0",
+      "total": 9,
+      "changes": [
+        {
+          "version": "8.6.0",
+          "date": "2026-10-06",
+          "kind": "enhancement",
+          "text": "appengine: added `oauth2_client_secret` write-only field and `oauth2_client_secret_wo_version` field in `google_app_engine_application` resource"
+        },
+        {
+          "version": "7.9.0",
+          "date": "2025-10-28",
+          "kind": "enhancement",
+          "text": "appengine: added `ssl_policy` to `application` on `google_app_engine_application` resource"
+        },
+        {
+          "version": "3.35.0",
+          "date": "2020-08-17",
+          "kind": "bugfix",
+          "text": "appengine: Set `iap` to computed in `google_app_engine_application`"
+        },
+        {
+          "version": "3.28.0",
+          "date": "2020-06-29",
+          "kind": "enhancement",
+          "text": "appengine: Enabled provisioning Firestore on a new project by adding the option to specify `database_type` in `google_app_engine_application`"
+        },
+        {
+          "version": "3.21.0",
+          "date": "2020-05-11",
+          "kind": "bugfix",
+          "text": "appengine: Changed `google_app_engine_application` to respect updates in `iap`"
+        },
+        {
+          "version": "3.20.0",
+          "date": "2020-05-04",
+          "kind": "bugfix",
+          "text": "appengine: Changed `google_app_engine_application` to respect updates in `iap`"
+        },
+        {
+          "version": "3.18.0",
+          "date": "2020-04-20",
+          "kind": "enhancement",
+          "text": "appengine: Added `iap.enabled` field to `google_app_engine_application` resource"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2019-02-12",
+          "kind": "breaking",
+          "text": "resourcemanager: `google_project.app_engine` has been removed. Use the `google_app_engine_application` resource instead."
+        },
+        {
+          "version": "1.19.0",
+          "date": "2018-10-08",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "google_artifact_registry_repository": {
+      "since": "4.29.0",
+      "firstSeen": "3.35.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "artifactregistry: added `disallow_unspecified_mode` and `platform_logs_config` fields to `google_artifact_registry_repository` resource"
+        },
+        {
+          "version": "7.38.0",
+          "date": "2026-06-23",
+          "kind": "enhancement",
+          "text": "artifactregistry: added update support for `upstream_credentials` to `google_artifact_registry_repository`"
+        },
+        {
+          "version": "7.1.0",
+          "date": "2025-09-02",
+          "kind": "enhancement",
+          "text": "artifactregistry: added `registry_uri` as attribute to `google_artifact_registry_repository`"
+        },
+        {
+          "version": "7.0.0",
+          "date": "2025-08-26",
+          "kind": "breaking",
+          "text": "artifactregistry: removed the default values for `public_repository` fields in `google_artifact_registry_repository`. If your state is reliant on them, they will now need to be manually included in your configuration. #23970"
+        },
+        {
+          "version": "6.44.0",
+          "date": "2025-07-16",
+          "kind": "bugfix",
+          "text": "artifactregistry: fixed an issue where changes to `cleanup_policies` were not being applied correctly in `google_artifact_registry_repository` resource"
+        },
+        {
+          "version": "6.31.0",
+          "date": "2025-04-22",
+          "kind": "enhancement",
+          "text": "artifactregistry: added `DEBIAN_SNAPSHOT` enum value to `repository_base` in `google_artifact_registry_repository`"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2025-04-01",
+          "kind": "deprecation",
+          "text": "containerregistry: Deprecated `google_container_registry` resource, and `google_container_registry_image` and `google_container_registry_repository` data sources. Use `google_artifact_registry_repository` instead."
+        },
+        {
+          "version": "6.28.0",
+          "date": "2025-04-01",
+          "kind": "bugfix",
+          "text": "artifactregistry: fixed type assertion panic in `google_artifact_registry_repository` resource"
+        },
+        {
+          "version": "6.18.0",
+          "date": "2025-01-27",
+          "kind": "bugfix",
+          "text": "artifactregistry: fixed perma-diff in `google_artifact_registry_repository`"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-01-06",
+          "kind": "enhancement",
+          "text": "artifactregistry: added `vulnerability_scanning_config` field to `google_artifact_registry_repository` resource"
+        }
+      ]
+    },
+    "google_bigquery_dataset": {
+      "firstSeen": "2.0.0",
+      "total": 23,
+      "changes": [
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "bigquery: added `default_rounding_mode` field to `google_bigquery_dataset` resource"
+        },
+        {
+          "version": "8.0.0",
+          "date": "2026-08-26",
+          "kind": "breaking",
+          "text": "bigquery: removed `default_from_api` for `default_collation` in `google_bigquery_dataset` resource; setting `default_collation = \"\"` now explicitly clears collation."
+        },
+        {
+          "version": "7.45.0",
+          "date": "2026-08-18",
+          "kind": "bugfix",
+          "text": "bigquery: fixed an issue where updating `google_bigquery_dataset` overwrote fine-grained IAM permissions"
+        },
+        {
+          "version": "7.29.0",
+          "date": "2026-04-21",
+          "kind": "bugfix",
+          "text": "bigquery: fixed inability to set `default_collation` to empty string in `google_bigquery_dataset`"
+        },
+        {
+          "version": "7.13.0",
+          "date": "2025-12-09",
+          "kind": "bugfix",
+          "text": "bigquery: fixed the permadiff when email field values contain non-lower-case characters in `access` in `google_bigquery_dataset`"
+        },
+        {
+          "version": "6.48.0",
+          "date": "2025-08-12",
+          "kind": "bugfix",
+          "text": "bigquery: fixed handling of non-legacy roles for access block inside `google_bigquery_dataset`"
+        },
+        {
+          "version": "6.31.0",
+          "date": "2025-04-22",
+          "kind": "enhancement",
+          "text": "bigquery: added `external_catalog_dataset_options` fields to `google_bigquery_dataset` resource"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-01-06",
+          "kind": "enhancement",
+          "text": "bigquery: added `condition` field to `google_bigquery_dataset` resource"
+        },
+        {
+          "version": "6.10.0",
+          "date": "2024-11-04",
+          "kind": "enhancement",
+          "text": "bigquery: added `external_catalog_dataset_options` fields to `google_bigquery_dataset` resource (beta)"
+        },
+        {
+          "version": "5.39.0",
+          "date": null,
+          "kind": "enhancement",
+          "text": "bigquery: added `resource_tags` field to `google_bigquery_dataset` resource (ga)"
+        }
+      ]
+    },
+    "google_bigtable_instance": {
+      "since": "0.1.2",
+      "firstSeen": "0.1.2",
+      "total": 34,
+      "changes": [
+        {
+          "version": "7.34.0",
+          "date": "2026-05-27",
+          "kind": "enhancement",
+          "text": "bigtable: added `edition` field to `google_bigtable_instance` resource"
+        },
+        {
+          "version": "7.30.0",
+          "date": "2026-04-28",
+          "kind": "enhancement",
+          "text": "bigtable: added support for `tags` to `google_bigtable_instance`"
+        },
+        {
+          "version": "7.4.0",
+          "date": "2025-09-23",
+          "kind": "bugfix",
+          "text": "bigtable: fixed `node_scaling_factor` forcing new instance on `google_bigtable_instance` when adding new cluster"
+        },
+        {
+          "version": "6.34.1",
+          "date": "2025-05-12",
+          "kind": "bugfix",
+          "text": "bigtable: fixed forced instance recreation due to addition of `cluster.node_scaling_factor` for `google_bigtable_instance`"
+        },
+        {
+          "version": "6.34.0",
+          "date": "2025-05-06",
+          "kind": "enhancement",
+          "text": "bigtable: added `cluster.node_scaling_factor` field to `google_bigtable_instance` resource"
+        },
+        {
+          "version": "5.33.0",
+          "date": "2024-06-10",
+          "kind": "enhancement",
+          "text": "bigtable: added `force_destroy` field to `google_bigtable_instance` resource. This will force delete any backups present in the instance and allow the instance to be deleted."
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-10-02",
+          "kind": "enhancement",
+          "text": "bigtable: added `state` output attribute to `google_bigtable_instance` clusters"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-10-02",
+          "kind": "bugfix",
+          "text": "bigtable: avoided re-creation of `google_bigtable_instance` when cluster is still updating and storage type changed"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-10-02",
+          "kind": "bugfix",
+          "text": "bigtable: fixed a bug where dynamically created clusters would incorrectly run into duplication error in `google_bigtable_instance`"
+        },
+        {
+          "version": "4.84.0",
+          "date": "2023-09-26",
+          "kind": "bugfix",
+          "text": "bigtable: added a read timeout to `google_bigtable_instance`"
+        }
+      ]
+    },
+    "google_cloud_run_v2_service": {
+      "since": "4.46.0",
+      "firstSeen": "4.46.0",
+      "total": 57,
+      "changes": [
+        {
+          "version": "8.5.0",
+          "date": "2026-09-29",
+          "kind": "enhancement",
+          "text": "cloudrunv2: added `ssh_enabled` field to `google_cloud_run_v2_service` resource"
+        },
+        {
+          "version": "8.5.0",
+          "date": "2026-09-29",
+          "kind": "enhancement",
+          "text": "cloudrunv2: promoted `template.scaling.cpu_utilization` and `template.scaling.concurrency_utilization` to GA in `google_cloud_run_v2_service` resource"
+        },
+        {
+          "version": "8.4.0",
+          "date": "2026-09-22",
+          "kind": "enhancement",
+          "text": "cloudrunv2: added `template.workload_identity_config` field to `google_cloud_run_v2_service`"
+        },
+        {
+          "version": "8.2.0",
+          "date": "2026-09-08",
+          "kind": "enhancement",
+          "text": "cloudrunv2: supported explicitly disabling `cpu_utilization` and `concurrency_utilization` autoscaling thresholds with `0.0` in `google_cloud_run_v2_service`"
+        },
+        {
+          "version": "8.1.0",
+          "date": "2026-09-01",
+          "kind": "enhancement",
+          "text": "cloudrunv2: supported explicitly disabling `cpu_utilization` and `concurrency_utilization` autoscaling thresholds with `0.0` in `google_cloud_run_v2_service`"
+        },
+        {
+          "version": "7.45.0",
+          "date": "2026-08-18",
+          "kind": "enhancement",
+          "text": "cloudrunv2: added `templates.sandboxes` field to `google_cloud_run_v2_service` resource"
+        },
+        {
+          "version": "7.44.0",
+          "date": "2026-08-11",
+          "kind": "bugfix",
+          "text": "cloudrunv2: fixed permadiff by setting `template.scaling.max_instance_count` to computed in `google_cloud_run_v2_service`"
+        },
+        {
+          "version": "7.44.0",
+          "date": "2026-08-11",
+          "kind": "bugfix",
+          "text": "cloudrunv2: fixed permadiff in `template.containers.resources.limits` block in `google_cloud_run_v2_service` resource"
+        },
+        {
+          "version": "7.43.0",
+          "date": "2026-08-04",
+          "kind": "enhancement",
+          "text": "cloudrunv2: added `sandbox_launcher` field to the containers of `google_cloud_run_v2_service` resource"
+        },
+        {
+          "version": "7.41.0",
+          "date": "2026-07-17",
+          "kind": "enhancement",
+          "text": "cloudrunv2: added `tags` field to `google_cloud_run_v2_service` and `google_cloud_run_v2_job` resources to allow setting tags for services and jobs at creation time."
+        }
+      ]
+    },
+    "google_cloudbuild_trigger": {
+      "since": "1.13.0",
+      "firstSeen": "1.13.0",
+      "total": 30,
+      "changes": [
+        {
+          "version": "8.11.0",
+          "date": "2026-11-10",
+          "kind": "enhancement",
+          "text": "cloudbuild: added `build.options.worker_release` field to `google_cloudbuild_trigger` resource"
+        },
+        {
+          "version": "7.18.0",
+          "date": "2026-02-03",
+          "kind": "bugfix",
+          "text": "cloudbuild: fixed `google_cloudbuild_trigger` to allow creation without source configuration for manual triggers"
+        },
+        {
+          "version": "7.0.0",
+          "date": "2025-08-26",
+          "kind": "enhancement",
+          "text": "cloudbuild: added `developer_connect_event_config` field to `google_cloudbuild_trigger` resource"
+        },
+        {
+          "version": "5.8.0",
+          "date": "2023-12-04",
+          "kind": "enhancement",
+          "text": "cloudbuild: added fields `build.artifacts.maven_artifacts`, `build.artifacts.npm_packages `, and `build.artifacts.python_packages ` to resource `google_cloudbuild_trigger`"
+        },
+        {
+          "version": "4.79.0",
+          "date": "2023-08-21",
+          "kind": "enhancement",
+          "text": "cloudbuild: added `git_file_source.bitbucket_server_config` and `source_to_build.bitbucket_server_config` fields to `google_cloudbuild_trigger` resource"
+        },
+        {
+          "version": "4.77.0",
+          "date": "2023-08-07",
+          "kind": "enhancement",
+          "text": "cloudbuild: removed the validation function for the values of `machine_type` field on the `google_cloudbuild_trigger` resource"
+        },
+        {
+          "version": "4.74.0",
+          "date": "2023-07-18",
+          "kind": "enhancement",
+          "text": "cloudbuild: added `repository_event_config` field to `google_cloudbuild_trigger` resource"
+        },
+        {
+          "version": "4.65.0",
+          "date": "2023-05-15",
+          "kind": "enhancement",
+          "text": "cloudbuild: added `allow_failure` and `allow_exit_codes` to `build.step` in `google_cloudbuild_trigger` resource"
+        },
+        {
+          "version": "4.54.0",
+          "date": "2023-02-22",
+          "kind": "enhancement",
+          "text": "cloudbuild: added `bitbucket_server_trigger_config` field to `google_cloudbuild_trigger` resource"
+        },
+        {
+          "version": "4.54.0",
+          "date": "2023-02-22",
+          "kind": "enhancement",
+          "text": "cloudbuild: added `github.enterprise_config_resource_name` field to `google_cloudbuild_trigger` resource"
+        }
+      ]
+    },
+    "google_cloudfunctions2_function": {
+      "since": "4.33.0",
+      "firstSeen": "4.33.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "7.32.0",
+          "date": "2026-05-12",
+          "kind": "bugfix",
+          "text": "cloudfunctions2: fixed bug where `all_traffic_on_latest_revision = false` was ignored in `google_cloudfunctions2_function`"
+        },
+        {
+          "version": "7.26.0",
+          "date": "2026-03-31",
+          "kind": "bugfix",
+          "text": "cloudfunctionsv2: fixed validation to only allow one of `direct_vpc_network_interface` or `vpc_connector` on `google_cloudfunctions2_function` resource"
+        },
+        {
+          "version": "7.21.0",
+          "date": "2026-02-24",
+          "kind": "enhancement",
+          "text": "cloudfunctions2: added `direct_vpc_network_interface` and `direct_vpc_egress` fields to `google_cloudfunctions2_function` resource. Users who directly enabled DirectVPC on the underlying Cloud Run service will see a diff as a result of this update."
+        },
+        {
+          "version": "7.10.0",
+          "date": "2025-11-04",
+          "kind": "enhancement",
+          "text": "cloudfunctions2: added `direct_vpc_network_interface` and `direct_vpc_egress` field to `google_cloudfunctions2_function` resource"
+        },
+        {
+          "version": "7.0.0",
+          "date": "2025-08-26",
+          "kind": "breaking",
+          "text": "cloudfunctions2: made `event_type` a required field for `event_trigger` in `google_cloudfunctions2_function` #23918"
+        },
+        {
+          "version": "7.0.0",
+          "date": "2025-08-26",
+          "kind": "breaking",
+          "text": "cloudfunctions2: changed `service_config.service` field in `google_cloudfunctions2_function` resource to be output-only #23790"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2025-04-01",
+          "kind": "enhancement",
+          "text": "cloudfunctions2: added `binary_authorization_policy` field to `google_cloudfunctions2_function` resource"
+        },
+        {
+          "version": "5.42.0",
+          "date": "2024-08-19",
+          "kind": "bugfix",
+          "text": "cloudfunctions2: fixed a \"Provider produced inconsistent final plan\" bug affecting the `service_config.environment_variables` field in `google_cloudfunctions2_function` resource"
+        },
+        {
+          "version": "5.42.0",
+          "date": "2024-08-19",
+          "kind": "bugfix",
+          "text": "cloudfunctions2: fixed a permadiff on `storage_source.generation` in `google_cloudfunctions2_function` resource"
+        },
+        {
+          "version": "5.38.0",
+          "date": "2024-07-15",
+          "kind": "bugfix",
+          "text": "cloudfunctions2: fixed permadiffs on `service_config.environment_variables` field in `google_cloudfunctions2_function` resource"
+        }
+      ]
+    },
+    "google_compute_disk": {
+      "firstSeen": "1.0.0",
+      "total": 44,
+      "changes": [
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "note",
+          "text": "compute: updated `google_compute_disk`, `google_compute_region_disk`, and `google_compute_snapshot` to fail at plan time instead of recreating the resource when removing the KMS key, or changing it while `kms_key_service_account` is set"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "compute: added in-place updates when adding `disk_encryption_key.kms_key_self_link` to `google_compute_disk`, `disk_encryption_key.kms_key_name` to `google_compute_region_disk`, and `snapshot_encryption_key.kms_key_self_link` to `google_compute_snapshot` when the resource has no…"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "bugfix",
+          "text": "compute: updated `google_compute_disk`, `google_compute_region_disk`, and `google_compute_snapshot` to reject a KMS key with a `/cryptoKeyVersions/` suffix at plan time instead of recreating the resource on every apply"
+        },
+        {
+          "version": "8.6.0",
+          "date": "2026-10-06",
+          "kind": "enhancement",
+          "text": "compute: made `disk_encryption_key.kms_key_self_link` updatable in place in `google_compute_disk`"
+        },
+        {
+          "version": "8.5.0",
+          "date": "2026-09-29",
+          "kind": "enhancement",
+          "text": "compute: added `rsa_encryption_wo` and `raw_key_wo` fields to `google_compute_disk` resource"
+        },
+        {
+          "version": "7.45.0",
+          "date": "2026-08-18",
+          "kind": "bugfix",
+          "text": "compute: fixed permadiffs for `google_compute_disk` on Fedora CoreOS images"
+        },
+        {
+          "version": "7.28.0",
+          "date": "2026-04-14",
+          "kind": "enhancement",
+          "text": "compute: supported simultaneous updates for Hyperdisk IOPS and throughput in `google_compute_disk` and `google_compute_region_disk` resources"
+        },
+        {
+          "version": "7.15.0",
+          "date": "2026-01-06",
+          "kind": "bugfix",
+          "text": "compute: fixed a crash in `google_compute_disk`/`google_compute_region_disk` when deleting a disk attached to an instance that had any scratch disks attached"
+        },
+        {
+          "version": "6.25.0",
+          "date": "2025-03-11",
+          "kind": "enhancement",
+          "text": "compute: added `create_snapshot_before_destroy` to `google_compute_disk` and `google_compute_region_disk` to enable creating a snapshot before disk deletion"
+        },
+        {
+          "version": "6.24.0",
+          "date": "2025-03-03",
+          "kind": "enhancement",
+          "text": "compute: added fields `architecture`, `source_instant_snapshot`, `source_storage_object`, `resource_manager_tags` to `google_compute_disk`."
+        }
+      ]
+    },
+    "google_compute_firewall": {
+      "firstSeen": "0.1.3",
+      "total": 25,
+      "changes": [
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "compute: added server generated id as `firewall_id` to `google_compute_firewall`"
+        },
+        {
+          "version": "7.17.0",
+          "date": "2026-01-27",
+          "kind": "bugfix",
+          "text": "compute: fixed a permadiff that could occur when using mixed short and long form IPv6 addresses in the `source_ranges` field of `google_compute_firewall`"
+        },
+        {
+          "version": "6.44.0",
+          "date": "2025-07-16",
+          "kind": "enhancement",
+          "text": "compute: added `params.resource_manager_tags` field to `google_compute_firewall` resource"
+        },
+        {
+          "version": "5.35.0",
+          "date": "2024-06-24",
+          "kind": "bugfix",
+          "text": "compute: fixed `description` field in `google_compute_firewall` to support empty/null values on update"
+        },
+        {
+          "version": "4.48.0",
+          "date": "2023-01-09",
+          "kind": "enhancement",
+          "text": "compute: added support for local IP ranges in `google_compute_firewall`"
+        },
+        {
+          "version": "4.9.0",
+          "date": "2022-01-31",
+          "kind": "bugfix",
+          "text": "compute: fixed a bug where `google_compute_firewall` would incorrectly find `source_ranges` to be empty during validation"
+        },
+        {
+          "version": "4.1.0",
+          "date": "2021-11-15",
+          "kind": "bugfix",
+          "text": "compute: fixed a bug in `google_compute_firewall` that would cause changes in `source_ranges` to not correctly be applied"
+        },
+        {
+          "version": "4.0.0",
+          "date": "2021-11-02",
+          "kind": "other",
+          "text": "compute: required one of `source_tags`, `source_ranges` or `source_service_accounts` on INGRESS `google_compute_firewall` resources"
+        },
+        {
+          "version": "3.40.0",
+          "date": "2020-09-21",
+          "kind": "enhancement",
+          "text": "compute: added 'all' option for `google_compute_firewall`"
+        },
+        {
+          "version": "3.33.0",
+          "date": "2020-08-04",
+          "kind": "deprecation",
+          "text": "compute: deprecated `enable_logging` on `google_compute_firewall`, define `log_config.metadata` to enable logging instead."
+        }
+      ]
+    },
+    "google_compute_forwarding_rule": {
+      "firstSeen": "1.16.0",
+      "total": 27,
+      "changes": [
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "compute: fixed an issue where `google_compute_forwarding_rule` was not recreated when its referenced `google_compute_address` was recreated"
+        },
+        {
+          "version": "7.33.0",
+          "date": "2026-05-19",
+          "kind": "bugfix",
+          "text": "compute: updated `google_compute_forwarding_rule` resource to properly prompt for resource recreation when updating the `target` field between different \"serviceAttachments\", rather than having an in-place update blocked by an API error."
+        },
+        {
+          "version": "7.3.0",
+          "date": "2025-09-16",
+          "kind": "bugfix",
+          "text": "compute: fixed `allow_global_access` to correctly be immutable for `google_compute_forwarding_rule` resources with load balancing scheme of INTERNAL_MANAGED"
+        },
+        {
+          "version": "5.43.0",
+          "date": "2024-08-26",
+          "kind": "enhancement",
+          "text": "compute: exposed service side id as new output field `forwarding_rule_id` on resource `google_compute_forwarding_rule`"
+        },
+        {
+          "version": "5.42.0",
+          "date": "2024-08-19",
+          "kind": "bugfix",
+          "text": "compute: fixed issue where sub-resources managed by `google_compute_forwarding_rule` prevented resource deletion"
+        },
+        {
+          "version": "5.41.0",
+          "date": "2024-08-13",
+          "kind": "bugfix",
+          "text": "compute: fixed the bug that creation of PSC forwarding rules fails in `google_compute_forwarding_rule` resource when provider default labels are set"
+        },
+        {
+          "version": "5.8.0",
+          "date": "2023-12-04",
+          "kind": "bugfix",
+          "text": "compute: fixed a permadiff caused by issues with ipv6 diff suppression in `google_compute_forwarding_rule` and `google_compute_global_forwarding_rule`"
+        },
+        {
+          "version": "5.2.0",
+          "date": "2023-10-16",
+          "kind": "enhancement",
+          "text": "compute: added `recreate_closed_psc` flag to support recreating the PSC Consumer forwarding rule if the `psc_connection_status` is closed on `google_compute_forwarding_rule`."
+        },
+        {
+          "version": "5.2.0",
+          "date": "2023-10-16",
+          "kind": "bugfix",
+          "text": "compute: fixed a false permadiff on `ip_address` when it is set to ipv6 on `google_compute_forwarding_rule`"
+        },
+        {
+          "version": "4.82.0",
+          "date": "2023-09-11",
+          "kind": "enhancement",
+          "text": "compute: added in-place update support for field `allowPscGlobalAccess` in `google_compute_forwarding_rule` resource"
+        }
+      ]
+    },
+    "google_compute_instance": {
+      "firstSeen": "0.1.2",
+      "total": 143,
+      "changes": [
+        {
+          "version": "8.11.0",
+          "date": "2026-11-10",
+          "kind": "enhancement",
+          "text": "compute: added `google_compute_instance_reset` action for `google_compute_instance` resource"
+        },
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "bugfix",
+          "text": "compute: fixed a crash and invalid fingerprint error when updating `network_interface.internal_ipv6_prefix_length` in-place on `google_compute_instance`"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "compute: allowed updating `provisioned_iops` and `provisioned_throughput` in place on `google_compute_instance` hyperdisk boot disks instead of recreating the instance"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "bugfix",
+          "text": "compute: fixed `google_compute_instance` boot disk updates not setting the user project header correctly when `user_project_override` is enabled"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "enhancement",
+          "text": "compute: added `network_interface.service_class_id` field to `google_compute_instance`, `google_compute_instance_template`, and `google_compute_region_instance_template` resources"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "enhancement",
+          "text": "compute: promoted `scheduling.preemption_notice_duration` field to GA for `google_compute_instance`, `google_compute_instance_template`, `google_compute_region_instance_template`, and `google_compute_instance_from_template` resources"
+        },
+        {
+          "version": "8.6.0",
+          "date": "2026-10-06",
+          "kind": "enhancement",
+          "text": "compute: added `network_interface.enable_vpc_scoped_dns` field to `google_compute_instance`, `google_compute_instance_template`, and `google_compute_region_instance_template` resources"
+        },
+        {
+          "version": "8.3.0",
+          "date": "2026-09-15",
+          "kind": "bugfix",
+          "text": "compute: fixed a bug where an explicitly configured `advanced_machine_features.performance_monitoring_unit = \"STANDARD\"` was dropped on creation for `google_compute_instance`, `google_compute_instance_template`, and `google_compute_region_instance_template`"
+        },
+        {
+          "version": "8.0.0",
+          "date": "2026-08-26",
+          "kind": "breaking",
+          "text": "compute: updated `guest_accelerator` in `google_compute_instance` to plan and apply removal/replacement when `count` is explicitly set to `0` (or `guest_accelerator = []`)."
+        },
+        {
+          "version": "7.45.0",
+          "date": "2026-08-18",
+          "kind": "enhancement",
+          "text": "compute: promoted `max_run_duration` and `on_instance_stop_action` fields on `google_compute_instance`, `google_compute_instance_template`, and `google_compute_instance_from_machine_image` resources"
+        }
+      ]
+    },
+    "google_compute_instance_group_manager": {
+      "firstSeen": "0.1.0",
+      "total": 47,
+      "changes": [
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "compute: added `FORCE` `deletion_policy` support to `google_compute_instance_group_manager` and `google_compute_region_instance_group_manager`"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "bugfix",
+          "text": "compute: fixed a bug where `google_compute_instance_group_manager` ignored the `PREVENT` `deletion_policy`"
+        },
+        {
+          "version": "7.40.0",
+          "date": "2026-07-14",
+          "kind": "enhancement",
+          "text": "compute: added `instance_lifecycle_policy.on_repair.allow_changing_zone` field to `google_compute_instance_group_manager` and `google_compute_instance_region_group_manager`."
+        },
+        {
+          "version": "7.39.0",
+          "date": "2026-06-30",
+          "kind": "enhancement",
+          "text": "compute: added `instance_lifecycle_policy.on_failed_health_check` field in resources `google_compute_instance_group_manager` and `google_compute_region_instance_group_manager` (ga)"
+        },
+        {
+          "version": "7.34.0",
+          "date": "2026-05-27",
+          "kind": "note",
+          "text": "compute: migrated `google_compute_instance_group_manager` resource to use direct HTTP rather than a client library"
+        },
+        {
+          "version": "7.33.0",
+          "date": "2026-05-19",
+          "kind": "note",
+          "text": "compute: migrated `google_compute_instance_group_manager` resource to use direct HTTP rather than a client library"
+        },
+        {
+          "version": "7.32.0",
+          "date": "2026-05-12",
+          "kind": "note",
+          "text": "compute: migrated `google_compute_instance_group_manager` resource to use direct HTTP rather than a client library"
+        },
+        {
+          "version": "7.28.0",
+          "date": "2026-04-14",
+          "kind": "enhancement",
+          "text": "compute: added `target_size_policy` field to `google_compute_instance_group_manager` and `google_compute_region_instance_group_manager` resources"
+        },
+        {
+          "version": "7.8.0",
+          "date": "2025-10-21",
+          "kind": "enhancement",
+          "text": "compute: added new field `instance_lifecycle_policy.on_repair.allow_changing_zone` to `google_compute_region_instance_group_manager` & `google_compute_instance_group_manager`"
+        },
+        {
+          "version": "6.42.0",
+          "date": "2025-07-01",
+          "kind": "enhancement",
+          "text": "compute: added `resource_policies.workload_policy` field to `google_compute_instance_group_manager` resource"
+        }
+      ]
+    },
+    "google_compute_network": {
+      "firstSeen": "1.3.0",
+      "total": 24,
+      "changes": [
+        {
+          "version": "7.14.0",
+          "date": "2025-12-16",
+          "kind": "bugfix",
+          "text": "compute: fixed `google_compute_network` in-place update to enable `enable_ula_internal_ipv6`."
+        },
+        {
+          "version": "7.13.0",
+          "date": "2025-12-09",
+          "kind": "bugfix",
+          "text": "compute: fixed an issue where the `bgp_always_compare_med` field could not be unset in in `google_compute_network`. It can now be unset by configuring the new field `delete_bgp_always_compare_med` to a value of `true`."
+        },
+        {
+          "version": "6.43.0",
+          "date": "2025-07-08",
+          "kind": "enhancement",
+          "text": "compute: added `params.resource_manager_tags` field to `google_compute_network` resource"
+        },
+        {
+          "version": "6.43.0",
+          "date": "2025-07-08",
+          "kind": "bugfix",
+          "text": "compute: fixed an issue with `bgp_always_compare_med` in `google_compute_network` where it was unable to be set from `true` to `false`"
+        },
+        {
+          "version": "6.42.0",
+          "date": "2025-07-01",
+          "kind": "enhancement",
+          "text": "compute: added `params.resource_manager_tags` field to `google_compute_network` resource"
+        },
+        {
+          "version": "6.39.0",
+          "date": "2025-06-10",
+          "kind": "bugfix",
+          "text": "compute: fixed a permadiff in `network_profile` field of `google_compute_network` related to specifying partial self-links"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2025-05-27",
+          "kind": "enhancement",
+          "text": "compute: added in-place update support for `mtu` field in `google_compute_network`"
+        },
+        {
+          "version": "6.19.0",
+          "date": "2025-02-03",
+          "kind": "enhancement",
+          "text": "compute: added `network_profile` field to `google_compute_network` resource."
+        },
+        {
+          "version": "6.17.0",
+          "date": "2025-01-21",
+          "kind": "enhancement",
+          "text": "compute: promoted `bgp_best_path_selection_mode `,`bgp_bps_always_compare_med` and `bgp_bps_inter_region_cost ` fields in `google_compute_network` from Beta to Ga"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-01-06",
+          "kind": "deprecation",
+          "text": "compute: deprecated `numeric_id` (string) field in `google_compute_network` resource. Use the new `network_id` (integer) field instead"
+        }
+      ]
+    },
+    "google_compute_router_nat": {
+      "since": "1.20.0",
+      "firstSeen": "1.20.0",
+      "total": 28,
+      "changes": [
+        {
+          "version": "6.40.0",
+          "date": "2025-06-17",
+          "kind": "bugfix",
+          "text": "compute: fixed `google_compute_router_nat` where changes to `auto_network_tier` are always shown after initial apply"
+        },
+        {
+          "version": "6.38.0",
+          "date": "2025-06-04",
+          "kind": "enhancement",
+          "text": "compute: added `source_subnetwork_ip_ranges_to_nat64` and `nat64_subnetwork` fields to `google_compute_router_nat` resource"
+        },
+        {
+          "version": "6.30.0",
+          "date": "2025-04-15",
+          "kind": "enhancement",
+          "text": "compute: added `type`, `source_nat_active_ranges` and `source_nat_drain_ranges` fields to `google_compute_router_nat` resource"
+        },
+        {
+          "version": "6.25.0",
+          "date": "2025-03-11",
+          "kind": "bugfix",
+          "text": "compute: fixed bug in `google_compute_router_nat` where `max_ports_per_vm` couldn't be unset once set."
+        },
+        {
+          "version": "6.5.0",
+          "date": "2024-09-30",
+          "kind": "enhancement",
+          "text": "compute: added `initial_nat_ip` field to `google_compute_router_nat` resource"
+        },
+        {
+          "version": "5.30.0",
+          "date": "2024-05-20",
+          "kind": "enhancement",
+          "text": "compute: added `auto_network_tier` field to `google_compute_router_nat` resource"
+        },
+        {
+          "version": "5.25.0",
+          "date": "2024-04-15",
+          "kind": "enhancement",
+          "text": "compute: added `endpoint_types` field to `google_compute_router_nat` resource"
+        },
+        {
+          "version": "5.18.0",
+          "date": "2024-02-26",
+          "kind": "bugfix",
+          "text": "compute: fixed perma-diff on `min_ports_per_vm` in `google_compute_router_nat` when the field is unset by making the field default to the API-set value"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-10-02",
+          "kind": "bugfix",
+          "text": "compute: replaced incorrect default value for `enable_endpoint_independent_mapping` with APIs default in resource `google_compute_router_nat`"
+        },
+        {
+          "version": "4.51.0",
+          "date": "2023-01-30",
+          "kind": "enhancement",
+          "text": "compute: added `tcp_time_wait_timeout_sec` field to `google_compute_router_nat` resource"
+        }
+      ]
+    },
+    "google_compute_subnetwork": {
+      "firstSeen": "0.1.3",
+      "total": 54,
+      "changes": [
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "compute: fixed `google_compute_subnetwork` to recreate the subnetwork when changing `ipv6_access_type`, `ip_collection`, or `external_ipv6_prefix` unless `stack_type` is being upgraded from `IPV4_ONLY` to `IPV4_IPV6`, as the API does not allow in-place updates for these fields i…"
+        },
+        {
+          "version": "8.6.0",
+          "date": "2026-10-06",
+          "kind": "enhancement",
+          "text": "compute: supported in-place updates for `external_ipv6_prefix` in `google_compute_subnetwork`"
+        },
+        {
+          "version": "7.37.0",
+          "date": "2026-06-16",
+          "kind": "bugfix",
+          "text": "compute: fixed an issue in `google_compute_subnetwork` where `secondary_ip_range` entries linked to an `internal_range` could not be removed and adding new ranges would sometimes fail due to positional shifts"
+        },
+        {
+          "version": "7.34.0",
+          "date": "2026-05-27",
+          "kind": "enhancement",
+          "text": "compute: added `ip_version` and `ip_collection` fields to `secondary_ip_range` field in `google_compute_subnetwork` resource"
+        },
+        {
+          "version": "7.34.0",
+          "date": "2026-05-27",
+          "kind": "bugfix",
+          "text": "compute: fixed an issue in `google_compute_subnetwork` where `secondary_ip_range` entries linked to an `internal_range` could not be removed and adding new ranges would sometimes fail due to positional shifts"
+        },
+        {
+          "version": "7.33.0",
+          "date": "2026-05-19",
+          "kind": "enhancement",
+          "text": "compute: added support for \"ARP_BROADCAST_PRIMARY_RANGE\" values to the `resolve_subnet_mask` field in `google_compute_subnetwork` resource"
+        },
+        {
+          "version": "7.32.0",
+          "date": "2026-05-12",
+          "kind": "enhancement",
+          "text": "compute: added update support for `ip_collection` field to `google_compute_subnetwork` resource"
+        },
+        {
+          "version": "7.27.0",
+          "date": "2026-04-07",
+          "kind": "enhancement",
+          "text": "compute: supported in-place update for `secondary_ip_range` field in `google_compute_subnetwork` resource"
+        },
+        {
+          "version": "7.26.0",
+          "date": "2026-03-31",
+          "kind": "enhancement",
+          "text": "compute: promoted `resolve_subnet_field` field in `google_compute_subnetwork` resource to GA"
+        },
+        {
+          "version": "7.20.0",
+          "date": "2026-02-17",
+          "kind": "enhancement",
+          "text": "compute: added `allow_subnet_cidr_routes_overlap` field to `google_compute_subnetwork` resource"
+        }
+      ]
+    },
+    "google_container_cluster": {
+      "firstSeen": "0.1.3",
+      "total": 328,
+      "changes": [
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "container: made `node_config.guest_accelerator.gpu_sharing_config` and `node_config.guest_accelerator.gpu_driver_installation_config` updatable in place (without recreating the node pool) in `google_container_cluster` and `google_container_node_pool`"
+        },
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "bugfix",
+          "text": "container: fixed an error and subsequent permadiff when removing the `dns_config` block from `google_container_cluster`"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "deprecation",
+          "text": "container: deprecated `addons_config.parallelstore_csi_driver_config` on `google_container_cluster`. Use `addons_config.lustre_csi_driver_config` instead"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "deprecation",
+          "text": "container: deprecated `remove_default_node_pool` on `google_container_cluster` in favor of omitting `initial_node_count` and `node_config` (or setting `initial_node_count = 0`). When this is set to `true` and the default node pool was not created, this will do a noop."
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "container: added support for `SHORT_LIVED` value to `node_pool.upgrade_settings.strategy` in `google_container_cluster` and `upgrade_settings.strategy` in `google_container_node_pool`"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "container: promoted `schedule_upgrade_config` to GA in `google_container_cluster`"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "container: updated `google_container_cluster` to support creating clusters without a default node pool when `initial_node_count` and `node_config` are omitted (or `initial_node_count` is set to `0`). When `remove_default_node_pool = true` and the default node pool was not create…"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "container: updated `initial_node_count` on `google_container_cluster` so it can be removed from config or set to `null` without creating a diff while still respecting `0` when set in config"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "bugfix",
+          "text": "container: fixed a crash when empty configuration blocks such as `node_config {}` are specified on `google_container_cluster` or `google_container_node_pool`, or blocks with zero values are specified like `authenticator_groups_config {}`"
+        },
+        {
+          "version": "8.8.0",
+          "date": "2026-10-21",
+          "kind": "enhancement",
+          "text": "container: added `MICROVM` support to `node_config.sandbox_config.type` in `google_container_cluster` and `google_container_node_pool`"
+        }
+      ]
+    },
+    "google_container_node_pool": {
+      "firstSeen": "0.1.3",
+      "total": 138,
+      "changes": [
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "container: made `node_config.guest_accelerator.gpu_sharing_config` and `node_config.guest_accelerator.gpu_driver_installation_config` updatable in place (without recreating the node pool) in `google_container_cluster` and `google_container_node_pool`"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "container: added support for `SHORT_LIVED` value to `node_pool.upgrade_settings.strategy` in `google_container_cluster` and `upgrade_settings.strategy` in `google_container_node_pool`"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "bugfix",
+          "text": "container: fixed a crash when empty configuration blocks such as `node_config {}` are specified on `google_container_cluster` or `google_container_node_pool`, or blocks with zero values are specified like `authenticator_groups_config {}`"
+        },
+        {
+          "version": "8.8.0",
+          "date": "2026-10-21",
+          "kind": "enhancement",
+          "text": "container: added `MICROVM` support to `node_config.sandbox_config.type` in `google_container_cluster` and `google_container_node_pool`"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "enhancement",
+          "text": "container: added `best_effort_provisioning` field to `google_container_node_pool` resource"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "container: fixed a bug where updating `maintenance_policy` on `google_container_node_pool` was not applied"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "container: reduced likelihood of name collisions when using a long `name_prefix` on `google_container_node_pool` and `google_container_cluster.node_pool`"
+        },
+        {
+          "version": "8.4.0",
+          "date": "2026-09-22",
+          "kind": "bugfix",
+          "text": "container: fixed `google_container_cluster` and `google_container_node_pool` by removing the unsupported `node_config.host_maintenance_policy` field from the GA provider"
+        },
+        {
+          "version": "8.4.0",
+          "date": "2026-09-22",
+          "kind": "bugfix",
+          "text": "container: fixed explicit `STANDARD` `node_config.advanced_machine_features.performance_monitoring_unit` values being omitted when creating `google_container_cluster` and `google_container_node_pool`"
+        },
+        {
+          "version": "8.1.0",
+          "date": "2026-09-01",
+          "kind": "note",
+          "text": "container: migrated `google_container_node_pool` to use direct HTTP rather than a client library"
+        }
+      ]
+    },
+    "google_dataflow_job": {
+      "since": "1.5.0",
+      "firstSeen": "1.5.0",
+      "total": 25,
+      "changes": [
+        {
+          "version": "6.27.0",
+          "date": "2025-03-25",
+          "kind": "bugfix",
+          "text": "dataflow: fixed a permadiff on `template_gcs_path` in `google_dataflow_job` resource"
+        },
+        {
+          "version": "5.3.0",
+          "date": "2023-10-23",
+          "kind": "bugfix",
+          "text": "dataflow: fixed a bug where resource updates returns an error if only `labels` has changes for batch `google_dataflow_job` and `google_dataflow_flex_template_job`"
+        },
+        {
+          "version": "4.83.0",
+          "date": "2023-09-18",
+          "kind": "bugfix",
+          "text": "pipeline: fixed issue where certain `google_dataflow_job` instances would crash the provider"
+        },
+        {
+          "version": "4.66.0",
+          "date": "2023-05-22",
+          "kind": "bugfix",
+          "text": "dataflow: fixed inconsistent final plan when labels are added to `google_dataflow_job`"
+        },
+        {
+          "version": "4.33.0",
+          "date": "2022-08-22",
+          "kind": "enhancement",
+          "text": "dataflow: added ability to import `google_dataflow_job`"
+        },
+        {
+          "version": "4.17.0",
+          "date": "2022-04-11",
+          "kind": "enhancement",
+          "text": "dataflow: added `skip_wait_on_job_termination` attribute to `google_dataflow_job` and `google_dataflow_flex_template_job` resources (issue #10559)"
+        },
+        {
+          "version": "3.61.0",
+          "date": "2021-03-23",
+          "kind": "enhancement",
+          "text": "dataflow: added `enable_streaming_engine` argument to `google_dataflow_job`"
+        },
+        {
+          "version": "3.52.0",
+          "date": "2021-01-11",
+          "kind": "enhancement",
+          "text": "dataflow: Added optional `kms_key_name` field for `google_dataflow_job`"
+        },
+        {
+          "version": "3.40.0",
+          "date": "2020-09-21",
+          "kind": "enhancement",
+          "text": "dataflow : added `transformnameMapping` to `google_dataflow_job`"
+        },
+        {
+          "version": "3.26.0",
+          "date": "2020-06-15",
+          "kind": "bugfix",
+          "text": "dataflow: added retries in `google_dataflow_job` for common retryable API errors when waiting for job to update"
+        }
+      ]
+    },
+    "google_dataproc_cluster": {
+      "since": "1.2.0",
+      "firstSeen": "1.2.0",
+      "total": 54,
+      "changes": [
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "enhancement",
+          "text": "dataproc: added `cluster_config.master_flexible_config`, `cluster_config.worker_flexible_config`, and `cluster_config.secondary_worker_flexible_config` fields to `google_dataproc_cluster` resource"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "bugfix",
+          "text": "dataproc: fixed `google_dataproc_cluster` creation failures when the subnetwork is not ready during cluster provisioning"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "deprecation",
+          "text": "dataproc: deprecated `attached_disk_config.disk_type` on `google_dataproc_cluster` and `google_dataproc_workflow_template`. Use `attached_disk_config.type` instead."
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "enhancement",
+          "text": "dataproc: added `attached_disk_config.type` field to `google_dataproc_cluster` resource"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "dataproc: fixed `confidential_instance_config.enable_confidential_compute` and `resource_manager_tags` state drift on `google_dataproc_cluster`"
+        },
+        {
+          "version": "8.2.0",
+          "date": "2026-09-08",
+          "kind": "bugfix",
+          "text": "dataproc: fixed schema validation error when configuring `disk_config` under `cluster_config.preemptible_worker_config` on `google_dataproc_cluster`"
+        },
+        {
+          "version": "7.44.0",
+          "date": "2026-08-11",
+          "kind": "enhancement",
+          "text": "dataproc: added `attached_disk_config` to `disk_config` to support attached disks in the `google_dataproc_cluster` resource"
+        },
+        {
+          "version": "7.42.0",
+          "date": "2026-07-28",
+          "kind": "enhancement",
+          "text": "dataproc: added `confidential_instance_type` field to `google_dataproc_cluster` resource"
+        },
+        {
+          "version": "7.41.0",
+          "date": "2026-07-17",
+          "kind": "enhancement",
+          "text": "dataproc: added `confidential_instance_type` to `google_dataproc_cluster` resource"
+        },
+        {
+          "version": "7.41.0",
+          "date": "2026-07-17",
+          "kind": "enhancement",
+          "text": "dataproc: added `instance_selection.disk_config` field to `google_dataproc_cluster` resource"
+        }
+      ]
+    },
+    "google_dns_managed_zone": {
+      "firstSeen": "1.19.0",
+      "total": 21,
+      "changes": [
+        {
+          "version": "8.8.0",
+          "date": "2026-10-21",
+          "kind": "enhancement",
+          "text": "dns: added `forwarding_config.outbound_endpoints` field to `google_dns_managed_zone` resource"
+        },
+        {
+          "version": "7.30.0",
+          "date": "2026-04-28",
+          "kind": "enhancement",
+          "text": "dns: added support for IAM conditions to `google_dns_managed_zone` resource"
+        },
+        {
+          "version": "7.12.0",
+          "date": "2025-11-18",
+          "kind": "enhancement",
+          "text": "dns: added `forwarding_config.target_name_servers.ipv6_address` argument to `google_dns_managed_zone` resource"
+        },
+        {
+          "version": "6.41.0",
+          "date": "2024-06-24",
+          "kind": "enhancement",
+          "text": "dns: added `target_name_servers.domain_name` field to `google_dns_managed_zone` resource"
+        },
+        {
+          "version": "6.4.0",
+          "date": "2024-09-23",
+          "kind": "bugfix",
+          "text": "dns: fixed a permadiff on `dnssec_config` field in `google_dns_managed_zone` resource"
+        },
+        {
+          "version": "5.28.0",
+          "date": "2024-05-06",
+          "kind": "bugfix",
+          "text": "dns: fixed bug where the deletion of `google_dns_managed_zone` resources was blocked by any associated SOA-type `google_dns_record_set` resources"
+        },
+        {
+          "version": "4.82.0",
+          "date": "2023-09-11",
+          "kind": "bugfix",
+          "text": "dns: fixed hash function for `network_url` in `google_dns_managed_zone` and `google_dns_policy` resources to make sure that the private DNS zone or DNS policy can be attatched to all of the networks in different projects, even though the network name is the same across of those…"
+        },
+        {
+          "version": "4.79.0",
+          "date": "2023-08-21",
+          "kind": "bugfix",
+          "text": "dns: changed `private_visibility_config.networks` from `required` to requiring at least one of `private_visibility_config.networks` or `private_visibility_config.gke_clusters` in `google_dns_managed_zone` resource"
+        },
+        {
+          "version": "4.44.0",
+          "date": "2022-11-21",
+          "kind": "enhancement",
+          "text": "dns: added `gke_clusters` field to `google_dns_managed_zone` resource"
+        },
+        {
+          "version": "4.44.0",
+          "date": "2022-11-21",
+          "kind": "bugfix",
+          "text": "dns: fixed apply failure when `description` is set to empty string on `google_dns_managed_zone`"
+        }
+      ]
+    },
+    "google_filestore_instance": {
+      "since": "1.19.0",
+      "firstSeen": "1.19.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "filestore: fixed `ExactlyOneOf` validation between `location` and `zone` on `google_filestore_instance`"
+        },
+        {
+          "version": "7.40.0",
+          "date": "2026-07-14",
+          "kind": "bugfix",
+          "text": "filestore: aligned `google_filestore_instance` resource timeouts with the Filestore service instance operations TTLs"
+        },
+        {
+          "version": "7.22.0",
+          "date": "2026-03-03",
+          "kind": "enhancement",
+          "text": "filestore: added `source_backupdr_backup` field to `google_filestore_instance` resource"
+        },
+        {
+          "version": "7.20.0",
+          "date": "2026-02-17",
+          "kind": "enhancement",
+          "text": "filestore: added `replica_action` to `google_filestore_instance` resource"
+        },
+        {
+          "version": "7.13.0",
+          "date": "2025-12-09",
+          "kind": "enhancement",
+          "text": "filestore: added support for updating `directory_services` fields in place in `google_filestore_instance`"
+        },
+        {
+          "version": "7.6.0",
+          "date": "2025-10-07",
+          "kind": "enhancement",
+          "text": "filestore: added `file_shares.nfs_export_options.network` and `networks.psc_config.endpoint_project` fields to `google_filestore_instance` resource"
+        },
+        {
+          "version": "6.38.0",
+          "date": "2025-06-04",
+          "kind": "enhancement",
+          "text": "filestore: added `effective_replication.role` and `effective_replication.replicas.peer_instance` fields to `google_filestore_instance` resource"
+        },
+        {
+          "version": "6.20.0",
+          "date": "2025-02-10",
+          "kind": "enhancement",
+          "text": "filestore: added `initial_replication` field for peer instance configuration and `effective_replication` output for replication configuration output to `google_filestore_instance`"
+        },
+        {
+          "version": "6.18.0",
+          "date": "2025-01-27",
+          "kind": "enhancement",
+          "text": "filestore: added support for `tags` field to `google_filestore_instance` resource"
+        },
+        {
+          "version": "6.12.0",
+          "date": "2024-11-18",
+          "kind": "enhancement",
+          "text": "filestore: added `performance_config` field to `google_filestore_instance`"
+        }
+      ]
+    },
+    "google_firestore_database": {
+      "since": "4.53.0",
+      "firstSeen": "4.53.0",
+      "total": 15,
+      "changes": [
+        {
+          "version": "7.19.0",
+          "date": "2026-02-10",
+          "kind": "enhancement",
+          "text": "firestore: added `firestore_data_access_mode`, `mongodb_compatible_data_acess_mode`, and `realtime_updates_mode` fields to the `google_firestore_database` resource"
+        },
+        {
+          "version": "6.44.0",
+          "date": "2025-07-16",
+          "kind": "enhancement",
+          "text": "firestore: added `tags` field to `google_firestore_database` resource"
+        },
+        {
+          "version": "6.42.0",
+          "date": "2025-07-01",
+          "kind": "enhancement",
+          "text": "firestore: revoked deprecation of `deletion_policy` field in `google_firestore_database` resource"
+        },
+        {
+          "version": "6.36.0",
+          "date": "2025-05-20",
+          "kind": "deprecation",
+          "text": "firestore: deprecated `deletion_policy` field of `google_firestore_database` resource"
+        },
+        {
+          "version": "6.30.0",
+          "date": "2025-04-15",
+          "kind": "enhancement",
+          "text": "firestore: added `database_edition` field to `google_firestore_database` resource"
+        },
+        {
+          "version": "5.42.0",
+          "date": "2024-08-19",
+          "kind": "enhancement",
+          "text": "firestore: added `cmek_config` field to `google_firestore_database` resource"
+        },
+        {
+          "version": "5.8.0",
+          "date": "2023-12-04",
+          "kind": "enhancement",
+          "text": "firestore: added virtual field `deletion_policy` to `google_firestore_database`"
+        },
+        {
+          "version": "5.8.0",
+          "date": "2023-12-04",
+          "kind": "enhancement",
+          "text": "firestore: enabled database deletion upon destroy for `google_firestore_database`"
+        },
+        {
+          "version": "5.8.0",
+          "date": "2023-12-04",
+          "kind": "bugfix",
+          "text": "firestore: fixed an issue where `google_firestore_database` could be deleted when `delete_protection_state` was `DELETE_PROTECTION_ENABLED`"
+        },
+        {
+          "version": "4.84.0",
+          "date": "2023-09-26",
+          "kind": "enhancement",
+          "text": "firestore: added `delete_protection_state` field to `google_firestore_database` resource."
+        }
+      ]
+    },
+    "google_kms_crypto_key": {
+      "firstSeen": "1.14.0",
+      "total": 17,
+      "changes": [
+        {
+          "version": "8.11.0",
+          "date": "2026-11-10",
+          "kind": "bugfix",
+          "text": "kms: fixed Resource Identity import for `google_kms_crypto_key`"
+        },
+        {
+          "version": "6.49.0",
+          "date": "2025-08-19",
+          "kind": "bugfix",
+          "text": "kms: `skip_initial_version_creation` field is no longer immutable in `google_kms_crypto_key`, but is still only settable at-creation"
+        },
+        {
+          "version": "5.23.0",
+          "date": "2024-04-01",
+          "kind": "enhancement",
+          "text": "kms: added `crypto_key_backend` field to `google_kms_crypto_key` resource"
+        },
+        {
+          "version": "5.11.0",
+          "date": "2024-01-08",
+          "kind": "enhancement",
+          "text": "kms: added output-only field `primary` to `google_kms_crypto_key`"
+        },
+        {
+          "version": "4.69.0",
+          "date": "2023-06-12",
+          "kind": "enhancement",
+          "text": "kms: removed validation for `purpose` in `google_kms_crypto_key` to allow newly added values for the field"
+        },
+        {
+          "version": "4.41.0",
+          "date": "2022-10-17",
+          "kind": "bugfix",
+          "text": "kms: fixed apply failure when `google_kms_crypto_key` is removed after its versions were destroyed earlier"
+        },
+        {
+          "version": "4.31.0",
+          "date": "2022-08-01",
+          "kind": "bugfix",
+          "text": "kms: fixed setting of resource id post-import for `google_kms_crypto_key`"
+        },
+        {
+          "version": "4.0.0",
+          "date": "2021-11-02",
+          "kind": "other",
+          "text": "kms: removed `self_link` field from `google_kms_crypto_key` and `google_kms_key_ring`"
+        },
+        {
+          "version": "3.87.0",
+          "date": "2021-10-04",
+          "kind": "enhancement",
+          "text": "kms: added support for `import_only` to `google_kms_crypto_key`"
+        },
+        {
+          "version": "3.83.0",
+          "date": "2021-09-09",
+          "kind": "enhancement",
+          "text": "kms: added support for `destroy_scheduled_duration` to `google_kms_crypto_key`"
+        }
+      ]
+    },
+    "google_logging_project_sink": {
+      "since": "1.0.0",
+      "firstSeen": "1.0.0",
+      "total": 13,
+      "changes": [
+        {
+          "version": "6.7.0",
+          "date": "2024-10-14",
+          "kind": "bugfix",
+          "text": "logging: fixed the whitespace permadiff on `exclusions.filter` field in `google_logging_billing_account_sink`, `google_logging_folder_sink`, `google_logging_organization_sink` and `google_logging_project_sink` resources"
+        },
+        {
+          "version": "5.10.0",
+          "date": "2023-12-18",
+          "kind": "bugfix",
+          "text": "logging: fixed an issue where value change of `unique_writer_identity` on `google_logging_project_sink` does not trigger diff on dependent's usages of `writer_identity`"
+        },
+        {
+          "version": "5.7.0",
+          "date": "2023-11-20",
+          "kind": "enhancement",
+          "text": "logging: made the change to aqcuire and update the `google_logging_project_sink` resource that already exists at the desired location. These logging buckets cannot be removed so deleting this resource will remove the bucket config from your terraform state but will leave the log…"
+        },
+        {
+          "version": "5.3.0",
+          "date": "2023-10-23",
+          "kind": "enhancement",
+          "text": "logging: added `custom_writer_identity` field to `google_logging_project_sink`"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-10-02",
+          "kind": "breaking",
+          "text": "logging: changed the default value of `unique_writer_identity` from `false` to `true` in `google_logging_project_sink`."
+        },
+        {
+          "version": "4.82.0",
+          "date": "2023-09-11",
+          "kind": "enhancement",
+          "text": "logging: added in-place update support for field `unique_writer_identity` in `google_logging_project_sink` resource"
+        },
+        {
+          "version": "4.1.0",
+          "date": "2021-11-15",
+          "kind": "bugfix",
+          "text": "logging: fixed a bug with updating `description` on `google_logging_project_sink`, `google_logging_folder_sink` and `google_logging_organization_sink`"
+        },
+        {
+          "version": "3.52.0",
+          "date": "2021-01-11",
+          "kind": "bugfix",
+          "text": "logging: fixed updating on disabled in `google_logging_project_sink`"
+        },
+        {
+          "version": "3.51.0",
+          "date": "2020-12-14",
+          "kind": "enhancement",
+          "text": "logging: added plan time validation for `unique_writer_identity` on `google_logging_project_sink`"
+        },
+        {
+          "version": "3.44.0",
+          "date": "2020-10-19",
+          "kind": "enhancement",
+          "text": "logging: Added support for exclusions options for `google_logging_project_sink`"
+        }
+      ]
+    },
+    "google_monitoring_alert_policy": {
+      "firstSeen": "2.6.0",
+      "total": 18,
+      "changes": [
+        {
+          "version": "7.13.0",
+          "date": "2025-12-09",
+          "kind": "enhancement",
+          "text": "monitoring: fixes an issue with `google_monitoring_alert_policy` where it ignores the resource project during Import"
+        },
+        {
+          "version": "6.21.0",
+          "date": "2025-02-18",
+          "kind": "enhancement",
+          "text": "monitoring: added `condition_sql` field to `google_monitoring_alert_policy` resource"
+        },
+        {
+          "version": "6.13.0",
+          "date": "2024-12-09",
+          "kind": "enhancement",
+          "text": "monitoring: added `disable_metric_validation` field to `google_monitoring_alert_policy` resource"
+        },
+        {
+          "version": "6.9.0",
+          "date": "2024-10-28",
+          "kind": "enhancement",
+          "text": "monitoring: added `alert_strategy.notification_prompts` field to `google_monitoring_alert_policy`"
+        },
+        {
+          "version": "5.36.0",
+          "date": "2024-07-01",
+          "kind": "enhancement",
+          "text": "monitoring: added `links` field to `google_monitoring_alert_policy` resource"
+        },
+        {
+          "version": "5.10.0",
+          "date": "2023-12-18",
+          "kind": "enhancement",
+          "text": "monitoring: added `severity` field to `google_monitoring_alert_policy` resource"
+        },
+        {
+          "version": "5.5.0",
+          "date": "2023-11-06",
+          "kind": "enhancement",
+          "text": "monitoring: added `subject` field to `google_monitoring_alert_policy` resource"
+        },
+        {
+          "version": "4.76.0",
+          "date": "2023-07-31",
+          "kind": "enhancement",
+          "text": "monitoring: added `condition_prometheus_query_language` field to `google_monitoring_alert_policy` resource"
+        },
+        {
+          "version": "4.66.0",
+          "date": "2023-05-22",
+          "kind": "enhancement",
+          "text": "monitoring: added `forecast_options` field to `google_monitoring_alert_policy` resource"
+        },
+        {
+          "version": "4.66.0",
+          "date": "2023-05-22",
+          "kind": "enhancement",
+          "text": "monitoring: added `notification_channel_strategy` field to `google_monitoring_alert_policy` resource"
+        }
+      ]
+    },
+    "google_project_iam_member": {
+      "since": "0.1.3",
+      "firstSeen": "0.1.3",
+      "total": 2,
+      "changes": [
+        {
+          "version": "3.11.0",
+          "date": "2020-03-02",
+          "kind": "enhancement",
+          "text": "iam: `google_project_iam_member` and `google_project_iam_binding`'s `project` field can be specified with an optional `projects/` prefix"
+        },
+        {
+          "version": "0.1.3",
+          "date": "2017-08-17",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "google_pubsub_topic": {
+      "firstSeen": "1.0.0",
+      "total": 22,
+      "changes": [
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "pubsub: added `message_transforms.compression` field to `google_pubsub_topic` resource"
+        },
+        {
+          "version": "7.37.0",
+          "date": "2026-06-16",
+          "kind": "enhancement",
+          "text": "pubsub: added `first_revision_id` and `last_revision_id` fields to `google_pubsub_topic` resource"
+        },
+        {
+          "version": "7.27.0",
+          "date": "2026-04-07",
+          "kind": "enhancement",
+          "text": "pubsub: added `ai_inference` field to `google_pubsub_topic` and `google_pubsub_subscription` resources"
+        },
+        {
+          "version": "7.11.0",
+          "date": "2025-11-11",
+          "kind": "deprecation",
+          "text": "`pubsublite`: `google_pubsub_lite_topic` will be turned down effective March 18, 2026. Use `google_pubsub_topic` instead."
+        },
+        {
+          "version": "7.5.0",
+          "date": "2025-09-30",
+          "kind": "enhancement",
+          "text": "pubsub: added support for `tags` field to `google_pubsub_topic` and `google_pubsub_subscription` resources"
+        },
+        {
+          "version": "6.39.0",
+          "date": "2025-06-10",
+          "kind": "enhancement",
+          "text": "pubsub: added `message_transform` field to `google_pubsub_topic` resource"
+        },
+        {
+          "version": "6.30.0",
+          "date": "2025-04-15",
+          "kind": "bugfix",
+          "text": "pubsub: fixed perma-diff by changing `allowed_persistence_regions` field to set in `google_pubsub_topic` resource"
+        },
+        {
+          "version": "6.19.0",
+          "date": "2025-02-03",
+          "kind": "enhancement",
+          "text": "pubsub: added `ingestion_data_source_settings.aws_msk` and `ingestion_data_source_settings.confluent_cloud` fields to `google_pubsub_topic` resource"
+        },
+        {
+          "version": "6.18.0",
+          "date": "2025-01-27",
+          "kind": "enhancement",
+          "text": "pubsub: added `enforce_in_transit` fields to `google_pubsub_topic` resource"
+        },
+        {
+          "version": "6.18.0",
+          "date": "2025-01-27",
+          "kind": "enhancement",
+          "text": "pubsub: added `ingestion_data_source_settings.azure_event_hubs` field to `google_pubsub_topic` resource"
+        }
+      ]
+    },
+    "google_redis_instance": {
+      "since": "1.13.0",
+      "firstSeen": "1.13.0",
+      "total": 21,
+      "changes": [
+        {
+          "version": "6.42.0",
+          "date": "2025-07-01",
+          "kind": "enhancement",
+          "text": "redis: added `effective_reserved_ip_range` field to `google_redis_instance` resource"
+        },
+        {
+          "version": "6.31.0",
+          "date": "2025-04-22",
+          "kind": "enhancement",
+          "text": "redis: added `tags` field to `google_redis_instance`"
+        },
+        {
+          "version": "5.35.0",
+          "date": "2024-06-24",
+          "kind": "enhancement",
+          "text": "redis: added `maintenance_version` field to `google_redis_instance` resource"
+        },
+        {
+          "version": "4.74.0",
+          "date": "2023-07-18",
+          "kind": "bugfix",
+          "text": "redis: fixed issue with `google_redis_instance` populating output-only field `maintenance_schedule`."
+        },
+        {
+          "version": "4.58.0",
+          "date": "2023-03-21",
+          "kind": "bugfix",
+          "text": "redis: fixed a bug causing diff detection on `reserved_ip_range` in `google_redis_instance`"
+        },
+        {
+          "version": "4.42.0",
+          "date": "2022-10-31",
+          "kind": "bugfix",
+          "text": "redis: updated `persistence_config.rdb_snapshot_period` to optional in the `google_redis_instance` resource."
+        },
+        {
+          "version": "4.38.0",
+          "date": "2022-09-26",
+          "kind": "enhancement",
+          "text": "redis: Added support `persistence_config` field to `google_redis_instance` resource."
+        },
+        {
+          "version": "4.20.0",
+          "date": "2022-05-02",
+          "kind": "enhancement",
+          "text": "redis: added multi read replica field `read_replicas_mode` and `secondary_ip_range` in `google_redis_instance`"
+        },
+        {
+          "version": "4.16.0",
+          "date": "2022-04-04",
+          "kind": "enhancement",
+          "text": "redis: added read replica field `replicaCount `, `nodes`, `readEndpoint`, `readEndpointPort`, `readReplicasMode` in `google_redis_instance`"
+        },
+        {
+          "version": "4.10.0",
+          "date": "2022-02-07",
+          "kind": "enhancement",
+          "text": "redis: added `maintenance_policy` and `maintenance_schedule` to `google_redis_instance`"
+        }
+      ]
+    },
+    "google_secret_manager_secret": {
+      "since": "3.24.0",
+      "firstSeen": "3.24.0",
+      "total": 16,
+      "changes": [
+        {
+          "version": "8.4.0",
+          "date": "2026-09-22",
+          "kind": "enhancement",
+          "text": "secretmanager: added `secret_type` field to `google_secret_manager_secret` and `google_secret_manager_regional_secret` resources and data sources"
+        },
+        {
+          "version": "6.45.0",
+          "date": "2025-07-22",
+          "kind": "enhancement",
+          "text": "secretmanager: added `tags` field to `google_secret_manager_secret` to allow setting tags for secrets at creation time"
+        },
+        {
+          "version": "6.43.0",
+          "date": "2025-07-08",
+          "kind": "enhancement",
+          "text": "secretmanager: added `deletion_protection` field to `google_secret_manager_secret` resource to optionally make deleting them require an explicit intent"
+        },
+        {
+          "version": "5.27.0",
+          "date": "2024-04-30",
+          "kind": "enhancement",
+          "text": "secretmanager: added `version_destroy_ttl` field to `google_secret_manager_secret` resource"
+        },
+        {
+          "version": "5.3.0",
+          "date": "2023-10-23",
+          "kind": "enhancement",
+          "text": "secretmanager: made `ttl` field mutable in `google_secret_manager_secret`"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-10-02",
+          "kind": "breaking",
+          "text": "secretmanager: removed `automatic` field in `google_secret_manager_secret` resource"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2023-10-02",
+          "kind": "enhancement",
+          "text": "secretmanager: allowed update for `rotation.rotation_period` field in `google_secret_manager_secret` resource"
+        },
+        {
+          "version": "4.83.0",
+          "date": "2023-09-18",
+          "kind": "deprecation",
+          "text": "secretmanager: deprecated `automatic` field on `google_secret_manager_secret`. Use `auto` instead."
+        },
+        {
+          "version": "4.83.0",
+          "date": "2023-09-18",
+          "kind": "enhancement",
+          "text": "secretmanager: added `auto` field to `google_secret_manager_secret` resource"
+        },
+        {
+          "version": "4.82.0",
+          "date": "2023-09-11",
+          "kind": "enhancement",
+          "text": "secretmanager: added in-place update support for field `replication.user_managed.replicas.customer_managed_encryption` in `google_secret_manager_secret` resource"
+        }
+      ]
+    },
+    "google_service_account": {
+      "firstSeen": "1.2.0",
+      "total": 18,
+      "changes": [
+        {
+          "version": "7.33.0",
+          "date": "2026-05-19",
+          "kind": "bugfix",
+          "text": "resourcemanager: added verification polling to `google_service_account` updates to ensure the resource is consistent before succeeding"
+        },
+        {
+          "version": "7.29.0",
+          "date": "2026-04-21",
+          "kind": "note",
+          "text": "provider: List resources are now supported in both google and google-beta providers with the introduction of `google_service_account` list resource - more info can be found here"
+        },
+        {
+          "version": "7.29.0",
+          "date": "2026-04-21",
+          "kind": "enhancement",
+          "text": "resourcemanager: add resource-identity support to `google_service_account` resource"
+        },
+        {
+          "version": "6.46.0",
+          "date": "2025-07-29",
+          "kind": "bugfix",
+          "text": "resourcemanager: updated service account creation to prevent failures due to eventual consistency in `google_service_account` resource"
+        },
+        {
+          "version": "6.45.0",
+          "date": "2025-07-22",
+          "kind": "bugfix",
+          "text": "resourcemanager: updated service account creation to prevent failures due to eventual consistency in `google_service_account` resource"
+        },
+        {
+          "version": "6.13.0",
+          "date": "2024-12-09",
+          "kind": "enhancement",
+          "text": "resourcemanager: made `google_service_account` `email` and `member` fields available during plan"
+        },
+        {
+          "version": "6.7.0",
+          "date": "2024-10-14",
+          "kind": "bugfix",
+          "text": "iam: addressed `google_service_account` creation issues caused by the eventual consistency of the GCP IAM API by ignoring 403 errors returned on polling the service account after creation."
+        },
+        {
+          "version": "5.26.0",
+          "date": "2024-04-22",
+          "kind": "bugfix",
+          "text": "iam: fixed a bug that prevented setting `create_ignore_already_exists` on existing resources in `google_service_account`."
+        },
+        {
+          "version": "5.12.0",
+          "date": "2024-01-16",
+          "kind": "enhancement",
+          "text": "iam: added `create_ignore_already_exists` field to `google_service_account` resource. If `ignore_create_already_exists` is set to true, resource creation would succeed when response error is 409 `ALREADY_EXISTS`."
+        },
+        {
+          "version": "4.83.0",
+          "date": "2023-09-18",
+          "kind": "bugfix",
+          "text": "serviceaccount: added retries for reads after `google_service_account` creation if 403 Forbidden is returned."
+        }
+      ]
+    },
+    "google_spanner_instance": {
+      "since": "0.1.3",
+      "firstSeen": "0.1.3",
+      "total": 22,
+      "changes": [
+        {
+          "version": "7.26.0",
+          "date": "2026-03-31",
+          "kind": "enhancement",
+          "text": "spanner: added autoscaling config for instance partition and missing asymmetric autoscaling override fields to `google_spanner_instance` resource"
+        },
+        {
+          "version": "7.14.0",
+          "date": "2025-12-16",
+          "kind": "enhancement",
+          "text": "spanner: added `autoscaling_config.autoscaling_targets.total_cpu_utilization_percent` field to `google_spanner_instance` resource"
+        },
+        {
+          "version": "6.37.0",
+          "date": "2025-05-27",
+          "kind": "enhancement",
+          "text": "spanner: added field `instance_type` to the `google_spanner_instance` resource"
+        },
+        {
+          "version": "6.28.0",
+          "date": "2025-04-01",
+          "kind": "bugfix",
+          "text": "spanner: fixed issue with applying changes in provider `default_labels` on `google_spanner_instance` resource"
+        },
+        {
+          "version": "6.26.0",
+          "date": "2025-03-18",
+          "kind": "bugfix",
+          "text": "spanner: fixed issue with disabling autoscaling in `google_spanner_instance`"
+        },
+        {
+          "version": "6.12.0",
+          "date": "2024-11-18",
+          "kind": "enhancement",
+          "text": "spanner: added `default_backup_schedule_type` field to `google_spanner_instance`"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2024-11-11",
+          "kind": "enhancement",
+          "text": "spanner: added `default_backup_schedule_type` field to `google_spanner_instance`"
+        },
+        {
+          "version": "6.10.0",
+          "date": "2024-11-04",
+          "kind": "enhancement",
+          "text": "spanner: added `asymmetric_autoscaling_options` field to `google_spanner_instance`"
+        },
+        {
+          "version": "6.4.0",
+          "date": "2024-09-23",
+          "kind": "enhancement",
+          "text": "spanner: added `edition` field to `google_spanner_instance` resource"
+        },
+        {
+          "version": "5.45.0",
+          "date": "2024-11-11",
+          "kind": "enhancement",
+          "text": "spanner: added `default_backup_schedule_type` field to `google_spanner_instance`"
+        }
+      ]
+    },
+    "google_sql_database_instance": {
+      "firstSeen": "0.1.2",
+      "total": 143,
+      "changes": [
+        {
+          "version": "8.11.0",
+          "date": "2026-11-10",
+          "kind": "enhancement",
+          "text": "sql: allowed removing `blue_green_deployment` on `google_sql_database_instance` in the same apply as a `database_version` upgrade"
+        },
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "sql: added `database_center_integration` field to `google_sql_database_instance` resource"
+        },
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "sql: promoted `blue_green_deployment` on `google_sql_database_instance` to GA"
+        },
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "bugfix",
+          "text": "sql: fixed a permanent diff on `google_sql_database_instance` when `settings.ip_configuration.psc_config.psc_auto_connections.consumer_service_project_id` is omitted in configuration"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "sql: fixed `Invalid maintenance window. Day of week is unspecified.` error when creating or updating `google_sql_database_instance` with a `settings.maintenance_window` that sets `update_track` or `hour` without `day`"
+        },
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "sql: fixed permadiff on `settings.deny_maintenance_period.start_date` and `settings.deny_maintenance_period.end_date` in `google_sql_database_instance` when using zero-padded or recurring `MM-DD` dates"
+        },
+        {
+          "version": "8.5.0",
+          "date": "2026-09-29",
+          "kind": "enhancement",
+          "text": "sql: `google_sql_database_instance` now performs an in-place storage shrink when `disk_size` is reduced with `disk_autoresize` disabled, instead of forcing instance recreation"
+        },
+        {
+          "version": "8.5.0",
+          "date": "2026-09-29",
+          "kind": "enhancement",
+          "text": "sql: added `encryption_confidential_mode` to `google_sql_database_instance` resource"
+        },
+        {
+          "version": "7.46.0",
+          "date": "2026-08-25",
+          "kind": "enhancement",
+          "text": "sql: added `replication_lag_max_seconds` to `google_sql_database_instance`"
+        },
+        {
+          "version": "7.44.0",
+          "date": "2026-08-11",
+          "kind": "enhancement",
+          "text": "sql: removed `ForceNew` config from `disk_type` field in `google_sql_database_instance`, allowing it to change in future without requiring the database instance to be destroyed and recreated"
+        }
+      ]
+    },
+    "google_storage_bucket": {
+      "firstSeen": "1.0.0",
+      "total": 81,
+      "changes": [
+        {
+          "version": "8.4.0",
+          "date": "2026-09-22",
+          "kind": "bugfix",
+          "text": "storage: fixed `google_storage_bucket` `force_destroy` failing when parallel object deletes return transient 404/410 `No such object`"
+        },
+        {
+          "version": "7.38.0",
+          "date": "2026-06-23",
+          "kind": "enhancement",
+          "text": "storage: added `lifecycle_rule.condition.size_above_bytes` and `lifecycle_rule.condition.size_below_bytes` fields to `google_storage_bucket` resource"
+        },
+        {
+          "version": "7.37.0",
+          "date": "2026-06-16",
+          "kind": "bugfix",
+          "text": "storage: fixed OOM issue for `google_storage_bucket` `force_destroy` by limiting the number of outstanding tasks to 2000"
+        },
+        {
+          "version": "7.35.0",
+          "date": "2026-06-02",
+          "kind": "bugfix",
+          "text": "storage: fixed missing identity error when updating values in `google_storage_bucket`"
+        },
+        {
+          "version": "7.26.0",
+          "date": "2026-03-31",
+          "kind": "enhancement",
+          "text": "storage: added `google_managed_encryption_enforcement_config`, `customer_managed_encryption_enforcement_config` and `customer_supplied_encryption_enforcement_config` to `google_storage_bucket` resource"
+        },
+        {
+          "version": "7.21.0",
+          "date": "2026-02-24",
+          "kind": "bugfix",
+          "text": "storage: fixed a bug in `google_storage_bucket` where `force_destroy = true` would fail to delete buckets with large number of objects due to missing pagination"
+        },
+        {
+          "version": "7.15.0",
+          "date": "2026-01-06",
+          "kind": "bugfix",
+          "text": "storage: fixed the behavior in `google_storage_bucket` resource when `force_destroy` is set to `true`. Previously, failing to list anywhere caches would prevent destroying objects on the bucket. Now, both objects and caches are processed independently."
+        },
+        {
+          "version": "7.10.0",
+          "date": "2025-11-04",
+          "kind": "bugfix",
+          "text": "storage: fixed a conversion error in `google_storage_bucket` state migration. This bug impacted Pulumi users."
+        },
+        {
+          "version": "7.5.0",
+          "date": "2025-09-30",
+          "kind": "bugfix",
+          "text": "storage: fixed a panic caused by empty `cors` blocks `google_storage_bucket` resource"
+        },
+        {
+          "version": "7.0.1",
+          "date": "2025-08-27",
+          "kind": "bugfix",
+          "text": "storage: fixed a conversion crash in `google_storage_bucket` state migration #24186"
+        }
+      ]
+    },
+    "google_vertex_ai_endpoint": {
+      "since": "4.42.0",
+      "firstSeen": "4.42.0",
+      "total": 6,
+      "changes": [
+        {
+          "version": "8.0.0",
+          "date": "2026-08-26",
+          "kind": "breaking",
+          "text": "mlengine: removed `google_ml_engine_model` resource. Migrate machine learning deployments to `google_vertex_ai_endpoint` or Vertex AI Model Garden resources."
+        },
+        {
+          "version": "7.10.0",
+          "date": "2025-11-04",
+          "kind": "enhancement",
+          "text": "vertexai: added `psc_automation_configs` field to `google_vertex_ai_endpoint` resource"
+        },
+        {
+          "version": "7.0.0",
+          "date": "2025-08-26",
+          "kind": "breaking",
+          "text": "vertexai: removed `enable_secure_private_service_connect` in `google_vertex_ai_endpoint` #23843"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2024-11-11",
+          "kind": "enhancement",
+          "text": "vertexai: added `traffic_split`, `private_service_connect_config`, `predict_request_response_logging_config`, `dedicated_endpoint_enabled`, and `dedicated_endpoint_dns` fields to `google_vertex_ai_endpoint` resource"
+        },
+        {
+          "version": "4.64.0",
+          "date": "2023-05-08",
+          "kind": "enhancement",
+          "text": "vertexai: added `region` field to `google_vertex_ai_endpoint`"
+        },
+        {
+          "version": "4.42.0",
+          "date": "2022-10-31",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "google_workstations_workstation_cluster": {
+      "since": "4.52.0",
+      "firstSeen": "4.52.0",
+      "total": 9,
+      "changes": [
+        {
+          "version": "8.10.0",
+          "date": "2026-11-03",
+          "kind": "enhancement",
+          "text": "workstations: added support for regional endpoints to `google_workstations_workstation`, `google_workstations_workstation_config`, and `google_workstations_workstation_cluster`"
+        },
+        {
+          "version": "8.1.0",
+          "date": "2026-09-01",
+          "kind": "bugfix",
+          "text": "workstations: fixed unconvertible type error when reading `conditions` in `google_workstations_workstation_config` and `google_workstations_workstation_cluster`"
+        },
+        {
+          "version": "7.27.0",
+          "date": "2026-04-07",
+          "kind": "bugfix",
+          "text": "workstations: fixed update of `private_cluster_config.allowed_projects` in `google_workstations_workstation_cluster` resource"
+        },
+        {
+          "version": "7.26.0",
+          "date": "2026-03-31",
+          "kind": "feature",
+          "text": "New resource"
+        },
+        {
+          "version": "6.33.0",
+          "date": "2025-04-29",
+          "kind": "bugfix",
+          "text": "workstations: increased default timeouts on `google_workstations_workstation_cluster` operations to 120m from 60m. Operations could take longer than an hour."
+        },
+        {
+          "version": "6.25.0",
+          "date": "2025-03-11",
+          "kind": "enhancement",
+          "text": "workstations: added `tags` field to `google_workstations_workstation_cluster` resource"
+        },
+        {
+          "version": "5.6.0",
+          "date": "2023-11-13",
+          "kind": "enhancement",
+          "text": "workstations: added `domain_config` field to resource `google_workstations_workstation_cluster` (beta)"
+        },
+        {
+          "version": "4.53.0",
+          "date": "2023-02-13",
+          "kind": "feature",
+          "text": "New resource"
+        },
+        {
+          "version": "4.52.0",
+          "date": "2023-02-06",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    }
+  }
+}

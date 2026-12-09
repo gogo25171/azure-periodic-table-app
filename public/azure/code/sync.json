@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "terraform": {
+    "provider": {
+      "source": "hashicorp/azurerm",
+      "namespace": "hashicorp",
+      "name": "azurerm",
+      "repository": "https://github.com/hashicorp/terraform-provider-azurerm"
+    },
+    "collectedAt": "2026-12-08T23:33:07Z",
+    "version": "5.16.0",
+    "publishedAt": "2026-12-03T17:09:57Z",
+    "ref": "v5.16.0",
+    "commit": "187f8bf14f3854a60d47942ec23f9fd979e011d1",
+    "changelog": {
+      "files": [
+        "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG.md",
+        "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v0.md",
+        "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v1.md",
+        "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v2.md",
+        "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v3.md",
+        "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v4.md"
+      ],
+      "resources": 123
+    },
+    "summary": {
+      "resources": 141,
+      "failed": 1
+    },
+    "resources": {
+      "analysis-services-server": {
+        "type": "azurerm_analysis_services_server",
+        "manual": true
+      },
+      "anomaly-detector-service": {
+        "type": "azurerm_cognitive_account"
+      },
+      "api-management": {
+        "type": "azurerm_api_management"
+      },
+      "app-configuration-store": {
+        "type": "azurerm_app_configuration"
+      },
+      "app-insights": {
+        "type": "azurerm_application_insights"
+      },
+      "app-security-group": {
+        "type": "azurerm_application_security_group"
+      },
+      "app-service": {
+        "type": "azurerm_linux_web_app"
+      },
+      "app-service-environment": {
+        "type": "azurerm_app_service_environment_v3",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "app-service-plan": {
+        "type": "azurerm_service_plan"
+      },
+      "application-gateway": {
+        "type": "azurerm_application_gateway",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "automation-account": {
+        "type": "azurerm_automation_account"
+      },
+      "availability-set": {
+        "type": "azurerm_availability_set"
+      },
+      "bastion": {
+        "type": "azurerm_bastion_host",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "batch-account": {
+        "type": "azurerm_batch_account"
+      },
+      "bot-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "cache-for-redis": {
+        "type": "azurerm_redis_cache",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "cdn-endpoint": {
+        "type": "azurerm_cdn_endpoint",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "cdn-profile": {
+        "type": "azurerm_cdn_profile"
+      },
+      "container-app": {
+        "type": "azurerm_container_app",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "container-app-environment": {
+        "type": "azurerm_container_app_environment"
+      },
+      "container-instance": {
+        "type": "azurerm_container_group",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "container-kubernetes-service": {
+        "type": "azurerm_kubernetes_cluster",
+        "manual": true
+      },
+      "container-registry": {
+        "type": "azurerm_container_registry",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "content-safety-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "cosmos-db-account": {
+        "type": "azurerm_cosmosdb_account",
+        "manual": true
+      },
+      "data-explorer-cluster": {
+        "type": "azurerm_kusto_cluster",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "data-factory": {
+        "type": "azurerm_data_factory"
+      },
+      "data-lake-analytics-account": {
+        "type": "azurerm_data_lake_analytics_account",
+        "pinned": "1.35.0",
+        "changedIn": "1.35.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "data-lake-store": {
+        "type": "azurerm_data_lake_store",
+        "pinned": "2.99.0",
+        "changedIn": "2.99.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "database-migration-project": {
+        "type": "azurerm_database_migration_project"
+      },
+      "database-migration-service": {
+        "type": "azurerm_database_migration_service"
+      },
+      "databricks-workspace": {
+        "type": "azurerm_databricks_workspace"
+      },
+      "digital-twins-instance": {
+        "type": "azurerm_digital_twins_instance"
+      },
+      "disk-encryption-set": {
+        "type": "azurerm_disk_encryption_set"
+      },
+      "dns-zone": {
+        "type": "azurerm_dns_zone",
+        "manual": true
+      },
+      "document-intelligence-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "event-grid": {
+        "type": "azurerm_eventgrid_domain"
+      },
+      "event-grid-subscription": {
+        "type": "azurerm_eventgrid_event_subscription"
+      },
+      "event-grid-topic": {
+        "type": "azurerm_eventgrid_topic"
+      },
+      "event-hub": {
+        "type": "azurerm_eventhub"
+      },
+      "event-hub-namespace": {
+        "type": "azurerm_eventhub_namespace"
+      },
+      "expressroute-circuit": {
+        "type": "azurerm_express_route_circuit"
+      },
+      "expressroute-connection": {
+        "type": "azurerm_virtual_network_gateway_connection",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "face-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "firewall": {
+        "type": "azurerm_firewall",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "firewall-policy": {
+        "type": "azurerm_firewall_policy"
+      },
+      "front-door": {
+        "type": "azurerm_frontdoor",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z",
+        "deprecated": {
+          "text": "This deploys an Azure Front Door (classic) resource which has been deprecated and will receive security updates only. Please migrate your existing Azure Front Door (classic) deployments to the new Azure Front Door (standard/premium) resources. For your convenience, the service team has exposed a `Front Door Classic` to `Front Door Standard/Premium` migration tool to allow you to migrate your exis…"
+        }
+      },
+      "front-door-firewall-policy": {
+        "type": "azurerm_frontdoor_firewall_policy",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z",
+        "deprecated": {
+          "text": "This deploys an Azure Front Door (classic) resource which has been deprecated and will receive security updates only. Please migrate your existing Azure Front Door (classic) deployments to the new Azure Front Door (standard/premium) resources. For your convenience, the service team has exposed a `Front Door Classic` to `Front Door Standard/Premium` migration tool to allow you to migrate your exis…"
+        }
+      },
+      "function-app": {
+        "type": "azurerm_windows_function_app"
+      },
+      "hdinsight-hadoop-cluster": {
+        "type": "azurerm_hdinsight_hadoop_cluster"
+      },
+      "hdinsight-hbase-cluster": {
+        "type": "azurerm_hdinsight_hbase_cluster"
+      },
+      "hdinsight-kafka-cluster": {
+        "type": "azurerm_hdinsight_kafka_cluster"
+      },
+      "hdinsight-spark-cluster": {
+        "type": "azurerm_hdinsight_spark_cluster"
+      },
+      "immersive-reader-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "integration-account": {
+        "type": "azurerm_logic_app_integration_account"
+      },
+      "iot-device-provisioning-services": {
+        "type": "azurerm_iothub_dps",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "iot-hub": {
+        "type": "azurerm_iothub",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "key-vault": {
+        "type": "azurerm_key_vault"
+      },
+      "language-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "load-balancer-external": {
+        "type": "azurerm_lb",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "load-balancer-internal": {
+        "type": "azurerm_lb",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "load-balancer-rule": {
+        "type": "azurerm_lb_rule"
+      },
+      "load-testing-service": {
+        "type": "azurerm_load_test"
+      },
+      "local-network-gateway": {
+        "type": "azurerm_local_network_gateway",
+        "manual": true
+      },
+      "log-analytics-workspace": {
+        "type": "azurerm_log_analytics_workspace"
+      },
+      "logic-apps": {
+        "type": "azurerm_logic_app_workflow"
+      },
+      "machine-learning-workspace": {
+        "type": "azurerm_machine_learning_workspace"
+      },
+      "managed-disk-data": {
+        "type": "azurerm_managed_disk"
+      },
+      "managed-disk-os": {
+        "type": "azurerm_linux_virtual_machine",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "managed-identity": {
+        "type": "azurerm_user_assigned_identity"
+      },
+      "management-group": {
+        "type": "azurerm_management_group"
+      },
+      "maps-account": {
+        "type": "azurerm_maps_account",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "metrics-advisor-service": {
+        "type": "azurerm_cognitive_account"
+      },
+      "monitor-action-group": {
+        "type": "azurerm_monitor_action_group",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "mysql-database": {
+        "type": "azurerm_mysql_flexible_database",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "nat-gateway": {
+        "type": "azurerm_nat_gateway"
+      },
+      "network-interface": {
+        "type": "azurerm_network_interface",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "network-security-group": {
+        "type": "azurerm_network_security_group",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "network-watcher": {
+        "type": "azurerm_network_watcher"
+      },
+      "notification-hubs": {
+        "type": "azurerm_notification_hub"
+      },
+      "notification-hubs-namespace": {
+        "type": "azurerm_notification_hub_namespace"
+      },
+      "nsg-security-rules": {
+        "type": "azurerm_network_security_rule",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "openai-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "personalizer-service": {
+        "type": "azurerm_cognitive_account"
+      },
+      "policy-definition": {
+        "type": "azurerm_policy_definition"
+      },
+      "policy-initiative": {
+        "type": "azurerm_policy_set_definition"
+      },
+      "postgresql-database": {
+        "type": "azurerm_postgresql_flexible_server_database",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "power-bi-embedded": {
+        "type": "azurerm_powerbi_embedded"
+      },
+      "power-bi-workspace": {
+        "type": "azurerm_powerbi_embedded"
+      },
+      "private-dns-zone": {
+        "type": "azurerm_private_dns_zone",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "private-endpoint": {
+        "type": "azurerm_private_endpoint",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "provisioning-services-certificate": {
+        "type": "azurerm_iothub_dps_certificate"
+      },
+      "public-ip-address": {
+        "type": "azurerm_public_ip"
+      },
+      "public-ip-prefix": {
+        "type": "azurerm_public_ip_prefix"
+      },
+      "recovery-services-vault": {
+        "type": "azurerm_recovery_services_vault"
+      },
+      "resource-group": {
+        "type": "azurerm_resource_group"
+      },
+      "route-filter": {
+        "type": "azurerm_route_filter",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "route-table": {
+        "type": "azurerm_route_table",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "search-service": {
+        "type": "azurerm_search_service"
+      },
+      "service-bus-namespace": {
+        "type": "azurerm_servicebus_namespace"
+      },
+      "service-bus-queue": {
+        "type": "azurerm_servicebus_queue"
+      },
+      "service-bus-topic": {
+        "type": "azurerm_servicebus_topic"
+      },
+      "service-fabric-cluster": {
+        "type": "azurerm_service_fabric_cluster",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "service-fabric-managed-cluster": {
+        "type": "azurerm_service_fabric_cluster",
+        "manual": true
+      },
+      "shared-image-gallery": {
+        "type": "azurerm_shared_image_gallery"
+      },
+      "signalr": {
+        "type": "azurerm_signalr_service",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "snapshot": {
+        "type": "azurerm_snapshot"
+      },
+      "speech-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "sql-database": {
+        "type": "azurerm_mssql_database",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "sql-managed-instance": {
+        "type": "azurerm_mssql_managed_instance",
+        "manual": true
+      },
+      "sql-server": {
+        "type": "azurerm_mssql_server",
+        "manual": true
+      },
+      "static-web-app": {
+        "type": "azurerm_static_web_app",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "storage-account": {
+        "type": "azurerm_storage_account"
+      },
+      "stream-analytics": {
+        "type": "azurerm_stream_analytics_job"
+      },
+      "subnet": {
+        "type": "azurerm_subnet",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "subscriptions": {
+        "type": "azurerm_subscription"
+      },
+      "synapse-analytics-spark-pool": {
+        "type": "azurerm_synapse_spark_pool"
+      },
+      "synapse-analytics-sql-dedicated-pool": {
+        "type": "azurerm_synapse_sql_pool"
+      },
+      "synapse-analytics-workspace": {
+        "type": "azurerm_synapse_workspace",
+        "manual": true
+      },
+      "time-series-insights-environment": {
+        "type": "azurerm_iot_time_series_insights_standard_environment",
+        "error": "not-found"
+      },
+      "traffic-manager-profile": {
+        "type": "azurerm_traffic_manager_profile"
+      },
+      "translator-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "user-defined-route": {
+        "type": "azurerm_route"
+      },
+      "video-indexer-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "virtual-desktop-app-group": {
+        "type": "azurerm_virtual_desktop_application_group",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "virtual-desktop-host-pool": {
+        "type": "azurerm_virtual_desktop_host_pool"
+      },
+      "virtual-desktop-workspace": {
+        "type": "azurerm_virtual_desktop_workspace"
+      },
+      "virtual-machine-linux": {
+        "type": "azurerm_linux_virtual_machine"
+      },
+      "virtual-machine-scale-set-linux": {
+        "type": "azurerm_linux_virtual_machine_scale_set",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "virtual-machine-scale-set-windows": {
+        "type": "azurerm_windows_virtual_machine_scale_set",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "virtual-machine-windows": {
+        "type": "azurerm_windows_virtual_machine"
+      },
+      "virtual-network": {
+        "type": "azurerm_virtual_network",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "virtual-network-gateway": {
+        "type": "azurerm_virtual_network_gateway",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "virtual-network-peering": {
+        "type": "azurerm_virtual_network_peering"
+      },
+      "virtual-wan": {
+        "type": "azurerm_virtual_wan"
+      },
+      "vision-service": {
+        "type": "azurerm_cognitive_account",
+        "manual": true
+      },
+      "vpn-gateway": {
+        "type": "azurerm_vpn_gateway"
+      },
+      "vpn-gateway-connection": {
+        "type": "azurerm_vpn_gateway_connection",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "vpn-site": {
+        "type": "azurerm_vpn_site",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "waf-policy-rule-group": {
+        "type": "azurerm_web_application_firewall_policy",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "web-app-firewall-policy": {
+        "type": "azurerm_web_application_firewall_policy",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-08T23:33:07Z"
+      }
+    },
+    "history": [
+      {
+        "collectedAt": "2026-12-08T23:33:07Z",
+        "version": "5.16.0",
+        "commit": "187f8bf14f3854a60d47942ec23f9fd979e011d1",
+        "added": [
+          "data-lake-analytics-account",
+          "data-lake-store"
+        ],
+        "modified": [
+          "app-service-environment",
+          "application-gateway",
+          "bastion",
+          "cache-for-redis",
+          "cdn-endpoint",
+          "container-app",
+          "container-instance",
+          "container-registry",
+          "data-explorer-cluster",
+          "expressroute-connection",
+          "firewall",
+          "front-door",
+          "front-door-firewall-policy",
+          "iot-device-provisioning-services",
+          "iot-hub",
+          "load-balancer-external",
+          "load-balancer-internal",
+          "managed-disk-os",
+          "maps-account",
+          "monitor-action-group",
+          "mysql-database",
+          "network-interface",
+          "network-security-group",
+          "nsg-security-rules",
+          "postgresql-database",
+          "private-dns-zone",
+          "private-endpoint",
+          "route-filter",
+          "route-table",
+          "service-fabric-cluster",
+          "signalr",
+          "sql-database",
+          "static-web-app",
+          "subnet",
+          "virtual-desktop-app-group",
+          "virtual-machine-scale-set-linux",
+          "virtual-machine-scale-set-windows",
+          "virtual-network",
+          "virtual-network-gateway",
+          "vpn-gateway-connection",
+          "vpn-site",
+          "waf-policy-rule-group",
+          "web-app-firewall-policy"
+        ],
+        "removed": [],
+        "failed": [
+          "time-series-insights-environment"
+        ]
+      }
+    ]
+  }
+}

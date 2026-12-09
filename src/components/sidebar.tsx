@@ -22,6 +22,7 @@ import { PrivateEndpointsCard } from './private-endpoints-card';
 import type { PrivateEndpointInfo } from '@/lib/private-endpoint-types';
 import type { SnippetVersions } from '@/lib/snippet-versions';
 import { resourceDetailsPath } from '@/lib/routes';
+import { ResourceCompatibilityBox } from './resource-compatibility';
 import {
   ApiVersionInfoBox,
   TerraformVersionInfoBox,
@@ -316,6 +317,9 @@ ALWAYS return valid markdown.
                   )}
                   {versions.terraform && (
                     <TerraformVersionInfoBox info={versions.terraform} />
+                  )}
+                  {versions.compatibility && (
+                    <ResourceCompatibilityBox info={versions.compatibility} />
                   )}
                   <CodeSnippet codeString={activeElement.terraformCode} language="hcl" />
                 </TabsContent>

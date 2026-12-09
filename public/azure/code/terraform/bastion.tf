@@ -4,7 +4,7 @@ resource "azurerm_bastion_host" "main" {
   resource_group_name = azurerm_resource_group.main.name
 
   ip_configuration {
-    name                 = "bas-${local.naming_suffix}"
+    name                 = "configuration"
     subnet_id            = azurerm_subnet.main.id
     public_ip_address_id = azurerm_public_ip.main.id
   }

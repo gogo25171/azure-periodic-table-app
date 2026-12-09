@@ -16,7 +16,7 @@ resource "aws_autoscaling_group" "bar" {
   }
 
   initial_lifecycle_hook {
-    name                 = "asg-${local.naming_suffix}"
+    name                 = "foobar"
     default_result       = "CONTINUE"
     heartbeat_timeout    = 2000
     lifecycle_transition = "autoscaling:EC2_INSTANCE_LAUNCHING"

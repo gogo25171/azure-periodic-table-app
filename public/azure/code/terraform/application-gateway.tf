@@ -20,7 +20,7 @@ resource "azurerm_application_gateway" "network" {
   }
 
   gateway_ip_configuration {
-    name      = "agw-${local.naming_suffix}"
+    name      = "my-gateway-ip-configuration"
     subnet_id = azurerm_subnet.main.id
   }
 

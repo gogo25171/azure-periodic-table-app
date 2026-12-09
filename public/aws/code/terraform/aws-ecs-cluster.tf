@@ -2,7 +2,7 @@ resource "aws_ecs_cluster" "foo" {
   name = "ecs-${local.naming_suffix}"
 
   setting {
-    name  = "ecs-${local.naming_suffix}"
+    name  = "containerInsights"
     value = "enabled"
   }
 }

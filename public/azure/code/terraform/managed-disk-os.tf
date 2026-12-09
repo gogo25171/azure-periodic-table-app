@@ -1,8 +1,8 @@
 resource "azurerm_linux_virtual_machine" "main" {
-  name                = "vml${local.naming_suffix}"
+  name                = "osdisk-${local.naming_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  size                = "Standard_F2"
+  size                = "Standard_D4_v5"
   admin_username      = "adminuser"
   network_interface_ids = [
     azurerm_network_interface.main.id,
@@ -14,7 +14,6 @@ resource "azurerm_linux_virtual_machine" "main" {
   }
 
   os_disk {
-    name                 = "osdisk-${local.naming_suffix}"
     caching              = "ReadWrite"
     storage_account_type = "Standard_LRS"
   }

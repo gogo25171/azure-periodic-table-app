@@ -9,6 +9,8 @@ import {
 } from '@/lib/snippet-versions';
 import { fetchLatestProviderRelease } from '@/lib/terraform-registry';
 import { getPrivateEndpoints } from '@/lib/private-endpoints';
+import { resourceCompatibility } from '@/lib/provider-sync';
+import { readChangelogFile, readSyncFile } from '@/lib/provider-sync-files';
 
 // Next 15 passes the route params as a promise.
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -35,6 +37,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     },
     bicep: parseBicepApiVersion(code.bicepCode),
     arm: parseArmApiVersion(code.armCode),
+    compatibility: resourceCompatibility(readSyncFile(provider), readChangelogFile(provider), id),
   };
 
   // Resolved here so the DNS snapshot stays on the server.

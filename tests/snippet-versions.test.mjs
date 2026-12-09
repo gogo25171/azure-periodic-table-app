@@ -86,3 +86,10 @@ test('every Bicep and ARM snippet on disk exposes its API version', () => {
     assert.deepEqual(unparsed, [], `${language} snippets without an API version`);
   }
 });
+
+test('parseTerraformUrl keeps a google page named after the full type', () => {
+  const info = parseTerraformUrl(
+    'https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_service_account'
+  );
+  assert.equal(info.resourceType, 'google_service_account');
+});

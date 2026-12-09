@@ -5,7 +5,7 @@ resource "google_filestore_instance" "instance" {
 
   file_shares {
     capacity_gb = 1024
-    name        = "fsi-${local.naming_suffix}"
+    name        = "share1"
   }
 
   networks {

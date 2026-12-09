@@ -10,7 +10,7 @@ resource "ovh_cloud_project_instance" "instance" {
   }
   name = "instance-${local.naming_suffix}"
   ssh_key {
-    name = "instance-${local.naming_suffix}"
+    name = "sshname"
   }
   network {
     public = true

@@ -2,7 +2,7 @@ resource "aws_ecs_task_definition" "service" {
   family = "service"
   container_definitions = jsonencode([
     {
-      name      = "ecstask-${local.naming_suffix}"
+      name      = "first"
       image     = "service-first"
       cpu       = 10
       memory    = 512
@@ -15,7 +15,7 @@ resource "aws_ecs_task_definition" "service" {
       ]
     },
     {
-      name      = "ecstask-${local.naming_suffix}"
+      name      = "second"
       image     = "service-second"
       cpu       = 10
       memory    = 256
@@ -30,7 +30,7 @@ resource "aws_ecs_task_definition" "service" {
   ])
 
   volume {
-    name      = "ecstask-${local.naming_suffix}"
+    name      = "service-storage"
     host_path = "/ecs/service-storage"
   }
 

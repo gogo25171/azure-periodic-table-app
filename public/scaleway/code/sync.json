@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "terraform": {
+    "provider": {
+      "source": "scaleway/scaleway",
+      "namespace": "scaleway",
+      "name": "scaleway",
+      "repository": "https://github.com/scaleway/terraform-provider-scaleway"
+    },
+    "collectedAt": "2026-12-08T23:31:45Z",
+    "version": "2.94.1",
+    "publishedAt": "2026-11-30T13:20:07Z",
+    "ref": "v2.94.1",
+    "commit": "af430113b94447c539bbf15b553271685988fa59",
+    "changelog": null,
+    "summary": {
+      "resources": 25,
+      "failed": 1
+    },
+    "resources": {
+      "scaleway-apple-silicon": {
+        "type": "scaleway_apple_silicon_server"
+      },
+      "scaleway-block-volume": {
+        "type": "scaleway_block_volume"
+      },
+      "scaleway-cockpit": {
+        "type": "scaleway_cockpit",
+        "error": "not-found"
+      },
+      "scaleway-container-registry": {
+        "type": "scaleway_registry_namespace"
+      },
+      "scaleway-domain-record": {
+        "type": "scaleway_domain_record"
+      },
+      "scaleway-elastic-metal": {
+        "type": "scaleway_baremetal_server"
+      },
+      "scaleway-iam-application": {
+        "type": "scaleway_iam_application"
+      },
+      "scaleway-iam-policy": {
+        "type": "scaleway_iam_policy"
+      },
+      "scaleway-instance": {
+        "type": "scaleway_instance_server"
+      },
+      "scaleway-iot-hub": {
+        "type": "scaleway_iot_hub"
+      },
+      "scaleway-kubernetes-kapsule": {
+        "type": "scaleway_k8s_cluster"
+      },
+      "scaleway-kubernetes-pool": {
+        "type": "scaleway_k8s_pool"
+      },
+      "scaleway-load-balancer": {
+        "type": "scaleway_lb"
+      },
+      "scaleway-managed-database": {
+        "type": "scaleway_rdb_instance"
+      },
+      "scaleway-messaging-queue": {
+        "type": "scaleway_mnq_sqs"
+      },
+      "scaleway-object-storage": {
+        "type": "scaleway_object_bucket"
+      },
+      "scaleway-private-network": {
+        "type": "scaleway_vpc_private_network"
+      },
+      "scaleway-public-gateway": {
+        "type": "scaleway_vpc_public_gateway"
+      },
+      "scaleway-redis-cluster": {
+        "type": "scaleway_redis_cluster"
+      },
+      "scaleway-secret": {
+        "type": "scaleway_secret"
+      },
+      "scaleway-security-group": {
+        "type": "scaleway_instance_security_group",
+        "changedIn": "2.94.1",
+        "changedAt": "2026-12-08T23:31:45Z"
+      },
+      "scaleway-serverless-container": {
+        "type": "scaleway_container"
+      },
+      "scaleway-serverless-function": {
+        "type": "scaleway_function"
+      },
+      "scaleway-serverless-job": {
+        "type": "scaleway_job_definition"
+      },
+      "scaleway-serverless-sql-database": {
+        "type": "scaleway_sdb_sql_database"
+      }
+    },
+    "history": [
+      {
+        "collectedAt": "2026-12-08T23:31:45Z",
+        "version": "2.94.1",
+        "commit": "af430113b94447c539bbf15b553271685988fa59",
+        "added": [],
+        "modified": [
+          "scaleway-security-group"
+        ],
+        "removed": [],
+        "failed": [
+          "scaleway-cockpit"
+        ]
+      }
+    ]
+  }
+}
