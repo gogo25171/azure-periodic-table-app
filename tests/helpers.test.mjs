@@ -91,11 +91,13 @@ test('registry errors, odd bodies and network failures resolve to undefined', as
 // --- Build-time flags ---------------------------------------------------------
 
 test('the MCP server is off unless NEXT_PUBLIC_ENABLE_MCP is a true value', () => {
-  const file = lib('mcp-config.ts');
-  assert.equal(loadWithEnv(file, { NEXT_PUBLIC_ENABLE_MCP: '' }).mcpConfig.enabled, false);
-  assert.equal(loadWithEnv(file, { NEXT_PUBLIC_ENABLE_MCP: 'maybe' }).mcpConfig.enabled, false);
-  assert.equal(loadWithEnv(file, { NEXT_PUBLIC_ENABLE_MCP: 'true' }).mcpConfig.enabled, true);
-  assert.equal(loadWithEnv(file, { NEXT_PUBLIC_ENABLE_MCP: ' ON ' }).mcpConfig.enabled, true);
+  // The build-time flag is now the fallback of the MCP_ENABLED runtime setting.
+  const { settingsDefaults } = loadTsModule(path.join(ROOT, 'src', 'server', 'settings.ts'));
+  const enabled = (value) => settingsDefaults({ NEXT_PUBLIC_ENABLE_MCP: value }).mcp.enabled;
+  assert.equal(enabled(''), false);
+  assert.equal(enabled('maybe'), false);
+  assert.equal(enabled('true'), true);
+  assert.equal(enabled(' ON '), true);
 });
 
 test('Umami needs both its script URL and its website id', () => {

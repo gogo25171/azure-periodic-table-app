@@ -84,7 +84,8 @@ added, modified, removed or could not refresh.
 ## Scheduled tasks
 
 Each cron workflow (`run-code-collector.yml` on Sundays at 00:00 UTC,
-`dependency-check.yml` on Mondays at 06:00 UTC) is listed with its schedule and
+`detect-new-resources.yml` on Mondays at 05:00 UTC, `dependency-check.yml` on
+Mondays at 06:00 UTC) is listed with its schedule and
 next run. With a GitHub token on the server, the latest runs (status and link)
 and the pull requests opened by the snippet workflow are listed too:
 

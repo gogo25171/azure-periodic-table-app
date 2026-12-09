@@ -155,6 +155,20 @@ class TransformSnippetTest(unittest.TestCase):
     def test_returns_none_without_a_matching_block(self):
         self.assertIsNone(terraform_collector.transform_snippet(self.PAGE, 'x-', 'google_storage_bucket'))
 
+    def test_data_sources_keep_their_own_name(self):
+        # Only the resource blocks receive the naming prefix, the location and
+        # the tags: a data source looks up something that already exists.
+        page = (
+            '```hcl\ndata "demo_zone" "example" {\n  name = "contoso.com"\n}\n\n'
+            'data "demo_me" "me" {}\n\n'
+            'resource "demo_record" "example" {\n  name    = "www"\n'
+            '  zone_id = data.demo_zone.example.id\n}\n```\n'
+        )
+        snippet = terraform_collector.transform_snippet(page, 'rec-', 'demo_record')
+        self.assertIn('name = "contoso.com"', snippet)
+        self.assertIn('name    = "rec-${local.naming_suffix}"'.replace('    ', ' '), snippet.replace('    ', ' '))
+        self.assertNotIn('"www"', snippet)
+
 
 class SubstituteValuesTest(unittest.TestCase):
     SUBSTITUTIONS = {'name': '"db-${local.naming_suffix}"', 'location': 'var.location', 'tags': 'var.tags'}

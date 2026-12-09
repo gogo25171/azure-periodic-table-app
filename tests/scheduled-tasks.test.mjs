@@ -122,6 +122,7 @@ test('scheduledTaskReports only computes the next runs without a token', async (
     reports.map((report) => [report.file, report.nextRun, report.runs]),
     [
       ['run-code-collector.yml', '2026-12-13T00:00:00.000Z', undefined],
+      ['detect-new-resources.yml', '2026-12-14T05:00:00.000Z', undefined],
       ['dependency-check.yml', '2026-12-14T06:00:00.000Z', undefined],
     ]
   );
@@ -149,10 +150,13 @@ test('scheduledTaskReports reads the runs and pull requests with a token', async
     });
   });
 
-  const [collector, dependencies] = await scheduledTaskReports('o/r', 'secret');
+  const [collector, detection, dependencies] = await scheduledTaskReports('o/r', 'secret');
   assert.deepEqual(collector.runs.map((run) => run.conclusion), ['failure']);
   assert.deepEqual(collector.pullRequests.map((pull) => pull.number), [3]);
   assert.ok(urls.some((url) => url.includes('/repos/o/r/pulls?state=all&per_page=5&head=o:automated-code-snippet-update')));
+  // A workflow without a pull request branch never asks for pull requests.
+  assert.deepEqual(detection.runs.map((run) => run.id), [9]);
+  assert.equal(detection.pullRequests, undefined);
   // A workflow GitHub refused is reported without runs rather than failing.
   assert.equal(dependencies.runs, undefined);
   assert.equal(dependencies.pullRequests, undefined);
@@ -163,7 +167,7 @@ test('scheduledTaskReports survives an unreachable GitHub', async (t) => {
     throw new TypeError('fetch failed');
   });
   const reports = await scheduledTaskReports('o/r', 'secret', new Date('2026-12-08T10:30:00Z'));
-  assert.equal(reports.length, 2);
+  assert.equal(reports.length, SCHEDULED_WORKFLOWS.length);
   assert.ok(reports.every((report) => report.runs === undefined && report.nextRun));
 });
 

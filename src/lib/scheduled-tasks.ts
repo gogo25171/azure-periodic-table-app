@@ -30,6 +30,11 @@ export const SCHEDULED_WORKFLOWS: ScheduledWorkflow[] = [
     recordsSync: true,
   },
   {
+    file: 'detect-new-resources.yml',
+    name: 'Detect new resources',
+    cron: '0 5 * * 1',
+  },
+  {
     file: 'dependency-check.yml',
     name: 'Dependency check',
     cron: '0 6 * * 1',
