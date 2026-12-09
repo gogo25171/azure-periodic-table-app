@@ -17,6 +17,7 @@ import { Icons } from '@/components/ui/icons';
 import { useTranslation } from '@/i18n/LanguageContext';
 import { logger } from '@/lib/logger';
 import type { AuditReport, Severity } from '@/lib/data-audit';
+import AccessPanel from './access-panel';
 
 const SEVERITY_STYLES: Record<Severity, string> = {
   error: 'bg-red-500 hover:bg-red-500',
@@ -307,6 +308,8 @@ export default function AdminDashboard() {
                 )}
               </CardContent>
             </Card>
+
+            <AccessPanel password={password} />
           </>
         )}
       </div>
