@@ -1,0 +1,6 @@
+{
+  "services": [
+    { "name": "services/6F81-5844-456A", "serviceId": "6F81-5844-456A", "displayName": "Compute Engine" },
+    { "name": "services/CCD8-9BF1-090E", "serviceId": "CCD8-9BF1-090E", "displayName": "Kubernetes Engine" }
+  ]
+}

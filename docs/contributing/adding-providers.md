@@ -1,8 +1,8 @@
 # Adding new providers
 
-A provider has to be declared in **ten** places. Missing one produces a silent
+A provider has to be declared in **twelve** places. Missing one produces a silent
 partial failure: a blank icon, an untranslated label, or a resource route that
-renders `null`. The scaffolding script writes all ten for you.
+renders `null`. The scaffolding script writes all twelve for you.
 
 ## The scripted way
 
@@ -43,6 +43,8 @@ repository untouched.
 | 8 | `src/lib/data-audit.ts` | Dataset, id prefix, keywords and Terraform namespace. |
 | 9 | `scripts/add-resource.mjs`, `scripts/lib/detect-resources.mjs` | Adds the provider to the guided prompts and to `yarn detect:resources`. |
 | 10 | `python/terraform-collector.py` | Adds the provider to the snippet collector, which writes its snippets, `sync.json` and `changelog.json`. |
+| 11 | `src/lib/price-mappings/<id>.ts` | Empty price mapping table and region picker. |
+| 12 | `src/lib/price-catalog.ts` | `PRICE_SOURCES`, `PRICE_QUERIES` and `FREE_RESOURCES` entries (the price card links to the pricing page). |
 
 ## After the script
 
@@ -69,10 +71,13 @@ repository untouched.
    (the default provider the admin dashboard compares) is derived from the
    Terraform namespace of step 8.
    See [Provider versions and changelogs](../features/provider-versions.md).
+7. **Live prices** (optional): map resources to the provider's official
+   pricing API and write its price source, see
+   [Adding prices](adding-prices.md).
 
 ## Doing it by hand
 
-The same ten edits can be made manually — read
+The same twelve edits can be made manually — read
 `scripts/add-provider.mjs`, which lists each anchor and the code it inserts.
 Two details matter:
 

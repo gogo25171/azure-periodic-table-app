@@ -126,7 +126,7 @@ misclassified resource costs more than a missing one.
 | `resource`, `entity` | Namespace and entity, displayed as `resource/entity`. |
 | `scope` | `project`, `region`, `global`, `tenant`... |
 | `bicepCode`, `armCode` | Azure only; the extra tabs are hidden elsewhere. |
-| `pricingReferenceUrl` | Pricing page. |
+| `pricingReferenceUrl` | Pricing page, also shown by the price card when there is no live price. |
 | `portalUrl` | Console or manager page. |
 | `lifecycle` | Retirement, preview or legacy notice, shown under the title. A value that starts with `Retired` or `Discontinued` turns it red, adds a warning above the snippets and removes the Private Endpoints card (as does `Legacy cluster type`). |
 | `namingSource`, `namingKey` | Where the naming prefix comes from (the Azure Verified Modules naming utility and its key, the Cloud Adoption Framework, or `Directory abbreviation` when the catalog chose it), shown in the Naming card with a link to the source. |
@@ -143,6 +143,10 @@ misclassified resource costs more than a missing one.
 yarn validate:data --provider scaleway
 yarn dev     # then pick the provider and click the cell
 ```
+
+To show live list prices in the sheet, add a price mapping for the new id (or
+mark it free): see [Adding prices](adding-prices.md). Without one, the audit
+lists the resource as a `no-price-mapping` notice.
 
 `yarn validate:data` catches duplicated ids, an id missing its prefix, a
 `terraformUrl` pointing at another vendor, a missing icon file and the empty

@@ -12,6 +12,7 @@ import { prefix } from '@/prefix';
 import { usePublicSettings } from '@/lib/use-public-settings';
 import useMobile from '@/custom-hooks/use-mobile';
 import CodeSnippet from './code-snippet';
+import PriceSection from './price-section';
 import { CopyBox } from './ui/copy-box';
 import { Icons } from './ui/icons';
 import { ChatBox } from './chatbox';
@@ -235,6 +236,14 @@ ALWAYS return valid markdown.
             </CardContent>
           </Card>
         </div>
+
+        {/* Pricing Card (self-contained; keyed by provider so the region resets) */}
+        <PriceSection
+          key={provider}
+          resourceId={activeElement.id}
+          provider={provider}
+          pricingUrl={activeElement.pricingReferenceUrl}
+        />
 
         {/* Chat Card */}
         {chat.enabled && (

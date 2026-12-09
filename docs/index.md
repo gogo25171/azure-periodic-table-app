@@ -24,6 +24,9 @@ The project started as the **Azure** periodic table and now ships five datasets:
   selected dataset.
 - **Read a resource sheet**: naming rules, scope, Terraform snippet (plus Bicep
   and ARM templates for Azure), private endpoint details for Azure.
+- **Compare list prices** in the sheet: live public prices by SKU, region and
+  unit, read from each provider's official pricing API
+  ([Pricing](features/pricing.md)).
 - **See the whole table at once**: it shrinks to fit the window, and the
   [theme](features/display.md) can be light, dark or follow the system.
 - **Export the table or the mindmap** as a PNG image.

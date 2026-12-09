@@ -303,6 +303,62 @@ patch('python/terraform-collector.py', [
   ],
 ]);
 
+// 11. Price mapping file ---------------------------------------------------
+// No live price source yet: the price card links to the pricing page until
+// src/lib/price-sources/<id>.ts exists (docs/contributing/adding-prices.md).
+const upper = config.id.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+create(
+  `src/lib/price-mappings/${config.id}.ts`,
+  `/* src/lib/price-mappings/${config.id}.ts
+ *
+ * ${config.name} resources → official pricing API. Empty until a price source
+ * exists in src/lib/price-sources/${config.id}.ts: see
+ * docs/contributing/adding-prices.md. Meanwhile the price card of every
+ * ${config.name} resource links to the pricing page.
+ */
+
+export const ${upper}_PRICE_QUERIES: Record<string, never> = {};
+
+export const ${upper}_REGIONS: Record<string, string> = { all: 'All regions' };
+
+export const DEFAULT_${upper}_REGION = 'all';
+`
+);
+
+// 12. Price catalogue ------------------------------------------------------
+patch('src/lib/price-catalog.ts', [
+  [
+    "import { AZURE_PRICE_QUERIES, AZURE_REGIONS, DEFAULT_AZURE_REGION } from '@/lib/price-mappings/azure';",
+    `import {
+  ${upper}_PRICE_QUERIES,
+  ${upper}_REGIONS,
+  DEFAULT_${upper}_REGION,
+} from '@/lib/price-mappings/${config.id}';
+import { AZURE_PRICE_QUERIES, AZURE_REGIONS, DEFAULT_AZURE_REGION } from '@/lib/price-mappings/azure';`,
+  ],
+  [
+    'export const PRICE_SOURCES: Record<string, PriceSource> = {',
+    `export const PRICE_SOURCES: Record<string, PriceSource> = {
+  ${config.id}: {
+    name: '${config.name} pricing page',
+    regions: ${upper}_REGIONS,
+    defaultRegion: DEFAULT_${upper}_REGION,
+    currencies: ['USD'],
+    calculatorUrl: '${config.pricing}',
+  },`,
+  ],
+  [
+    'export const PRICE_QUERIES: Record<string, Record<string, unknown>> = {',
+    `export const PRICE_QUERIES: Record<string, Record<string, unknown>> = {
+  ${config.id}: ${upper}_PRICE_QUERIES,`,
+  ],
+  [
+    'export const FREE_RESOURCES: Record<string, string[]> = {',
+    `export const FREE_RESOURCES: Record<string, string[]> = {
+  ${config.id}: [],`,
+  ],
+]);
+
 if (flag('dry-run')) {
   console.log('\nDry run: the following files would be written\n');
   for (const edit of edits) {
@@ -325,4 +381,6 @@ Provider "${config.name}" scaffolded. Remaining manual steps:
   4. Document the provider in docs/ and run: yarn validate:data
   5. Collect its snippets, sync.json and changelog.json (or wait for the
      weekly workflow): cd python && python3 terraform-collector.py ${config.id}
+  6. Live prices: map resources in src/lib/price-mappings/${config.id}.ts and
+     add a source (docs/contributing/adding-prices.md).
 `);

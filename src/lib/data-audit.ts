@@ -13,6 +13,7 @@ import {
   getPrivateEndpoints,
 } from '@/lib/private-endpoints';
 import { versionGap, type SyncFile } from '@/lib/provider-sync';
+import { PRICE_MAPPED_IDS } from '@/lib/price-catalog';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -193,6 +194,23 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
       push('error', 'empty-dataset', null, 'This provider has no resource.');
     }
 
+    // Providers with a live price source map their resources to it: a mapping
+    // whose id is gone is never used, and an unmapped resource only shows a link.
+    const mappedIds = PRICE_MAPPED_IDS[provider];
+    const priceMapped = mappedIds ? new Set(mappedIds) : null;
+    if (mappedIds) {
+      const ids = new Set(items.map((item) => item.id));
+      for (const id of mappedIds.filter((mapped) => !ids.has(mapped))) {
+        findings.push({
+          severity: 'error',
+          rule: 'orphan-price-mapping',
+          provider,
+          resourceId: id,
+          message: `The price mapping "${id}" in src/lib/price-mappings/ (or FREE_RESOURCES in src/lib/price-catalog.ts) matches no resource id.`,
+        });
+      }
+    }
+
     for (const item of items) {
       idOwners.set(item.id, [...(idOwners.get(item.id) ?? []), provider]);
       slugs.set(item.slug, [...(slugs.get(item.slug) ?? []), item.id]);
@@ -341,6 +359,15 @@ export function auditProviders(options: AuditOptions = {}): AuditReport {
 
       if (!item.portalUrl) {
         push('info', 'missing-portal', item, 'No portal/console URL.');
+      }
+
+      if (priceMapped && !priceMapped.has(item.id)) {
+        push(
+          'info',
+          'no-price-mapping',
+          item,
+          'No price mapping in src/lib/price-mappings/: the sheet only links to the pricing page.'
+        );
       }
     }
 

@@ -76,6 +76,7 @@ plugins:
             Table display and theme: Affichage et thème
             Resource pages: Fiches ressource
             Languages: Langues
+            Pricing: Prix
             Admin dashboard: Interface admin
             MCP server: Serveur MCP
             REST API: API REST
@@ -91,6 +92,7 @@ plugins:
             Adding new providers: Ajouter un fournisseur
             Adding new resources: Ajouter une ressource
             Extending the API and the admin: Étendre l'API et l'admin
+            Adding prices: Ajouter des prix
             Tooling and CI: Outillage et CI
             Extending the app: Étendre l'application
             Reference: Référence
@@ -160,6 +162,7 @@ nav:
       - Table display and theme: features/display.md
       - Resource pages: features/resource-pages.md
       - Languages: features/languages.md
+      - Pricing: features/pricing.md
       - Admin dashboard: features/admin.md
       - MCP server: features/mcp.md
       - REST API: features/rest-api.md
@@ -175,6 +178,7 @@ nav:
       - Adding new providers: contributing/adding-providers.md
       - Adding new resources: contributing/adding-resources.md
       - Extending the API and the admin: contributing/api-extensions.md
+      - Adding prices: contributing/adding-prices.md
       - Tooling and CI: contributing/tooling.md
       - Extending the app: contributing/extending.md
       - Update checklist: contributing/maintenance.md

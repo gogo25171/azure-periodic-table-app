@@ -51,6 +51,7 @@ see [Access, tokens and runtime settings](access-control.md).
 | `url-scheme` | warning | A URL is not served over https. |
 | `foreign-content` | warning | The name or description mentions another cloud provider. |
 | `icon-not-found` | warning | The declared icon file does not exist under `public/`. |
+| `orphan-price-mapping` | error | A price mapping in `src/lib/price-mappings/` (or a `FREE_RESOURCES` entry) names no resource id: it is never used. |
 | `orphan-snippet` | warning | A file of `public/<provider>/code/{terraform,bicep,arm}/` matches no id (or has the wrong extension): the resource was renamed or deleted, and the file is never read. File names are case sensitive on Linux. |
 | `superseded-dns-configuration` | warning | An Azure resource carries a `dnsConfiguration` that is ignored, because the Microsoft private endpoint DNS snapshot covers its type: remove the field. |
 | `stale-private-endpoint-mapping` | warning | An id of `RELATED_TARGETS` or `GUIDANCE` in `src/lib/private-endpoints.ts` matches no Azure resource: the resource was renamed or deleted. |
@@ -60,6 +61,7 @@ see [Access, tokens and runtime settings](access-control.md).
 | `missing-icon` | notice | No icon declared: the cell uses the default icon. |
 | `missing-terraform-code` | notice | No Terraform snippet. |
 | `missing-pricing`, `missing-portal` | notice | No pricing or console URL. |
+| `no-price-mapping` | notice | No price mapping and not marked free: the price card only links to the pricing page (see [Adding prices](../contributing/adding-prices.md)). |
 | `slug-format` | notice | The naming prefix does not end with a hyphen. |
 
 ## Synchronisation

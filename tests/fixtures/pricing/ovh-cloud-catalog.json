@@ -1,0 +1,41 @@
+{
+  "locale": { "currencyCode": "EUR", "subsidiary": "FR" },
+  "plans": [],
+  "addons": [
+    {
+      "planCode": "d2-2.consumption",
+      "invoiceName": "d2-2",
+      "pricings": [{ "capacities": ["consumption"], "description": "hourly prices", "interval": 1, "intervalUnit": "hour", "price": 990000 }]
+    },
+    {
+      "planCode": "d2-2.monthly.postpaid",
+      "invoiceName": "d2-2",
+      "pricings": [{ "capacities": ["consumption"], "description": "monthly prices", "interval": 1, "intervalUnit": "month", "price": 571000000 }]
+    },
+    {
+      "planCode": "b3-8.consumption.3AZ",
+      "invoiceName": "b3-8",
+      "pricings": [{ "capacities": ["consumption"], "description": "hourly prices", "interval": 1, "intervalUnit": "hour", "price": 5120000 }]
+    },
+    {
+      "planCode": "t1-45.consumption",
+      "invoiceName": "t1-45",
+      "pricings": [{ "capacities": ["consumption"], "description": "hourly prices", "interval": 1, "intervalUnit": "hour", "price": 77000000 }]
+    },
+    {
+      "planCode": "storage-standard-3AZ.consumption",
+      "invoiceName": "storage-standard",
+      "pricings": [{ "capacities": ["consumption"], "description": "hourly prices", "interval": 0, "intervalUnit": "none", "price": 1917 }]
+    },
+    {
+      "planCode": "mks.standard.hour.consumption",
+      "invoiceName": "Managed Kubernetes Service - Standard (#REGION#)",
+      "pricings": [{ "capacities": ["consumption"], "description": "price for one hour", "interval": 0, "intervalUnit": "none", "price": 9000000 }]
+    },
+    {
+      "planCode": "certification.hds.2018",
+      "invoiceName": "HDS certified service",
+      "pricings": [{ "capacities": ["installation"], "description": "rental for 1 month", "interval": 0, "intervalUnit": "none", "price": 0 }]
+    }
+  ]
+}

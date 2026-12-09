@@ -306,6 +306,39 @@ const en = {
   'admin.schedules.noRun': 'GitHub returned no run.',
   'admin.schedules.recordsSync': 'What its runs changed is listed under Synchronisation.',
 
+  'pricing.title': 'Pricing',
+  'pricing.description':
+    'Pay-as-you-go list prices, read from the official pricing API of the provider.',
+  'pricing.region': 'Region',
+  'pricing.currency': 'Currency',
+  'pricing.loading': 'Loading the prices...',
+  'pricing.startingAt': 'From {amount} / month',
+  'pricing.startingAtDetail': 'Cheapest base price: {product}, {price} per {unit}.',
+  'pricing.estimate': 'Estimate',
+  'pricing.estimateHint':
+    'Estimated from the hourly price over {hours} hours a month, before usage-based charges (storage, traffic, requests).',
+  'pricing.product': 'Product / SKU',
+  'pricing.meter': 'Meter',
+  'pricing.unit': 'Unit',
+  'pricing.price': 'Price',
+  'pricing.tierFrom': 'from {units} units',
+  'pricing.showAll': 'Show all {count} prices',
+  'pricing.showLess': 'Show fewer prices',
+  'pricing.truncated':
+    'Only the first {shown} of {total} prices are listed: the calculator has the others.',
+  'pricing.noPrices': 'No price is published for this resource in this region.',
+  'pricing.unavailable': 'The live prices are unavailable right now.',
+  'pricing.notConfigured': 'Live prices for this resource are not enabled on this site.',
+  'pricing.notMapped': 'No live price is mapped for this resource yet: see the pricing page.',
+  'pricing.free':
+    'The resource itself is not billed: you pay for what runs in it or goes through it (instances, traffic, logs...).',
+  'pricing.freeBadge': 'Free',
+  'pricing.onlyCurrency': 'The provider publishes its prices in this currency only.',
+  'pricing.pricingPage': 'Pricing page',
+  'pricing.disclaimer':
+    'Public list prices, excluding discounts and taxes. Source: {source}, read on {date}.',
+  'pricing.calculator': 'Pricing calculator',
+
   [`category.${Categories.GENERAL}`]: 'General',
   [`category.${Categories.NETWORKING}`]: 'Networking',
   [`category.${Categories.COMPUTEANDWEB}`]: 'Compute & Web',
@@ -642,6 +675,40 @@ const fr: Dictionary = {
     'Définir GITHUB_TOKEN côté serveur pour lister les runs et les pull requests depuis GitHub.',
   'admin.schedules.noRun': 'GitHub n’a renvoyé aucun run.',
   'admin.schedules.recordsSync': 'Ce que ses runs ont changé est listé dans Synchronisation.',
+
+  'pricing.title': 'Prix',
+  'pricing.description':
+    "Prix catalogue à l'usage, lus dans l'API tarifaire officielle du fournisseur.",
+  'pricing.region': 'Région',
+  'pricing.currency': 'Devise',
+  'pricing.loading': 'Chargement des prix...',
+  'pricing.startingAt': 'À partir de {amount} / mois',
+  'pricing.startingAtDetail': 'Prix de base le plus bas : {product}, {price} par {unit}.',
+  'pricing.estimate': 'Estimation',
+  'pricing.estimateHint':
+    "Estimé à partir du prix horaire sur {hours} heures par mois, hors frais à l'usage (stockage, trafic, requêtes).",
+  'pricing.product': 'Produit / SKU',
+  'pricing.meter': 'Compteur',
+  'pricing.unit': 'Unité',
+  'pricing.price': 'Prix',
+  'pricing.tierFrom': 'à partir de {units} unités',
+  'pricing.showAll': 'Afficher les {count} prix',
+  'pricing.showLess': 'Afficher moins de prix',
+  'pricing.truncated':
+    'Seuls les {shown} premiers prix sur {total} sont listés : le calculateur donne les autres.',
+  'pricing.noPrices': "Aucun prix n'est publié pour cette ressource dans cette région.",
+  'pricing.unavailable': 'Les prix en direct sont indisponibles pour le moment.',
+  'pricing.notConfigured': "Les prix en direct de cette ressource ne sont pas activés sur ce site.",
+  'pricing.notMapped':
+    "Aucun prix en direct n'est encore relié à cette ressource : voir la page des tarifs.",
+  'pricing.free':
+    "La ressource elle-même n'est pas facturée : on paie ce qui tourne dedans ou passe par elle (instances, trafic, journaux...).",
+  'pricing.freeBadge': 'Gratuit',
+  'pricing.onlyCurrency': 'Le fournisseur publie ses prix dans cette seule devise.',
+  'pricing.pricingPage': 'Page des tarifs',
+  'pricing.disclaimer':
+    'Prix catalogue public, hors remises et taxes. Source : {source}, lus le {date}.',
+  'pricing.calculator': 'Calculateur de prix',
 
   [`category.${Categories.GENERAL}`]: 'Général',
   [`category.${Categories.NETWORKING}`]: 'Réseau',

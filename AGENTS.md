@@ -20,7 +20,7 @@ yarn gh:check         # yarn verify, then the GitHub Actions status of the branc
 yarn check:deps       # yarn outdated + yarn audit summary
 yarn add:resource     # guided (or --file resource.json) insertion of a resource
 yarn detect:resources # Terraform registry vs. datasets: missing, new and stale resources (--out payloads.json)
-yarn add:provider     # scaffolds a provider across the 10 files that must know about it
+yarn add:provider     # scaffolds a provider across the 12 files that must know about it
 yarn update:credits   # regenerates docs/about/credits.md from git shortlog (CI checks it)
 yarn icons:sync       # fills missing AWS/GCP icons from the pinned theSVG commit in scripts/icon-map.json
 yarn hooks:install    # git config core.hooksPath .githooks (pre-commit runs yarn verify)
@@ -67,7 +67,7 @@ Each provider has one data module in [src/app/data/](src/app/data/) that exports
 
 `/resource/[id]` resolves the id across **all** datasets in order ([src/lib/resource-catalog.ts](src/lib/resource-catalog.ts), server-only), so ids must be globally unique. Non-Azure ids carry a provider prefix (`aws-`, `gcp-`, `ovh-`, `scaleway-`); Azure keeps bare ids for backwards compatibility. `yarn validate:data` enforces this.
 
-Adding a provider touches ten places — run `yarn add:provider` rather than doing it by hand; the list is in [docs/contributing/adding-providers.md](docs/contributing/adding-providers.md) and encoded in [scripts/add-provider.mjs](scripts/add-provider.mjs).
+Adding a provider touches twelve places — run `yarn add:provider` rather than doing it by hand; the list is in [docs/contributing/adding-providers.md](docs/contributing/adding-providers.md) and encoded in [scripts/add-provider.mjs](scripts/add-provider.mjs).
 
 ### Data quality checks
 
@@ -97,6 +97,14 @@ The Terraform collector also writes `public/<provider>/code/sync.json` (release 
 ### Azure private endpoints: a Microsoft snapshot, resolved on the server
 
 The Private Endpoints card does not read `azure.ts`: [private-endpoints.ts](src/lib/private-endpoints.ts) resolves each resource (its `resource/entity` type, or a parent listed in `RELATED_TARGETS`) against [private-endpoint-dns.json](src/app/data/private-endpoint-dns.json), a snapshot of Microsoft's private endpoint DNS page refreshed weekly by `python/refresh-private-endpoint-dns.py`. The resource route calls `getPrivateEndpoints` and passes the result to the sidebar, so the JSON never reaches the browser: client components import only `private-endpoint-types.ts`. `dnsConfiguration` is a fallback for a type the page does not list (`yarn validate:data` warns when it is redundant); retired and legacy resources get no card.
+
+### Live prices
+
+The sidebar's price card ([price-section.tsx](src/components/price-section.tsx)) calls `GET /api/pricing/[id]` ([route.ts](src/app/api/pricing/[id]/route.ts)), which [src/lib/pricing.ts](src/lib/pricing.ts) resolves: validate the region and currency against `PRICE_SOURCES`, pick the provider's source, build a `PriceSheet`, and keep it (and whole catalogues) in in-memory `TtlCache`s ([ttl-cache.ts](src/lib/ttl-cache.ts), `PRICING_CACHE_TTL_SECONDS`). Failures become `upstream-error` / `not-configured` / `too-large`; they never break the sheet.
+
+- [src/lib/price-sources/](src/lib/price-sources/) reads one official API per provider (Azure Retail Prices, AWS Price List Bulk CSV, Google Cloud Billing Catalog with `GOOGLE_CLOUD_PRICING_API_KEY`, OVHcloud order catalog, Scaleway product catalog). These files are **self-contained**: they import only `./shared` and each other, never `@/…`, site modules or `process.env` (everything comes through `SourceContext`), so the planned multi-provider price database service (PostgreSQL, own container, e.g. `services/pricing/`) can reuse them as importers. `tests/pricing-edge-cases.test.mjs` enforces it.
+- [src/lib/price-mappings/](src/lib/price-mappings/) is the only hand-written part: resource id → source query (plus `startingAt`, the base meters of the "from X / month" headline), and the region pickers. [price-catalog.ts](src/lib/price-catalog.ts) gathers them with `FREE_RESOURCES` and is client-safe.
+- `yarn validate:data` reports `orphan-price-mapping` (error) and `no-price-mapping` (notice). How to map a resource or add a source: [docs/contributing/adding-prices.md](docs/contributing/adding-prices.md). Tests never hit the network: fetch is a double and real answers are trimmed into `tests/fixtures/pricing/`.
 
 ### Categories and colors
 
@@ -130,6 +138,7 @@ Server-only modules shared by `/api/mcp`, the REST API `/api/v1/*`, `/api/genera
 - MCP server for coding agents: `POST /api/mcp` ([route.ts](src/app/api/mcp/route.ts), stateless Streamable HTTP) serves the tools of [catalog-mcp.ts](src/server/catalog-mcp.ts) over [src/lib/catalog.ts](src/lib/catalog.ts); off unless the runtime setting `mcp.enabled` is on (`MCP_ENABLED`, else `NEXT_PUBLIC_ENABLE_MCP`, or `/admin`). See the server layer below.
 - Usage tracking ([analytics.ts](src/lib/analytics.ts) in the browser, [src/server/usage.ts](src/server/usage.ts) for the MCP and chat routes) posts to a self-hosted Umami, off unless `NEXT_PUBLIC_UMAMI_SCRIPT_URL` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` are set, and pausable at runtime (`usage.enabled`: `USAGE_TRACKING_ENABLED` or `/admin`); event names live in `UsageEvent`. Google Analytics in `layout.tsx` is loaded only when `GA_TRACKING_ID` is set (read at build time for the static pages).
 - PNG export ([download.tsx](src/components/download.tsx)) waits for every `<img>` of `#exportable-table-container` to settle, then rasterizes it with html2canvas — any DOM change to that container's id affects the exported image. Only the visible view is mounted, so it alone carries that id; its `data-export-name` names the PNG.
+- Live prices are on by default (`PRICING_ENABLED`), see "Live prices" above.
 - `.env.example` documents every variable; the reference is [docs/reference/environment-variables.md](docs/reference/environment-variables.md).
 
 ## Updating the project
