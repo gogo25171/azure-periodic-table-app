@@ -136,10 +136,11 @@ export default function PriceSection({
     );
   }
 
+  // Amounts are written in the currency the server answered in.
   const money = (value: number) =>
     new Intl.NumberFormat(language, {
       style: 'currency',
-      currency,
+      currency: state.status === 'ready' ? state.sheet.currency : currency,
       minimumFractionDigits: 2,
       maximumFractionDigits: value > 0 && value < 1 ? 6 : 2,
     }).format(value);
