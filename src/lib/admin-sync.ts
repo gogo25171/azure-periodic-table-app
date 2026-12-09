@@ -80,8 +80,10 @@ export function buildSyncOverview(input: {
     snippets,
     withoutSnippet: ids.size - snippets,
     orphans: covered.size - snippets,
+    // Resources removed from the dataset since the last run stay in sync.json
+    // until the next one: they are left out, as in the audit.
     failed: Object.entries(section?.resources ?? {})
-      .filter(([, facts]) => facts.error)
+      .filter(([id, facts]) => facts.error && ids.has(id))
       .map(([id]) => id),
     manual: Object.entries(section?.resources ?? {})
       .filter(([id, facts]) => facts.manual && ids.has(id))
