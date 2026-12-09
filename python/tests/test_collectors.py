@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
 import collector_common  # noqa: E402
+import changelog_parser  # noqa: E402
 from changelog_parser import build_resource_history, parse_changelog  # noqa: E402
 
 spec = importlib.util.spec_from_file_location(
@@ -307,6 +308,107 @@ class UpdateSyncTest(unittest.TestCase):
         self.assertEqual((a['lastCheckedIn'], a['lastCheckedAt']), ('1.0.0', '2026-01-01T00:00:00Z'))
         self.assertEqual(section['history'][1]['removed'], ['b'])
         self.assertEqual(section['summary'], {'resources': 1, 'failed': 1})
+
+
+class ChangelogSubjectTest(unittest.TestCase):
+    def test_subject_types_reads_the_leading_resource_names(self):
+        subject = changelog_parser.subject_types
+        self.assertEqual(subject('`azurerm_a` - add `foo`'), ['azurerm_a'])
+        self.assertEqual(subject('`azurerm_a`, `azurerm_b` - add `foo`'), ['azurerm_a', 'azurerm_b'])
+        self.assertEqual(subject('resource/aws_s3_bucket: add `foo`'), ['aws_s3_bucket'])
+        self.assertEqual(subject('`r/ovh_a`, `d/ovh_a`: fix'), ['ovh_a'])
+        # Only data sources: a subject, but no resource.
+        self.assertEqual(subject('data-source/aws_s3_bucket: add `foo`'), [])
+        # Prose before the names: no subject, the caller looks for mentions.
+        self.assertIsNone(subject('compute: added `foo` to `google_compute_instance`'))
+        self.assertIsNone(subject('no subject at all'))
+
+    def test_mentioned_types_skips_the_data_sources(self):
+        mentioned = changelog_parser.mentioned_types
+        self.assertEqual(
+            mentioned('added `foo` to `google_a` resource and `google_b` data source, see `d/google_c`'),
+            ['google_a'],
+        )
+        self.assertEqual(mentioned('nothing backticked here'), [])
+
+    def test_skips_entries_that_are_not_resources(self):
+        markdown = (
+            '## 1.0.0 (January 2, 2026)\n\nFEATURES:\n\n'
+            '* **New Data Source:** `demo_a`\n'
+            '* **New Ephemeral Resource:** `demo_b`\n'
+            '* **New List Resource:** `demo_c`\n'
+            '* **New Action:** `demo_d`\n'
+            '* **New Function:** `demo_e`\n'
+            '* **New Resource:** `demo_f`, `demo_g`\n'
+        )
+        entries = list(parse_changelog(markdown))
+        self.assertEqual(entries, [('1.0.0', '2026-01-02', 'feature', ['demo_f', 'demo_g'], 'New resource', True)])
+
+    def test_since_is_the_oldest_new_resource_entry(self):
+        older = '## 1.0.0\n\nFEATURES:\n\n* **New Resource:** `demo_a`\n'
+        newer = '## 2.0.0\n\nFEATURES:\n\n* **New Resource:** `demo_a`\n'
+        history = build_resource_history([newer, older], ['demo_a'])
+        self.assertEqual(history['demo_a']['since'], '1.0.0')
+        self.assertEqual(history['demo_a']['firstSeen'], '1.0.0')
+        self.assertEqual([c['version'] for c in history['demo_a']['changes']], ['2.0.0', '1.0.0'])
+        self.assertEqual(history['demo_a']['changes'][0]['date'], None)
+
+
+class CollectorTextHelpersTest(unittest.TestCase):
+    def test_brace_balance_ignores_braces_in_strings(self):
+        self.assertEqual(terraform_collector.brace_balance('resource "a" "b" {'), 1)
+        self.assertEqual(terraform_collector.brace_balance('  value = "${var.x}" }'), -1)
+        self.assertEqual(terraform_collector.brace_balance('  json = "{\\"a\\": 1}"'), 0)
+
+    def test_substitute_line(self):
+        substitutions = {'name': '"x"', 'tags': 'var.tags'}
+        self.assertEqual(terraform_collector.substitute_line('  name = "demo" # comment', substitutions), '  name = "x"')
+        self.assertEqual(terraform_collector.substitute_line('  tags = {', substitutions), '  tags = var.tags')
+        # An expression is not a literal: left alone.
+        self.assertIsNone(terraform_collector.substitute_line('  name = var.name', substitutions))
+        self.assertIsNone(terraform_collector.substitute_line('  display_name = "a"', substitutions))
+
+    def test_extract_terraform_code_blocks_reads_both_fences(self):
+        markdown = '```hcl\nresource "a" "b" {}\n```\n\n```terraform\nresource "c" "d" {}\n```\n```shell\nterraform import\n```'
+        blocks = terraform_collector.extract_terraform_code_blocks(markdown)
+        self.assertEqual([block.strip() for block in blocks], ['resource "a" "b" {}', 'resource "c" "d" {}'])
+
+    def test_supports_tags(self):
+        self.assertTrue(terraform_collector.supports_tags('* tags - (Optional)'))
+        self.assertFalse(terraform_collector.supports_tags('* `name` - (Required)'))
+
+    def test_clean_markdown(self):
+        clean = terraform_collector.clean_markdown
+        self.assertEqual(
+            clean('~> **Note:** This resource is [deprecated](https://x).\nUse **another**.'),
+            'This resource is deprecated. Use another.',
+        )
+        self.assertEqual(len(clean('word ' * 200, limit=50)), 50)
+        self.assertTrue(clean('word ' * 200, limit=50).endswith('…'))
+
+    def test_find_deprecation_without_replacement_or_notice(self):
+        page = '# demo_a\n\nThis resource is deprecated and will be removed.\n\n## Example Usage\n'
+        notice = terraform_collector.find_deprecation(page, 'demo_a', 'demo')
+        self.assertEqual(notice, {'text': 'This resource is deprecated and will be removed.'})
+        self.assertIsNone(terraform_collector.find_deprecation('# demo_a\n\nManages a thing.\n', 'demo_a', 'demo'))
+
+    def test_find_deprecation_names_the_replacement_not_itself(self):
+        page = (
+            '# demo_a\n\n-> `demo_a` is superseded by `demo_b` and will be removed in 3.0.\n\n'
+            '## Example Usage\n'
+        )
+        notice = terraform_collector.find_deprecation(page, 'demo_a', 'demo')
+        self.assertEqual(notice['replacement'], 'demo_b')
+
+    def test_transform_snippet_renames_the_example_labels(self):
+        page = (
+            '```hcl\nresource "demo_a" "example" {\n  name = "example"\n'
+            '  parent_id = demo_parent.example.id\n}\n```\n'
+        )
+        snippet = terraform_collector.transform_snippet(page, 'a-', 'demo_a')
+        self.assertIn('resource "demo_a" "main" {', snippet)
+        self.assertIn('parent_id = demo_parent.main.id', snippet)
+        self.assertIn('name = "a-${local.naming_suffix}"', snippet)
 
 
 if __name__ == '__main__':

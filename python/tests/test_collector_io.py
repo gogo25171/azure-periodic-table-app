@@ -454,6 +454,50 @@ class CollectCloudTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.public, 'changelog.json')))
         self.assertIn('demo-thing', sync['history'][0]['added'])
 
+    def test_skips_the_provider_when_the_registry_does_not_answer(self):
+        cloud = {'name': 'demo', 'provider': 'demo', 'namespace': 'demo'}
+        terraform_collector.latest_release.return_value = None
+        self.assertIsNone(terraform_collector.collect_cloud(cloud))
+        self.assertFalse(os.path.exists(os.path.join(self.public, 'sync.json')))
+        self.assertFalse(os.path.exists(os.path.join(self.public, 'terraform', 'demo-thing.tf')))
+        terraform_collector.fetch_text.assert_not_called()
+
+    def test_keeps_the_recorded_release_when_the_tag_lookup_fails(self):
+        cloud = {'name': 'demo', 'provider': 'demo', 'namespace': 'demo'}
+        run = terraform_collector.collect_cloud(cloud)
+        self.assertEqual(run['version'], '1.2.0')
+        before = self.read('sync.json')
+
+        # A newer release whose tag cannot be resolved (GitHub down): the
+        # default branch is not read and the recorded run stays.
+        terraform_collector.latest_release.return_value = {
+            'version': '1.3.0', 'publishedAt': 'p', 'repository': 'https://github.com/demo/terraform-provider-demo',
+        }
+        terraform_collector.tag_commit.return_value = None
+        self.assertIsNone(terraform_collector.collect_cloud(cloud))
+        self.assertEqual(self.read('sync.json'), before)
+
+
+class SkipReasonTest(unittest.TestCase):
+    release = {'version': '2.0.0', 'publishedAt': None, 'repository': 'https://github.com/a/terraform-provider-b'}
+
+    def test_collects_when_the_tag_is_resolved(self):
+        self.assertIsNone(terraform_collector.skip_reason(self.release, 'abc', {'version': '1.0.0'}))
+        self.assertIsNone(terraform_collector.skip_reason(self.release, 'abc', None))
+
+    def test_skips_without_a_registry_answer(self):
+        self.assertIn('registry', terraform_collector.skip_reason(None, None, None))
+        self.assertIn('registry', terraform_collector.skip_reason(None, None, {'version': '1.0.0'}))
+
+    def test_skips_a_missing_tag_only_when_a_release_was_recorded(self):
+        reason = terraform_collector.skip_reason(self.release, None, {'version': '1.0.0'})
+        self.assertIn('v2.0.0', reason)
+        self.assertIn('1.0.0', reason)
+        # Never collected, or always read on the default branch: the provider
+        # may tag otherwise, the default branch is read.
+        self.assertIsNone(terraform_collector.skip_reason(self.release, None, None))
+        self.assertIsNone(terraform_collector.skip_reason(self.release, None, {'collectedAt': 'x'}))
+
 
 if __name__ == '__main__':
     unittest.main()

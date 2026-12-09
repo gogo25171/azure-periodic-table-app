@@ -25,6 +25,7 @@ from collector_common import (
     read_items,
     save_json,
     snapshot,
+    sync_path,
     snippet_file_name,
     update_sync,
     write_if_changed,
@@ -389,6 +390,23 @@ def transform_snippet(markdown_content, slug, resource_type):
             return formatted
     return None
 
+def skip_reason(release, commit, previous):
+    """
+    Why the provider must not be collected this time, or None.
+
+    Without a registry answer the release is unknown; without the tag of a
+    provider whose previous run recorded a release, the lookup failed (GitHub
+    down, rate limit) rather than the provider tagging otherwise. Reading the
+    default branch then would record a run without a release, drop the one
+    recorded and open a pull request for nothing: the previous files are kept
+    and the next run tries again.
+    """
+    if release is None:
+        return "the Terraform registry did not answer"
+    if not commit and (previous or {}).get("version"):
+        return f"the tag v{release['version']} could not be resolved (the previous run recorded {previous['version']})"
+    return None
+
 def collect_cloud(cloud):
     cloud_name = cloud['name']
     cloud_provider = cloud['provider']
@@ -407,6 +425,10 @@ def collect_cloud(cloud):
     version = release["version"] if release else None
     tag = f"v{version}" if version else None
     commit = tag_commit(repo, tag) if tag else None
+    reason = skip_reason(release, commit, load_json(sync_path(cloud_name)).get('terraform'))
+    if reason:
+        print(f"\n== {cloud_name}: skipped, {reason}; the previous snippets and sync.json are kept")
+        return None
     if not commit:
         # No release tag to read: fall back to the default branch.
         print(f"No tag found for {cloud_name}, reading the default branch")
@@ -506,7 +528,7 @@ def collect_cloud(cloud):
     section['changelog'] = (
         {'files': changelog['files'], 'resources': len(changelog['resources'])} if changelog else None
     )
-    update_sync(cloud_name, 'terraform', section, results)
+    return update_sync(cloud_name, 'terraform', section, results)
 
 cloud_platforms = [
     {
