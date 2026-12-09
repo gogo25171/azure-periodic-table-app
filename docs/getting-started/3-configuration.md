@@ -79,6 +79,14 @@ ADMIN_PASSWORD=a-long-random-password
 Leaving it empty disables the dashboard: `/admin` and `/api/admin/*` answer
 `404` and never run the checks. See [Admin dashboard](../features/admin.md).
 
+Optionally, a read-only GitHub token lets the *Scheduled tasks* section list
+the latest workflow runs and snippet pull requests:
+
+```bash
+GITHUB_TOKEN=github_pat_...
+GITHUB_REPOSITORY=owner/repo     # defaults to NEXT_PUBLIC_GITHUB_URL
+```
+
 ## AI chat
 
 The chat panel of the resource sheet is off by default. Set `ENABLE_CHAT` to

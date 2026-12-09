@@ -74,6 +74,7 @@ plugins:
             Cloud providers: Fournisseurs cloud
             Languages: Langues
             Admin dashboard: Interface admin
+            Provider versions: Versions des providers
             Deployment: Déploiement
             Docker: Docker
             Vercel: Vercel
@@ -148,6 +149,7 @@ nav:
       - Cloud providers: features/providers.md
       - Languages: features/languages.md
       - Admin dashboard: features/admin.md
+      - Provider versions: features/provider-versions.md
   - Deployment:
       - Docker: deployment/docker.md
       - Vercel: deployment/vercel.md

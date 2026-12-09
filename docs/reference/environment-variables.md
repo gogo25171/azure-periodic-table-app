@@ -36,6 +36,8 @@ falls back to the default.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | *(empty)* | Password of the `/admin` dashboard. Empty means disabled: `/admin` and `/api/admin/*` answer 404. |
+| `GITHUB_TOKEN` | *(empty)* | Read-only GitHub token (Actions, Pull requests) for the *Scheduled tasks* section of `/admin`: latest workflow runs and snippet pull requests. Empty shows only the schedules. |
+| `GITHUB_REPOSITORY` | from `NEXT_PUBLIC_GITHUB_URL` | `owner/repo` whose workflow runs `/admin` lists. |
 | `OPENAI_API_KEY` | *(empty)* | Needed by the AI chat when `ENABLE_CHAT` is `true`. |
 | `GA_TRACKING_ID` | *(empty)* | Google Analytics measurement id. |
 
