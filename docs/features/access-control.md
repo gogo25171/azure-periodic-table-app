@@ -129,7 +129,9 @@ Each client gets a fixed window per minute and per day, per surface (MCP, REST
 API, chat, admin): a client is its token name when it sent a valid one,
 otherwise its anonymised address. Beyond the limit the answer is `429` with
 `Retry-After`. Counters live in memory: they start again on restart, and when
-the limits of a surface change.
+the limits of a surface change. At most 100,000 clients are tracked per
+surface; beyond, the oldest is forgotten, so a flood of forged addresses
+cannot exhaust the memory.
 
 The address comes from the header named by `CLIENT_IP_HEADER` (the last
 address of its list, the one your reverse proxy appended), or
