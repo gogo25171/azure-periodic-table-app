@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { ROOT, loadTsModule } from '../scripts/lib/load-ts.mjs';
 
-// Read when the modules load, by the shared quota of /api/generate.
+// Read when the modules load, by the runtime settings of /api/generate.
+process.env.CHAT_ENABLED = 'true';
 process.env.OPENAI_API_KEY = 'sk-test';
 process.env.CHAT_QUOTA_PER_MINUTE = '2';
 process.env.CHAT_QUOTA_PER_DAY = '10';
@@ -157,6 +158,46 @@ test('/api/generate answers 429 with Retry-After once the quota is spent, before
     await handler(other.req, other.res);
     assert.equal(other.res.statusCode, 502, 'another visitor keeps its own quota');
   } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('/api/generate answers 404 while the chat switch is off, before any quota or OpenAI call', async () => {
+  const { default: handler } = loadTsModule(path.join(ROOT, 'src', 'pages', 'api', 'generate.tsx'));
+  const { settingsStore } = loadTsModule(path.join(ROOT, 'src', 'server', 'settings.ts'));
+  const calls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    return new Response(null, { status: 500 });
+  };
+  settingsStore().update({ chat: { enabled: false } });
+  try {
+    const { req, res } = fakeExchange('198.51.100.40');
+    await handler(req, res);
+    assert.equal(res.statusCode, 404);
+    assert.deepEqual(calls, []);
+  } finally {
+    settingsStore().reset();
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('/api/generate follows the quota changed at runtime', async () => {
+  const { default: handler } = loadTsModule(path.join(ROOT, 'src', 'pages', 'api', 'generate.tsx'));
+  const { settingsStore } = loadTsModule(path.join(ROOT, 'src', 'server', 'settings.ts'));
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(null, { status: 500 });
+  settingsStore().update({ chat: { quota: { perMinute: 1 } } });
+  try {
+    const first = fakeExchange('198.51.100.41');
+    await handler(first.req, first.res);
+    assert.equal(first.res.statusCode, 502);
+    const second = fakeExchange('198.51.100.41');
+    await handler(second.req, second.res);
+    assert.equal(second.res.statusCode, 429);
+  } finally {
+    settingsStore().reset();
     globalThis.fetch = realFetch;
   }
 });
