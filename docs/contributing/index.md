@@ -20,6 +20,8 @@ git commit -m "feat: ..."
   cloud ecosystem, with the scaffolding script.
 - [Adding new resources](adding-resources.md) — describe a service inside an
   existing dataset.
+- [Extending the API and the admin](api-extensions.md) — add a REST route, an
+  MCP tool or a runtime setting; where prices and AI providers will plug in.
 - [Tooling and CI](tooling.md) — the commands, the git hook and the workflows.
 - [Extending the app](extending.md) — adding a view, a standalone page, a usage
   event, private endpoint data, and editing data files from a script.
@@ -34,5 +36,8 @@ git commit -m "feat: ..."
 - **`yarn verify` must pass** before a commit (the pre-commit hook runs it).
 - **`yarn validate:data` must pass.** It is the same rule set the
   [admin dashboard](../features/admin.md) displays.
+- **No secret in the settings store, the logs or a public route.** API keys
+  stay in environment variables; tokens are stored as hashes and logged by
+  name only.
 - Keep a data file structurally identical to the others: `Item`, `ColumnType`
   and `columns` are duplicated on purpose in every provider module.

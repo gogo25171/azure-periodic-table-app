@@ -9,13 +9,14 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { ROOT, loadTsModule } from '../scripts/lib/load-ts.mjs';
 
-// Read when the modules load, by the shared quota of /api/generate.
+// Read when the modules load, by the runtime settings of /api/generate.
+process.env.CHAT_ENABLED = 'true';
 process.env.OPENAI_API_KEY = 'sk-test';
 process.env.CHAT_QUOTA_PER_MINUTE = '2';
 process.env.CHAT_QUOTA_PER_DAY = '10';
 process.env.NEXT_PUBLIC_LOG_LEVEL = 'silent';
 
-const { clientAddress, createQuota, quotaLimit, visitorKey } = loadTsModule(
+const { MAX_TRACKED_CLIENTS, clientAddress, createQuota, quotaLimit, visitorKey } = loadTsModule(
   path.join(ROOT, 'src', 'server', 'chat-quota.ts')
 );
 
@@ -159,4 +160,53 @@ test('/api/generate answers 429 with Retry-After once the quota is spent, before
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test('/api/generate answers 404 while the chat switch is off, before any quota or OpenAI call', async () => {
+  const { default: handler } = loadTsModule(path.join(ROOT, 'src', 'pages', 'api', 'generate.tsx'));
+  const { settingsStore } = loadTsModule(path.join(ROOT, 'src', 'server', 'settings.ts'));
+  const calls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    return new Response(null, { status: 500 });
+  };
+  settingsStore().update({ chat: { enabled: false } });
+  try {
+    const { req, res } = fakeExchange('198.51.100.40');
+    await handler(req, res);
+    assert.equal(res.statusCode, 404);
+    assert.deepEqual(calls, []);
+  } finally {
+    settingsStore().reset();
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('/api/generate follows the quota changed at runtime', async () => {
+  const { default: handler } = loadTsModule(path.join(ROOT, 'src', 'pages', 'api', 'generate.tsx'));
+  const { settingsStore } = loadTsModule(path.join(ROOT, 'src', 'server', 'settings.ts'));
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(null, { status: 500 });
+  settingsStore().update({ chat: { quota: { perMinute: 1 } } });
+  try {
+    const first = fakeExchange('198.51.100.41');
+    await handler(first.req, first.res);
+    assert.equal(first.res.statusCode, 502);
+    const second = fakeExchange('198.51.100.41');
+    await handler(second.req, second.res);
+    assert.equal(second.res.statusCode, 429);
+  } finally {
+    settingsStore().reset();
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('the number of tracked clients is capped, the oldest dropped first', () => {
+  const quota = createQuota({ perMinute: 1, perDay: 10 }, () => 0, 3);
+  for (const client of ['a', 'b', 'c', 'd']) assert.equal(quota.consume(client).allowed, true);
+  assert.equal(quota.size(), 3);
+  assert.equal(quota.consume('a').allowed, true, 'a was dropped, so it starts a new window');
+  assert.equal(quota.consume('d').allowed, false, 'recent clients keep their counters');
+  assert.ok(MAX_TRACKED_CLIENTS >= 10_000);
 });

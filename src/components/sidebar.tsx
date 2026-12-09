@@ -9,7 +9,7 @@ import { Maximize2 } from 'lucide-react';
 import type { Item } from '@/app/data/azure';
 import { categoryData } from './periodic-table';
 import { prefix } from '@/prefix';
-import { ENABLE_CHAT } from '@/app/constants';
+import { usePublicSettings } from '@/lib/use-public-settings';
 import useMobile from '@/custom-hooks/use-mobile';
 import CodeSnippet from './code-snippet';
 import { CopyBox } from './ui/copy-box';
@@ -64,6 +64,8 @@ export default function Sidebar({
   const isMobile = useMobile();
   const navigate = useRouter();
   const t = useTranslation();
+  // Runtime chat switch (CHAT_ENABLED or /admin), on only when the server has an AI key.
+  const { chat } = usePublicSettings();
 
   if (!activeElement) return null;
 
@@ -234,7 +236,7 @@ ALWAYS return valid markdown.
         </div>
 
         {/* Chat Card */}
-        {ENABLE_CHAT && (
+        {chat.enabled && (
           <div className="my-6">
             <Card>
               <CardHeader>

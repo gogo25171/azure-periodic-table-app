@@ -6,7 +6,8 @@
 #
 # Server-side variables (ADMIN_PASSWORD, OPENAI_API_KEY...) are read from the
 # root .env at runtime. NEXT_PUBLIC_* ones are inlined by `next build`, so
-# changing them needs `--build`.
+# changing them needs `--build`. What /admin changes is kept in the app-data
+# volume (DATA_DIR), which `docker compose down -v` deletes.
 
 name: periodic-table
 
@@ -18,6 +19,11 @@ services:
     env_file:
       - path: ../.env
         required: false
+    environment:
+      # Runtime state saved from /admin: settings, API token hashes, call log.
+      DATA_DIR: /var/lib/periodic-table
+    volumes:
+      - app-data:/var/lib/periodic-table
     ports:
       - '${APP_PORT:-3000}:3000'
     healthcheck:
@@ -44,3 +50,6 @@ services:
     ports:
       - '8000:8000'
     restart: unless-stopped
+
+volumes:
+  app-data:

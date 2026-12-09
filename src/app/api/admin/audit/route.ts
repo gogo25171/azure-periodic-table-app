@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { auditProviders } from '@/lib/data-audit';
 import { logger } from '@/lib/logger';
+import { authorizeAdmin } from '@/server/admin-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,16 +27,6 @@ function listSnippetFiles(provider: string, language: string): string[] {
   return fs.existsSync(directory) ? fs.readdirSync(directory) : [];
 }
 
-/** Constant-time-ish comparison so the route does not leak the password length. */
-function passwordMatches(candidate: string, expected: string): boolean {
-  if (candidate.length !== expected.length) return false;
-  let diff = 0;
-  for (let i = 0; i < candidate.length; i += 1) {
-    diff |= candidate.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
 /** Without ADMIN_PASSWORD the admin API answers as if it did not exist. */
 function notFound() {
   return NextResponse.json({ error: 'not-found' }, { status: 404 });
@@ -47,26 +38,10 @@ export async function GET() {
   return NextResponse.json({ configured: true });
 }
 
+/** Password, origin, JSON and rate limit checks: see src/server/admin-auth.ts. */
 export async function POST(request: Request) {
-  const expected = process.env.ADMIN_PASSWORD;
-
-  if (!expected) {
-    logger.warn('admin', 'ADMIN_PASSWORD is not set, refusing the audit');
-    return notFound();
-  }
-
-  let password = '';
-  try {
-    const body = await request.json();
-    password = typeof body?.password === 'string' ? body.password : '';
-  } catch {
-    return NextResponse.json({ error: 'bad-request' }, { status: 400 });
-  }
-
-  if (!passwordMatches(password, expected)) {
-    logger.warn('admin', 'Rejected an audit request: wrong password');
-    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-  }
+  const admin = await authorizeAdmin(request, 'audit');
+  if (!admin.ok) return admin.response;
 
   const report = auditProviders({ iconExists, listSnippetFiles });
   logger.info(

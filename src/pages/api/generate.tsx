@@ -4,7 +4,10 @@ import { Readable } from 'node:stream';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { logger } from '@/lib/logger';
 import { UsageEvent } from '@/lib/analytics';
-import { chatQuota, clientAddress, visitorKey } from '@/server/chat-quota';
+import { clientAddress, visitorKey } from '@/server/chat-quota';
+import { rateLimiter, trustedIpHeader } from '@/server/access';
+import { anonymizeAddress, callLog, cleanLabel } from '@/server/call-log';
+import { getSettings } from '@/server/settings';
 import { eventHostname, recordUsage } from '@/server/usage';
 
 /**
@@ -13,6 +16,10 @@ import { eventHostname, recordUsage } from '@/server/usage';
  * dependency.
  */
 const handleRequest = async (req: NextApiRequest, res: NextApiResponse) => {
+  // Runtime switch of /admin (CHAT_ENABLED, then ENABLE_CHAT, by default).
+  const settings = getSettings().chat;
+  if (!settings.enabled) return res.status(404).json({ error: 'not-found' });
+
   if (!process.env.OPENAI_API_KEY) {
     logger.warn('chat', 'OPENAI_API_KEY is missing, refusing the request');
     return res.status(503).json({ error: 'not-configured' });
@@ -24,12 +31,18 @@ const handleRequest = async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   // Counted before calling OpenAI, so a refused question costs nothing.
-  const address = clientAddress(
-    req.headers,
-    req.socket.remoteAddress,
-    process.env.CHAT_CLIENT_IP_HEADER
-  );
-  const quota = chatQuota.consume(visitorKey(address));
+  const started = Date.now();
+  const address = clientAddress(req.headers, req.socket.remoteAddress, trustedIpHeader());
+  const quota = rateLimiter().consume('chat', visitorKey(address), settings.quota);
+  callLog().record({
+    surface: 'chat',
+    name: 'question',
+    client: cleanLabel(req.headers['user-agent']),
+    ip: anonymizeAddress(address),
+    status: quota.allowed ? 200 : 429,
+    ok: quota.allowed,
+    durationMs: Date.now() - started,
+  });
   void recordUsage([{ name: quota.allowed ? UsageEvent.chatQuestion : UsageEvent.chatQuotaReached }], {
     hostname: eventHostname(process.env.NEXT_PUBLIC_SITE_URL, req.headers.host),
     url: '/api/generate',

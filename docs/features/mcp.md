@@ -8,15 +8,23 @@ data as the table, for every provider.
 
 ## Enabling it
 
-The server is **off by default**. Set the variable and rebuild:
+The server is **off by default**: `POST /api/mcp` answers 404 and the
+"Connect an agent" button is hidden. Turn it on from the
+[admin page](access-control.md) (applies at once), or with a variable read
+when the server starts:
 
 ```bash
-NEXT_PUBLIC_ENABLE_MCP=true
+MCP_ENABLED=true
 ```
 
-`NEXT_PUBLIC_ENABLE_MCP` is inlined by `next build`, in the browser bundle and
-in the API route alike, so the "Connect an agent" button and the endpoint are
-always on or off together. While it is off, `POST /api/mcp` answers 404.
+The older build-time `NEXT_PUBLIC_ENABLE_MCP=true` still works as the default
+of `MCP_ENABLED`. The button follows the runtime switch through
+`GET /api/settings/public`, so no rebuild is needed.
+
+The same page sets the access mode (public, or a Bearer token required) and
+the rate limit per client (60 calls per minute and 5000 per day by default),
+shared with the [REST API](rest-api.md): see
+[Access, tokens and runtime settings](access-control.md).
 
 Set `NEXT_PUBLIC_SITE_URL` to the public address of the site: the resource links
 returned to agents are built from it (otherwise from the `Host` or
@@ -37,7 +45,15 @@ codex mcp add cloud-table --url https://<your-site>/api/mcp
 ```
 
 In VS Code, run **MCP: Add Server**, choose **HTTP** and paste the same URL.
-No account or API key is needed.
+In public mode no account or API key is needed. In token mode the dialog adds
+the token to the commands, read from the `CLOUD_TABLE_TOKEN` environment
+variable:
+
+```bash
+claude mcp add --transport http cloud-table https://<your-site>/api/mcp \
+  --header "Authorization: Bearer $CLOUD_TABLE_TOKEN"
+codex mcp add cloud-table --url https://<your-site>/api/mcp --bearer-token-env-var CLOUD_TABLE_TOKEN
+```
 
 ## Tools
 
@@ -67,6 +83,11 @@ instead of code.
 - A request carrying an `Origin` header must come from the site itself or from
   `NEXT_PUBLIC_SITE_URL` (403 otherwise), so pages of other sites cannot call it
   from a visitor's browser. Command-line agents send no `Origin`.
+- Then the token (401 in token mode) and the rate limit (429 with
+  `Retry-After`), per token or per anonymised address.
+- Each `initialize` and each tool call goes to the
+  [call log](access-control.md#call-log) with the client name, the token name
+  and the status.
 
 ## Usage tracking
 
@@ -79,16 +100,20 @@ dialog records `MCP setup opened`. Nothing is recorded while Umami is off.
 
 | File | Role |
 | --- | --- |
-| `src/app/api/mcp/route.ts` | HTTP endpoint: feature flag, origin and size checks, transport. |
-| `src/server/catalog-mcp.ts` | The MCP server and its two tools. |
+| `src/app/api/mcp/route.ts` | HTTP endpoint: protection (switch, origin, token, rate limit), size check, transport, call log. |
+| `src/server/catalog-mcp.ts` | The MCP server and its tool registry (`catalogTools`). |
+| `src/server/catalog-views.ts` | JSON views shared with the REST API. |
+| `src/server/access.ts`, `src/server/settings.ts` | Access checks and runtime settings, shared with the REST API. |
 | `src/server/catalog-example.ts` | Reads the code snippets. |
 | `src/lib/catalog.ts` | Provider-agnostic catalog: search, lookup by id, private endpoints. |
-| `src/lib/mcp-config.ts` | Feature flag and public site URL. |
+| `src/lib/mcp-config.ts` | Origin check and public site URL. |
 | `src/components/connect-agent.tsx` | The "Connect an agent" dialog. |
 | `src/server/usage.ts` | Usage events sent to Umami (optional). |
 
 The catalog reads `providerDatasets` from `src/lib/data-audit.ts`, so a provider
-added with `yarn add:provider` is searchable without touching the MCP code.
+added with `yarn add:provider` is searchable without touching the MCP code. To
+add a tool (a `get_price` tool is planned), see
+[Extending the API and the admin](../contributing/api-extensions.md).
 
 ## Trying it with curl
 

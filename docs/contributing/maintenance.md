@@ -120,7 +120,19 @@ yarn check:deps
 Upgrade by steps (see the dependency notes in `TODO.md`), never with
 `npm install`.
 
-## 8. Documentation
+## 8. API access and tokens
+
+On a running deployment with `ADMIN_PASSWORD`, open `/admin`, section
+*API, MCP and features*:
+
+- fix the configuration warnings it lists (no `DATA_DIR`, token mode without a
+  token, missing `CLIENT_IP_HEADER` behind a proxy, short password...);
+- revoke the tokens nobody uses any more (*Last used* resets on restart, so
+  check over a few days) and the `API_TOKENS` entries of departed clients;
+- read the counters: many `429` means a limit too low or a client to contact,
+  many `401` a client with a revoked token.
+
+## 9. Documentation
 
 - Resource counts per provider in `docs/index.md` and
   `docs/features/providers.md`.

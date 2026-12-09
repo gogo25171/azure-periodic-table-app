@@ -18,11 +18,17 @@ export type QuotaDecision =
 
 const MINUTE = 60_000;
 const DAY = 86_400_000;
+/**
+ * Clients tracked at most. Beyond, the oldest entry is dropped: a flood of
+ * forged addresses cannot grow the map without bound (the dropped client
+ * merely starts a new window).
+ */
+export const MAX_TRACKED_CLIENTS = 100_000;
 
 type Window = { start: number; count: number };
 type Counters = { minute: Window; day: Window };
 
-export function createQuota(limits: QuotaLimits, now: () => number = Date.now) {
+export function createQuota(limits: QuotaLimits, now: () => number = Date.now, maxClients = MAX_TRACKED_CLIENTS) {
   const visitors = new Map<string, Counters>();
   let lastPrune = now();
 
@@ -58,6 +64,10 @@ export function createQuota(limits: QuotaLimits, now: () => number = Date.now) {
 
       minute.count += 1;
       day.count += 1;
+      if (!current && visitors.size >= maxClients) {
+        const oldest = visitors.keys().next().value;
+        if (oldest !== undefined) visitors.delete(oldest);
+      }
       visitors.set(visitor, { minute, day });
       return {
         allowed: true,
@@ -76,7 +86,7 @@ export function quotaLimit(value: string | undefined, fallback: number): number 
 }
 
 /**
- * Address of the visitor. With CHAT_CLIENT_IP_HEADER set (the header written by
+ * Address of the visitor. With CLIENT_IP_HEADER (or CHAT_CLIENT_IP_HEADER) set (the header written by
  * the trusted reverse proxy, e.g. x-forwarded-for or cf-connecting-ip), the
  * last address of that header is used: it is the one the proxy appended, the
  * earlier ones are supplied by the client. Otherwise the TCP peer address.
@@ -101,7 +111,5 @@ export function visitorKey(address: string): string {
   return createHash('sha256').update(address).digest('hex');
 }
 
-export const chatQuota = createQuota({
-  perMinute: quotaLimit(process.env.CHAT_QUOTA_PER_MINUTE, 5),
-  perDay: quotaLimit(process.env.CHAT_QUOTA_PER_DAY, 20),
-});
+// The quota of /api/generate uses createQuota through the shared rate limiter
+// of src/server/access.ts, with the limits of the runtime settings (/admin).

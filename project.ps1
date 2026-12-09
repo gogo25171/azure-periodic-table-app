@@ -8,7 +8,7 @@ Usage: .\project.ps1 [dev|prod|start|build|check|stop|clean|restart|status|logs|
   build     Verify and build the production image
   check     Run lint, types, tests and data checks
   stop      Stop the app
-  clean     Remove the containers, network and project images
+  clean     Remove the containers, network, data volume and project images
   restart   Restart the existing app in its current mode
   status    List the app container and its health
   logs      Follow the app logs (Ctrl+C to leave)
@@ -52,7 +52,7 @@ try {
                 & docker image rm --force @images
                 if ($LASTEXITCODE) { exit $LASTEXITCODE }
             }
-            Write-Output 'Containers, network and project images removed.'
+            Write-Output 'Containers, network, data volume and project images removed.'
         }
         'restart' {
             $container = Invoke-Compose ps --all --quiet app

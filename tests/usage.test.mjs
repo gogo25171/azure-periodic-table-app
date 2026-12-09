@@ -16,6 +16,7 @@ process.env.NEXT_PUBLIC_ENABLE_MCP = 'true';
 process.env.NEXT_PUBLIC_SITE_URL = 'https://tables.example/';
 process.env.NEXT_PUBLIC_LOG_LEVEL = 'silent';
 process.env.OPENAI_API_KEY = 'sk-test';
+process.env.CHAT_ENABLED = 'true';
 process.env.CHAT_QUOTA_PER_MINUTE = '1';
 
 const usage = loadTsModule(path.join(ROOT, 'src', 'server', 'usage.ts'));
@@ -166,4 +167,20 @@ test('a failing Umami never breaks the request', async () => {
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test('the usage switch of the runtime settings stops every server event', async () => {
+  const { settingsStore } = loadTsModule(path.join(ROOT, 'src', 'server', 'settings.ts'));
+  settingsStore().update({ usage: { enabled: false } });
+  try {
+    assert.equal(usage.usageTrackingActive(), false);
+    const events = await captureEvents(async () => {
+      await mcp('tools/call', { name: 'search_resources', arguments: { query: 'dns' } });
+      await usage.recordUsage([{ name: 'x' }], { hostname: 'h', url: '/' });
+    });
+    assert.deepEqual(events, []);
+  } finally {
+    settingsStore().reset();
+  }
+  assert.equal(usage.usageTrackingActive(), true);
 });

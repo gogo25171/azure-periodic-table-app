@@ -78,6 +78,8 @@ plugins:
             Languages: Langues
             Admin dashboard: Interface admin
             MCP server: Serveur MCP
+            REST API: API REST
+            Access, tokens and runtime settings: Accès, jetons et réglages
             Usage tracking: Suivi d'usage
             Deployment: Déploiement
             Docker: Docker
@@ -87,6 +89,7 @@ plugins:
             Overview: Vue d'ensemble
             Adding new providers: Ajouter un fournisseur
             Adding new resources: Ajouter une ressource
+            Extending the API and the admin: Étendre l'API et l'admin
             Tooling and CI: Outillage et CI
             Extending the app: Étendre l'application
             Reference: Référence
@@ -158,6 +161,8 @@ nav:
       - Languages: features/languages.md
       - Admin dashboard: features/admin.md
       - MCP server: features/mcp.md
+      - REST API: features/rest-api.md
+      - Access, tokens and runtime settings: features/access-control.md
       - Usage tracking: features/usage-tracking.md
   - Deployment:
       - Docker: deployment/docker.md
@@ -167,6 +172,7 @@ nav:
       - Overview: contributing/index.md
       - Adding new providers: contributing/adding-providers.md
       - Adding new resources: contributing/adding-resources.md
+      - Extending the API and the admin: contributing/api-extensions.md
       - Tooling and CI: contributing/tooling.md
       - Extending the app: contributing/extending.md
       - Update checklist: contributing/maintenance.md

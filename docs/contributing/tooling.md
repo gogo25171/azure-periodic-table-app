@@ -68,9 +68,20 @@ node --test tests/i18n.test.mjs  # a single file
 | `tests/detect-resources.test.mjs` | The registry diff behind `yarn detect:resources`: coverage, new and stale resources, suggested categories, payload shape. |
 | `tests/i18n.test.mjs` | Dictionary parity between languages, no empty string, matching placeholders. |
 | `tests/config.test.mjs` | The environment variable defaults of the header and the branding block. |
+| `tests/settings.test.mjs` | Runtime settings: environment defaults, validated updates, pruning, persistence in `DATA_DIR`, corrupt files, `DATA_DIR` rules, public settings. |
+| `tests/tokens.test.mjs` | API tokens: `API_TOKENS` parsing, hashing, constant-time lookup, creation, revocation, `tokens.json` (hashes only). |
+| `tests/access.test.mjs` | Access modes, Bearer tokens, origin check, client address, rate limiter windows, error answers. |
+| `tests/call-log.test.mjs` | Call log: ring buffer, counters, audit entries, anonymised addresses, JSONL file and rotation. |
+| `tests/admin-api.test.mjs` | Admin authentication and the settings, tokens and audit routes; no password or secret in any answer or log. |
+| `tests/rest-api.test.mjs` | The `/api/v1` handlers, their access modes and rate limits, the MCP route under the same protection, and the OpenAPI document against the route files. |
 
 Tests load the TypeScript sources directly through `scripts/lib/load-ts.mjs`,
-so they always run against the real code rather than a copy.
+so they always run against the real code rather than a copy. Route handlers are
+called directly with `Request` objects, without a running server or network.
+`scripts/run-tests.mjs` removes the runtime-setting variables (`DATA_DIR`,
+`API_TOKENS`, `MCP_*`, `API_*`...) from the environment of the tests, so a
+local `.env` neither changes their expectations nor lets them write into a
+real data directory.
 
 ## Dependency reports
 

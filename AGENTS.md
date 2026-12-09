@@ -72,7 +72,7 @@ Adding a provider touches ten places — run `yarn add:provider` rather than doi
 
 [src/lib/data-audit.ts](src/lib/data-audit.ts) holds every dataset rule (duplicate ids, missing fields, wrong Terraform namespace, foreign provider keywords, icon files, URL scheme...). It is consumed by two front-ends:
 
-- [/api/admin/audit](src/app/api/admin/audit/route.ts) → the `/admin` dashboard, gated by the server-side `ADMIN_PASSWORD` (empty means disabled, the route answers 404).
+- [/api/admin/audit](src/app/api/admin/audit/route.ts) → the `/admin` dashboard, gated by the server-side `ADMIN_PASSWORD` (empty means disabled, the route answers 404) through [admin-auth.ts](src/server/admin-auth.ts).
 - [scripts/validate-data.mjs](scripts/validate-data.mjs) → the CLI and CI, which loads the TypeScript through [scripts/lib/load-ts.mjs](scripts/lib/load-ts.mjs) (a `ts.transpileModule` + require shim, no build step).
 
 Severity contract: `error` means the app misbehaves (CI fails), `warning` means a data gap, `info` is cosmetic.
@@ -103,19 +103,33 @@ Icons are referenced by an `icon` path string on each `Item`, resolved against `
 
 `next.config.js` sets `images.unoptimized` with an `imgix` loader pointed at `onwardplatforms.github.io`; `output: 'export'` is commented out, and static export would break the `fs`-based snippet reads in the resource route.
 
+### Server layer: runtime settings, tokens, MCP, REST API (`src/server/`)
+
+Server-only modules shared by `/api/mcp`, the REST API `/api/v1/*`, `/api/generate` and the admin routes (overview: [docs/reference/architecture.md](docs/reference/architecture.md#server-layer-mcp-rest-api-and-admin); extension guide: [docs/contributing/api-extensions.md](docs/contributing/api-extensions.md)):
+
+- [settings.ts](src/server/settings.ts): runtime settings (switches, access modes, rate limits of `mcp`, `api`, `chat`, `usage`). Environment variables give the defaults; `/admin` saves overrides (zod-validated, pruned back to the defaults) in `<DATA_DIR>/settings.json` or in memory. Read them per request with `getSettings()`, never at module load. Never store a secret there.
+- [tokens.ts](src/server/tokens.ts): API tokens from `API_TOKENS` and from `/admin`; only SHA-256 hashes are kept (memory and `tokens.json`), lookups compare every hash in constant time, a created secret is returned once.
+- [access.ts](src/server/access.ts): `protect()` applies switch (404) → origin (403, MCP) → Bearer token (401 in token mode) → per-client fixed-window rate limit (429); also `jsonResponse` / `errorResponse`.
+- [call-log.ts](src/server/call-log.ts): every MCP, REST, chat and admin call plus settings changes (token names, never values; addresses as salted hashes), ring buffer + counters + optional rotated `calls.jsonl`.
+- [rest-api.ts](src/server/rest-api.ts): the `restRoutes` registry from which the route handlers (`export const GET = restHandler('<name>')` in `src/app/api/v1/**/route.ts`) and `/api/v1/openapi.json` are both built; `tests/rest-api.test.mjs` checks route files against the registry. [catalog-views.ts](src/server/catalog-views.ts) holds the JSON shared with the MCP tools.
+- [admin-auth.ts](src/server/admin-auth.ts) (404 without `ADMIN_PASSWORD`, same origin, JSON only, size cap, rate limit, constant-time password) guards `/api/admin/{audit,settings,tokens}`; [admin-status.ts](src/server/admin-status.ts) builds the status and warnings of the *API, MCP and features* section ([access-panel.tsx](src/app/admin/access-panel.tsx)).
+- The browser learns the switches from `GET /api/settings/public` ([public-settings.ts](src/server/public-settings.ts), `usePublicSettings()` in [src/lib/use-public-settings.ts](src/lib/use-public-settings.ts)): the Connect an agent button, the chat panel and the Umami script follow it.
+- State is per process ([singleton.ts](src/server/singleton.ts) on `globalThis`, shared by the App and Pages Router bundles); tests reset it with `resetProcessSingleton()`. `DATA_DIR` must not be inside `public/` (refused); Docker Compose mounts the `app-data` volume there.
+- Route files may only export Next route fields (`GET`, `POST`, `runtime`, `dynamic`...): helpers go in `src/server/`. Planned extension points (marked `EXTENSION POINT` in the code): `GET /api/v1/resources/{id}/price` and a `get_price` MCP tool once pricing is merged; AI provider and model of the chat as `chat` settings.
+
 ### Configuration and env-gated features
 
 - `src/config.ts` reads `NEXT_PUBLIC_SHOW_{GITHUB,LINKEDIN,TWITTER,DOCS}` and `NEXT_PUBLIC_{GITHUB,LINKEDIN,TWITTER,DOCS}_URL` to show/hide/retarget the header and share links. Because Next inlines `NEXT_PUBLIC_*` at build time, every variable must be referenced literally — never through a computed key.
 - `src/lib/logger.ts` is the shared leveled logger (`NEXT_PUBLIC_LOG_LEVEL`, `warn` in production).
-- AI chat ([chatbox.tsx](src/components/chatbox.tsx) → [src/pages/api/generate.tsx](src/pages/api/generate.tsx), a Pages-Router API route proxying streamed OpenAI completions) is off by default via `ENABLE_CHAT = false` in `constants.ts` and needs `OPENAI_API_KEY`; [chat-quota.ts](src/server/chat-quota.ts) limits each visitor (in-memory counters, 429 with `Retry-After`).
-- MCP server for coding agents: `POST /api/mcp` ([route.ts](src/app/api/mcp/route.ts), stateless Streamable HTTP) serves the tools of [catalog-mcp.ts](src/server/catalog-mcp.ts) over [src/lib/catalog.ts](src/lib/catalog.ts); off unless `NEXT_PUBLIC_ENABLE_MCP=true`, which also shows the "Connect an agent" button.
-- Usage tracking ([analytics.ts](src/lib/analytics.ts) in the browser, [src/server/usage.ts](src/server/usage.ts) for the MCP and chat routes) posts to a self-hosted Umami, off unless `NEXT_PUBLIC_UMAMI_SCRIPT_URL` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` are set; event names live in `UsageEvent`. Google Analytics in `layout.tsx` is loaded only when `GA_TRACKING_ID` is set (read at build time for the static pages).
+- AI chat ([chatbox.tsx](src/components/chatbox.tsx) → [src/pages/api/generate.tsx](src/pages/api/generate.tsx), a Pages-Router API route proxying streamed OpenAI completions) is off by default (runtime setting `chat.enabled`: `CHAT_ENABLED`, else `ENABLE_CHAT = false` in `constants.ts`) and needs `OPENAI_API_KEY`; its per-visitor quota uses `createQuota` of [chat-quota.ts](src/server/chat-quota.ts) through the shared limiter (in-memory counters, 429 with `Retry-After`).
+- MCP server for coding agents: `POST /api/mcp` ([route.ts](src/app/api/mcp/route.ts), stateless Streamable HTTP) serves the tools of [catalog-mcp.ts](src/server/catalog-mcp.ts) over [src/lib/catalog.ts](src/lib/catalog.ts); off unless the runtime setting `mcp.enabled` is on (`MCP_ENABLED`, else `NEXT_PUBLIC_ENABLE_MCP`, or `/admin`). See the server layer below.
+- Usage tracking ([analytics.ts](src/lib/analytics.ts) in the browser, [src/server/usage.ts](src/server/usage.ts) for the MCP and chat routes) posts to a self-hosted Umami, off unless `NEXT_PUBLIC_UMAMI_SCRIPT_URL` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` are set, and pausable at runtime (`usage.enabled`: `USAGE_TRACKING_ENABLED` or `/admin`); event names live in `UsageEvent`. Google Analytics in `layout.tsx` is loaded only when `GA_TRACKING_ID` is set (read at build time for the static pages).
 - PNG export ([download.tsx](src/components/download.tsx)) waits for every `<img>` of `#exportable-table-container` to settle, then rasterizes it with html2canvas — any DOM change to that container's id affects the exported image. Only the visible view is mounted, so it alone carries that id; its `data-export-name` names the PNG.
 - `.env.example` documents every variable; the reference is [docs/reference/environment-variables.md](docs/reference/environment-variables.md).
 
 ## Updating the project
 
-When asked to *update* the project (« mets à jour »), walk [docs/contributing/maintenance.md](docs/contributing/maintenance.md): it lists every check that is still manual (data warnings, the weekly snippet PR, new and retired services, preview API versions, icons, dependencies, docs). Report what each step found and add a step there whenever something new needs a human.
+When asked to *update* the project (« mets à jour »), walk [docs/contributing/maintenance.md](docs/contributing/maintenance.md): it lists every check that is still manual (data warnings, the weekly snippet PR, new and retired services, preview API versions, icons, dependencies, API access and tokens, docs). Report what each step found and add a step there whenever something new needs a human.
 
 ## Conventions
 

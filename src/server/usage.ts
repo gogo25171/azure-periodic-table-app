@@ -3,6 +3,7 @@
 import { after } from 'next/server';
 import { analyticsEnabled, umamiConfig, type EventData } from '@/lib/analytics';
 import { logger } from '@/lib/logger';
+import { getSettings } from './settings';
 
 /**
  * Server-side usage events (MCP calls, chat questions), sent to the Umami
@@ -80,12 +81,20 @@ export async function sendServerEvent(record: UsageRecord, context: EventContext
 }
 
 /**
+ * Umami is configured (build time) and the usage tracking switch of /admin is
+ * on (runtime).
+ */
+export function usageTrackingActive(): boolean {
+  return analyticsEnabled && getSettings().usage.enabled;
+}
+
+/**
  * Sends the events; the promise never rejects. Pages Router API routes, where
  * `after()` is not supported, call it without awaiting so the response is not
- * delayed. Does nothing while Umami is off.
+ * delayed. Does nothing while Umami or the usage switch is off.
  */
 export async function recordUsage(records: UsageRecord[], context: EventContext): Promise<void> {
-  if (!analyticsEnabled || records.length === 0) return;
+  if (records.length === 0 || !usageTrackingActive()) return;
   await Promise.all(records.map((record) => sendServerEvent(record, context)));
 }
 
@@ -95,7 +104,7 @@ export async function recordUsage(records: UsageRecord[], context: EventContext)
  * the events are sent right away instead, without being awaited.
  */
 export function recordUsageAfterResponse(records: UsageRecord[], context: EventContext): void {
-  if (!analyticsEnabled || records.length === 0) return;
+  if (records.length === 0 || !usageTrackingActive()) return;
   try {
     after(() => recordUsage(records, context));
   } catch {

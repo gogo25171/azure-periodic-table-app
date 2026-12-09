@@ -67,16 +67,57 @@ flowchart LR
   filesystem check for icons) and by the CLI, which loads the TypeScript
   through `scripts/lib/load-ts.mjs`.
 
+## Server layer: MCP, REST API and admin
+
+`src/server/` holds the code that only runs on the server and is shared by the
+MCP route, the REST API, the chat route and the admin routes.
+
+```mermaid
+flowchart LR
+    C["lib/catalog.ts"] --> V["server/catalog-views.ts"]
+    V --> MCP["/api/mcp (catalog-mcp.ts)"]
+    V --> REST["/api/v1/* (rest-api.ts)"]
+    MCP --> P["server/access.ts: switch, origin, token, rate limit"]
+    REST --> P
+    P --> ST["server/settings.ts"]
+    P --> TK["server/tokens.ts"]
+    P --> LG["server/call-log.ts"]
+    ADM["/api/admin/{settings,tokens}"] --> ST
+    ADM --> TK
+    ADM --> LG
+    ST --> PUB["/api/settings/public"]
+    PUB --> UI["Connect an agent, chat panel, Umami script"]
+    ST --> DD["DATA_DIR: settings.json, tokens.json, calls.jsonl"]
+    TK --> DD
+    LG --> DD
+```
+
+- **Runtime settings** (`settings.ts`) take their defaults from the
+  environment and the overrides saved from `/admin`; routes read them per
+  request with `getSettings()`, so a change needs no restart or rebuild.
+- **Tokens** (`tokens.ts`) come from `API_TOKENS` and from `/admin`; only
+  SHA-256 hashes are kept.
+- **State is per process** (`singleton.ts` keeps one copy on `globalThis`
+  for the App Router and Pages Router bundles): run one instance.
+- The REST routes are one registry (`restRoutes`) from which the handlers and
+  the OpenAPI document are both built.
+
+See [Access, tokens and runtime settings](../features/access-control.md),
+[REST API](../features/rest-api.md) and
+[Extending the API and the admin](../contributing/api-extensions.md).
+
 ## Directory map
 
 | Path | Role |
 | --- | --- |
 | `src/app/data/` | One dataset per provider. |
-| `src/app/constants.ts` | `Categories` enum and `ENABLE_CHAT`. |
+| `src/app/constants.ts` | `Categories` enum and `ENABLE_CHAT` (default of `CHAT_ENABLED`). |
 | `src/config.ts` | Site configuration, social links, category colours. |
 | `src/i18n/` | Dictionaries and language context. |
 | `src/lib/data-audit.ts` | Dataset rules shared by the dashboard and the CLI. |
 | `src/lib/logger.ts` | Leveled logger driven by `NEXT_PUBLIC_LOG_LEVEL`. |
+| `src/server/` | Server-only layer: runtime settings, tokens, access checks, call log, MCP tools, REST registry, admin checks. |
+| `src/app/api/` | Route handlers: `mcp`, `v1/*` (REST), `admin/*`, `settings/public`; `src/pages/api/generate.tsx` is the chat. |
 | `src/components/` | UI, including `table-wrapper.tsx` and `sidebar.tsx`. |
 | `scripts/` | Node CLIs: data checks, resource and provider scaffolding, dependencies. |
 | `python/` | Terraform snippet collectors. |

@@ -13,11 +13,13 @@ import {
 } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { UsageEvent, trackEvent } from '@/lib/analytics';
-import { mcpConfig } from '@/lib/mcp-config';
+import { usePublicSettings } from '@/lib/use-public-settings';
 import { prefix } from '@/prefix';
 import { useTranslation } from '@/i18n/LanguageContext';
 
 const SERVER_NAME = 'cloud-table';
+/** Environment variable the setup commands read the token from, in token mode. */
+const TOKEN_VARIABLE = 'CLOUD_TABLE_TOKEN';
 const AGENTS = ['Claude Code', 'Codex'] as const;
 
 /** Model Context Protocol logo. */
@@ -60,12 +62,15 @@ function Snippet({ label, text, copyLabel }: { label: string; text: string; copy
 /**
  * "Connect an agent" button of the top bar: shows how to register the MCP
  * server of this deployment in Claude Code, Codex or VS Code. Hidden unless
- * NEXT_PUBLIC_ENABLE_MCP is true.
+ * the MCP switch of the runtime settings is on (MCP_ENABLED, or /admin).
  */
 export function ConnectAgent() {
   const [endpoint, setEndpoint] = useState('');
   const t = useTranslation();
-  if (!mcpConfig.enabled) return null;
+  const { mcp } = usePublicSettings();
+  if (!mcp.enabled) return null;
+  const withToken = mcp.access === 'token';
+  const tokenHeader = `"Authorization: Bearer $${TOKEN_VARIABLE}"`;
 
   return (
     <Dialog
@@ -86,6 +91,11 @@ export function ConnectAgent() {
           <DialogTitle>{t('mcp.title')}</DialogTitle>
           <DialogDescription>{t('mcp.description')}</DialogDescription>
         </DialogHeader>
+        {withToken && (
+          <p className="rounded-md border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
+            {t('mcp.tokenRequired', { variable: TOKEN_VARIABLE })}
+          </p>
+        )}
         <Tabs defaultValue={AGENTS[0]} className="min-w-0">
           <TabsList aria-label={t('mcp.chooseAgent')}>
             {AGENTS.map((agent) => (
@@ -96,8 +106,8 @@ export function ConnectAgent() {
             const cli = agent === 'Codex' ? 'codex' : 'claude';
             const command =
               agent === 'Codex'
-                ? `codex mcp add ${SERVER_NAME} --url ${endpoint}`
-                : `claude mcp add --transport http ${SERVER_NAME} ${endpoint}`;
+                ? `codex mcp add ${SERVER_NAME} --url ${endpoint}${withToken ? ` --bearer-token-env-var ${TOKEN_VARIABLE}` : ''}`
+                : `claude mcp add --transport http ${SERVER_NAME} ${endpoint}${withToken ? ` --header ${tokenHeader}` : ''}`;
             const prompt = t('mcp.prompt', {
               agent,
               check: `${cli} mcp get ${SERVER_NAME}`,

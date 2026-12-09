@@ -9,7 +9,7 @@ import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import TableWrapper from '@/components/table-wrapper';
 import NavigationProgress from '@/components/navigation-progress';
-import { analyticsEnabled, umamiConfig } from '@/lib/analytics';
+import { UmamiScript } from '@/components/umami-script';
 
 declare global {
   interface Window {
@@ -61,14 +61,6 @@ export default function RootLayout({
       style={{ width: '100%' }}
       suppressHydrationWarning
     >
-      {analyticsEnabled && (
-        <Script
-          defer
-          strategy="afterInteractive"
-          src={umamiConfig.scriptUrl}
-          data-website-id={umamiConfig.websiteId}
-        />
-      )}
       {gaTrackingId && (
         <>
           <Script
@@ -88,6 +80,7 @@ export default function RootLayout({
         </>
       )}
       <body className={inter.className} style={{ width: '100%' }}>
+        <UmamiScript />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <LanguageProvider>
             <NavigationProgress />

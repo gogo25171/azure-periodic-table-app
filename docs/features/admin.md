@@ -20,9 +20,17 @@ Restart the server and open <http://localhost:3000/admin>.
     is the default. The variable is read on every request, so setting it on a
     running container only needs a restart, not a rebuild.
 
-The password is posted to `/api/admin/audit`, compared server side, and the
-report is computed there as well. There is no session and no cookie: closing
-the page locks it again.
+The password is posted to `/api/admin/audit`, compared server side in constant
+time, and the report is computed there as well. There is no session and no
+cookie: closing the page locks it again. Admin requests must be JSON, come
+from the site itself and stay under a per-address rate limit (20 per minute),
+which slows down password guessing; see
+[Admin authentication](access-control.md#admin-authentication).
+
+Below the report, the **API, MCP and features** section turns the MCP server,
+the REST API, the chat and usage tracking on or off, sets their access modes
+and limits, manages API tokens and shows the call log, without a redeploy:
+see [Access, tokens and runtime settings](access-control.md).
 
 ## What is checked
 

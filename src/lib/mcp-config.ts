@@ -1,15 +1,10 @@
 /* src/lib/mcp-config.ts */
 
-import { envFlag } from '@/config';
-
-/**
- * The MCP server (`POST /api/mcp`) and its "Connect an agent" button are off
- * by default. NEXT_PUBLIC_ENABLE_MCP is inlined at build time, in the browser
- * bundle and in the route alike, so both always agree.
+/*
+ * Address helpers of the MCP route and the REST API. Whether the MCP server is
+ * on is a runtime setting now (src/server/settings.ts: MCP_ENABLED, then the
+ * build-time NEXT_PUBLIC_ENABLE_MCP, then /admin).
  */
-export const mcpConfig = {
-  enabled: envFlag(process.env.NEXT_PUBLIC_ENABLE_MCP, false),
-};
 
 function firstValue(value: string | null): string | undefined {
   return value?.split(',')[0]?.trim() || undefined;
