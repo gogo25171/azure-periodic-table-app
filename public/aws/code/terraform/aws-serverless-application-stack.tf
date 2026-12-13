@@ -1,6 +1,6 @@
 data "aws_partition" "current" {}
-data "aws_region" "current" {}
 
+data "aws_region" "current" {}
 
 resource "aws_serverlessapplicationrepository_cloudformation_stack" "postgres-rotator" {
   name           = "sar-${local.naming_suffix}"

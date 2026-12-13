@@ -7,7 +7,7 @@
       "name": "google",
       "repository": "https://github.com/hashicorp/terraform-provider-google"
     },
-    "collectedAt": "2026-12-08T23:31:21Z",
+    "collectedAt": "2026-12-13T11:51:32Z",
     "version": "8.12.0",
     "publishedAt": "2026-11-17T19:43:29Z",
     "ref": "v8.12.0",
@@ -24,10 +24,10 @@
         "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v6.md",
         "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/CHANGELOG_v7.md"
       ],
-      "resources": 36
+      "resources": 42
     },
     "summary": {
-      "resources": 36,
+      "resources": 42,
       "failed": 0
     },
     "resources": {
@@ -45,6 +45,9 @@
       },
       "gcp-bigtable-instance": {
         "type": "google_bigtable_instance"
+      },
+      "gcp-cloud-armor-policy": {
+        "type": "google_compute_security_policy"
       },
       "gcp-cloud-build-trigger": {
         "type": "google_cloudbuild_trigger"
@@ -66,11 +69,20 @@
       "gcp-cloud-run": {
         "type": "google_cloud_run_v2_service"
       },
+      "gcp-cloud-scheduler-job": {
+        "type": "google_cloud_scheduler_job"
+      },
       "gcp-cloud-sql": {
         "type": "google_sql_database_instance"
       },
       "gcp-cloud-storage": {
         "type": "google_storage_bucket"
+      },
+      "gcp-cloud-tasks-queue": {
+        "type": "google_cloud_tasks_queue"
+      },
+      "gcp-composer-environment": {
+        "type": "google_composer_environment"
       },
       "gcp-compute-engine": {
         "type": "google_compute_instance"
@@ -144,17 +156,36 @@
       "gcp-subnet": {
         "type": "google_compute_subnetwork"
       },
+      "gcp-vertex-ai-agent-engine": {
+        "type": "google_vertex_ai_reasoning_engine"
+      },
       "gcp-vertex-ai-endpoint": {
-        "type": "google_vertex_ai_endpoint"
+        "type": "google_vertex_ai_endpoint",
+        "changedIn": "8.12.0",
+        "changedAt": "2026-12-13T11:51:32Z"
       },
       "gcp-vpc": {
         "type": "google_compute_network"
+      },
+      "gcp-workflows-workflow": {
+        "type": "google_workflows_workflow"
       },
       "gcp-workstations-cluster": {
         "type": "google_workstations_workstation_cluster"
       }
     },
     "history": [
+      {
+        "collectedAt": "2026-12-13T11:51:32Z",
+        "version": "8.12.0",
+        "commit": "5d2ae61997230ec12262ca575657308dbcbfa70b",
+        "added": [],
+        "modified": [
+          "gcp-vertex-ai-endpoint"
+        ],
+        "removed": [],
+        "failed": []
+      },
       {
         "collectedAt": "2026-12-08T23:31:21Z",
         "version": "8.12.0",

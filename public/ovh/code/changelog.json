@@ -1,10 +1,76 @@
 {
   "source": "ovh/ovh",
-  "ref": "v2.26.0",
+  "ref": "v2.27.0",
   "files": [
-    "https://github.com/ovh/terraform-provider-ovh/blob/v2.26.0/CHANGELOG.md"
+    "https://github.com/ovh/terraform-provider-ovh/blob/v2.27.0/CHANGELOG.md"
   ],
   "resources": {
+    "ovh_cloud_project": {
+      "firstSeen": "0.29.0",
+      "total": 13,
+      "changes": [
+        {
+          "version": "2.13.1",
+          "date": "2026-04-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project`: Make sure project is really delivered after order"
+        },
+        {
+          "version": "2.13.0",
+          "date": "2026-04-10",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project`: Add client-side `deletion_protection` attribute"
+        },
+        {
+          "version": "1.1.0",
+          "date": "2024-11-19",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project`: Add an example of cloud project creation with a pre-existing vRack"
+        },
+        {
+          "version": "1.0.0",
+          "date": "2024-10-21",
+          "kind": "breaking",
+          "text": "`r/ovh_cloud_project`: BREAKING CHANGE Fix resource import and use `project_id` as ID. This is a breaking change because the ID of the resource has been modified, but already existing resources will continue working."
+        },
+        {
+          "version": "0.49.0",
+          "date": "2024-09-11",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project`: Fetch plan configurations when reading orders"
+        },
+        {
+          "version": "0.46.1",
+          "date": "2024-07-08",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project`: Retrieve order information when reading the resource to avoid re-creation"
+        },
+        {
+          "version": "0.45.0",
+          "date": "2024-05-21",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project`: Fix example of project ordering with HDS certification"
+        },
+        {
+          "version": "0.37.0",
+          "date": "2024-02-14",
+          "kind": "bugfix",
+          "text": "`r/ovh_cloud_project`: Fix bug on project creation"
+        },
+        {
+          "version": "0.37.0",
+          "date": "2024-02-14",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project`: Update documentation page"
+        },
+        {
+          "version": "0.32.0",
+          "date": "2023-07-18",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project`: Add computed identity URN"
+        }
+      ]
+    },
     "ovh_cloud_project_containerregistry": {
       "since": "0.12.0",
       "firstSeen": "0.12.0",
@@ -136,6 +202,37 @@
           "date": "2024-12-17",
           "kind": "bugfix",
           "text": "`r/ovh_cloud_project_failover_ip_attach`: Retry attach if IP is not allocated yet"
+        }
+      ]
+    },
+    "ovh_cloud_project_file_storage_share": {
+      "since": "2.13.0",
+      "firstSeen": "2.13.0",
+      "total": 4,
+      "changes": [
+        {
+          "version": "2.26.0",
+          "date": "2026-11-24",
+          "kind": "docs",
+          "text": "Public Cloud resources migration guide: Map the `replication` block of `ovh_cloud_project_storage` to `ovh_cloud_storage_object_bucket_replication`, `ovh_cloud_project_storage_replication_job` to `ovh_cloud_storage_object_bucket_replication_job`, `ovh_cloud_project_storage_objec…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "deprecation",
+          "text": "`r/ovh_cloud_project_failover_ip_attach`, `r/ovh_cloud_project_file_storage_share`, `r/ovh_cloud_project_file_storage_share_network`, `r/ovh_cloud_project_gateway`, `r/ovh_cloud_project_gateway_interface`, `r/ovh_cloud_project_instance`, `r/ovh_cloud_project_instance_snapshot`,…"
+        },
+        {
+          "version": "2.14.0",
+          "date": "2026-06-12",
+          "kind": "enhancement",
+          "text": "`r/ovh_cloud_project_file_storage_share`: Allow using `share_network_id` as an alternative to `network_id`/`subnet_id`"
+        },
+        {
+          "version": "2.13.0",
+          "date": "2026-04-10",
+          "kind": "feature",
+          "text": "New resource"
         }
       ]
     },
@@ -313,8 +410,14 @@
     "ovh_cloud_project_kube_nodepool": {
       "since": "0.11.0",
       "firstSeen": "0.11.0",
-      "total": 17,
+      "total": 18,
       "changes": [
+        {
+          "version": "2.27.0",
+          "date": "2026-12-09",
+          "kind": "docs",
+          "text": "`r/ovh_cloud_project_kube_nodepool`: Describe `taints`, and add an example that reserves a node pool for the MKS system workloads with a `CriticalAddonsOnly` taint"
+        },
         {
           "version": "2.21.0",
           "date": "2026-09-24",
@@ -368,12 +471,6 @@
           "date": "2024-02-14",
           "kind": "bugfix",
           "text": "`r/ovh_cloud_project_kube_nodepool`: Nodepool are now created with the correct desired_nodes"
-        },
-        {
-          "version": "0.29.0",
-          "date": "2023-03-24",
-          "kind": "enhancement",
-          "text": "`r/ovh_cloud_project_kube_nodepool`: Add acceptance tests for all Managed Kubernetes Service resources"
         }
       ]
     },
@@ -707,11 +804,53 @@
         }
       ]
     },
+    "ovh_dbaas_logs_output_graylog_stream": {
+      "firstSeen": "0.47.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "2.16.0",
+          "date": "2026-07-08",
+          "kind": "enhancement",
+          "text": "`r/ovh_dbaas_logs_output_graylog_stream`: Add `encryption_keys_ids` attribute"
+        },
+        {
+          "version": "2.13.1",
+          "date": "2026-04-22",
+          "kind": "bugfix",
+          "text": "`r/ovh_dbaas_logs_output_graylog_stream`, `r/ovh_dbaas_logs_output_opensearch_alias`: Retry calls to Logs Data Platform streams and aliases"
+        },
+        {
+          "version": "2.7.0",
+          "date": "2025-08-25",
+          "kind": "docs",
+          "text": "`r/ovh_dbaas_logs_output_graylog_stream`: Add import documentation"
+        },
+        {
+          "version": "2.7.0",
+          "date": "2025-08-25",
+          "kind": "docs",
+          "text": "`r/ovh_dbaas_logs_output_graylog_stream`: Fix invalid description of field `title`"
+        },
+        {
+          "version": "0.47.0",
+          "date": "2024-07-19",
+          "kind": "enhancement",
+          "text": "`r/ovh_dbaas_logs_output_graylog_stream`: Added computed property `write_token`"
+        }
+      ]
+    },
     "ovh_dedicated_server_update": {
       "since": "0.6.0",
       "firstSeen": "0.6.0",
-      "total": 9,
+      "total": 10,
       "changes": [
+        {
+          "version": "2.27.0",
+          "date": "2026-12-09",
+          "kind": "bugfix",
+          "text": "`r/ovh_dedicated_server`, `r/ovh_dedicated_server_update`: When IAM takes more than 10 minutes to reflect a new `display_name`, the apply now ends with a warning instead of an error. The server stays in the state, and the resources that depend on it are applied"
+        },
         {
           "version": "2.24.0",
           "date": "2026-10-29",
@@ -886,6 +1025,98 @@
           "date": "2023-03-24",
           "kind": "docs",
           "text": "`r/ovh_iploadbalancing_http_frontend`: Update documentation page"
+        }
+      ]
+    },
+    "ovh_okms": {
+      "since": "0.50.0",
+      "firstSeen": "0.50.0",
+      "total": 3,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "1.1.0",
+          "date": "2024-11-19",
+          "kind": "enhancement",
+          "text": "`r/ovh_okms`: Support the new region name format"
+        },
+        {
+          "version": "0.50.0",
+          "date": "2024-09-20",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "ovh_vps": {
+      "since": "0.41.0",
+      "firstSeen": "0.41.0",
+      "total": 11,
+      "changes": [
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "Resources deleted outside of Terraform are now removed from the state on refresh, so the next plan creates them again instead of failing, and destroying a resource already gone no longer fails. This applies to `r/ovh_cloud_gateway`, `r/ovh_cloud_loadbalancer`, `r/ovh_cloud_loadb…"
+        },
+        {
+          "version": "2.24.0",
+          "date": "2026-10-29",
+          "kind": "bugfix",
+          "text": "`r/ovh_vps`: `do_not_send_password`, which the API does not return, is kept from the state"
+        },
+        {
+          "version": "2.21.0",
+          "date": "2026-09-24",
+          "kind": "enhancement",
+          "text": "`r/ovh_vps`: Accept the `2027v1` value for `model.version`"
+        },
+        {
+          "version": "2.21.0",
+          "date": "2026-09-24",
+          "kind": "docs",
+          "text": "`r/ovh_vps`: Document the `2025v1` and `2027v1` model versions"
+        },
+        {
+          "version": "2.13.0",
+          "date": "2026-04-10",
+          "kind": "bugfix",
+          "text": "`r/ovh_vps`: Use state when `do_not_send_password` field is unknown"
+        },
+        {
+          "version": "2.12.0",
+          "date": "2026-03-11",
+          "kind": "enhancement",
+          "text": "`r/ovh_vps`: Add `do_not_send_password` attribute"
+        },
+        {
+          "version": "2.9.0",
+          "date": "2025-11-04",
+          "kind": "bugfix",
+          "text": "`r/ovh_vps`: Save resource in state before trying to reinstall the VPS"
+        },
+        {
+          "version": "2.6.0",
+          "date": "2025-07-25",
+          "kind": "docs",
+          "text": "`r/ovh_vps`: Add clarifications on image selection"
+        },
+        {
+          "version": "2.5.0",
+          "date": "2025-07-01",
+          "kind": "enhancement",
+          "text": "`r/ovh_vps`: Add fields `public_ssh_key` and `image_id` to allow installation of the server"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2025-03-04",
+          "kind": "docs",
+          "text": "`r/ovh_vps`: Fix typo in documentation"
         }
       ]
     },
