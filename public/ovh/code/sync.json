@@ -7,24 +7,27 @@
       "name": "ovh",
       "repository": "https://github.com/ovh/terraform-provider-ovh"
     },
-    "collectedAt": "2026-12-08T23:31:37Z",
-    "version": "2.26.0",
-    "publishedAt": "2026-11-25T15:21:23Z",
-    "ref": "v2.26.0",
-    "commit": "be5768675df8a283aa653d631ee126b92c90b216",
+    "collectedAt": "2026-12-13T11:51:39Z",
+    "version": "2.27.0",
+    "publishedAt": "2026-12-09T14:53:19Z",
+    "ref": "v2.27.0",
+    "commit": "2cb87c6f679bc1147ffeaf067743bbdd853ddea6",
     "changelog": {
       "files": [
-        "https://github.com/ovh/terraform-provider-ovh/blob/v2.26.0/CHANGELOG.md"
+        "https://github.com/ovh/terraform-provider-ovh/blob/v2.27.0/CHANGELOG.md"
       ],
-      "resources": 20
+      "resources": 25
     },
     "summary": {
-      "resources": 20,
+      "resources": 25,
       "failed": 0
     },
     "resources": {
       "ovh-block-volume": {
         "type": "ovh_cloud_project_volume"
+      },
+      "ovh-cloud-project": {
+        "type": "ovh_cloud_project"
       },
       "ovh-container-registry": {
         "type": "ovh_cloud_project_containerregistry"
@@ -42,6 +45,9 @@
       "ovh-failover-ip": {
         "type": "ovh_cloud_project_failover_ip_attach"
       },
+      "ovh-file-storage-share": {
+        "type": "ovh_cloud_project_file_storage_share"
+      },
       "ovh-gateway": {
         "type": "ovh_cloud_project_gateway"
       },
@@ -56,6 +62,9 @@
       "ovh-load-balancer-frontend": {
         "type": "ovh_iploadbalancing_http_frontend"
       },
+      "ovh-logs-stream": {
+        "type": "ovh_dbaas_logs_output_graylog_stream"
+      },
       "ovh-managed-database": {
         "type": "ovh_cloud_project_database"
       },
@@ -64,6 +73,9 @@
       },
       "ovh-object-storage": {
         "type": "ovh_cloud_project_storage"
+      },
+      "ovh-okms": {
+        "type": "ovh_okms"
       },
       "ovh-private-network": {
         "type": "ovh_cloud_project_network_private"
@@ -87,6 +99,9 @@
       "ovh-ssh-key": {
         "type": "ovh_cloud_project_ssh_key"
       },
+      "ovh-vps": {
+        "type": "ovh_vps"
+      },
       "ovh-vrack-attachment": {
         "type": "ovh_vrack_cloudproject"
       },
@@ -95,6 +110,15 @@
       }
     },
     "history": [
+      {
+        "collectedAt": "2026-12-13T11:51:39Z",
+        "version": "2.27.0",
+        "commit": "2cb87c6f679bc1147ffeaf067743bbdd853ddea6",
+        "added": [],
+        "modified": [],
+        "removed": [],
+        "failed": []
+      },
       {
         "collectedAt": "2026-12-08T23:31:37Z",
         "version": "2.26.0",

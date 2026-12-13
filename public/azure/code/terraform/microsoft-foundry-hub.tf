@@ -8,6 +8,4 @@ resource "azurerm_ai_foundry" "main" {
   identity {
     type = "SystemAssigned"
   }
-
-  tags = var.tags
 }

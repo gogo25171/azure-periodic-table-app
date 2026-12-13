@@ -408,6 +408,103 @@
         }
       ]
     },
+    "google_cloud_scheduler_job": {
+      "firstSeen": "2.14.0",
+      "total": 10,
+      "changes": [
+        {
+          "version": "8.4.0",
+          "date": "2026-09-22",
+          "kind": "bugfix",
+          "text": "cloudscheduler: fixed `google_cloud_scheduler_job` staying paused when the `paused` field is removed from configuration"
+        },
+        {
+          "version": "7.40.0",
+          "date": "2026-07-14",
+          "kind": "bugfix",
+          "text": "cloudscheudler: added retries for \"409: sync mutate calls cannot be queued\" error for `google_cloud_scheduler_job`"
+        },
+        {
+          "version": "7.4.0",
+          "date": "2025-09-23",
+          "kind": "bugfix",
+          "text": "cloudscheduler: fixed a type assertion panic in `google_cloud_scheduler_job` when processing HTTP headers with nil or unexpected data types"
+        },
+        {
+          "version": "4.32.0",
+          "date": "2022-08-15",
+          "kind": "enhancement",
+          "text": "scheduler: added `paused` field to `google_cloud_scheduler_job`"
+        },
+        {
+          "version": "4.32.0",
+          "date": "2022-08-15",
+          "kind": "enhancement",
+          "text": "scheduler: added `state` output field to `google_cloud_scheduler_job`"
+        },
+        {
+          "version": "4.29.0",
+          "date": "2022-07-18",
+          "kind": "bugfix",
+          "text": "cloudscheduler: fixed a diff on the last slash of uri on `google_cloud_scheduler_job`"
+        },
+        {
+          "version": "3.54.0",
+          "date": "2021-01-25",
+          "kind": "enhancement",
+          "text": "cloudscheduler: fixed unnecessary recreate for `google_cloud_scheduler_job`"
+        },
+        {
+          "version": "3.6.0",
+          "date": "2020-01-29",
+          "kind": "enhancement",
+          "text": "scheduler: Added `attempt_deadline` to `google_cloud_scheduler_job`."
+        },
+        {
+          "version": "2.17.0",
+          "date": "2019-10-08",
+          "kind": "bugfix",
+          "text": "cloudscheduler: Fixed permadiff for `app_engine_http_target.app_engine_routing` on `google_cloud_scheduler_job`"
+        },
+        {
+          "version": "2.14.0",
+          "date": "2019-08-28",
+          "kind": "enhancement",
+          "text": "scheduler: Add support for `oauth_token` and `oidc_token` on resource `google_cloud_scheduler_job`"
+        }
+      ]
+    },
+    "google_cloud_tasks_queue": {
+      "since": "3.1.0",
+      "firstSeen": "3.1.0",
+      "total": 4,
+      "changes": [
+        {
+          "version": "7.21.0",
+          "date": "2026-02-24",
+          "kind": "bugfix",
+          "text": "cloudrun: fixed perma-diff on `http_target.uri_override.query_override` in `google_cloud_tasks_queue`"
+        },
+        {
+          "version": "6.1.0",
+          "date": "2024-09-04",
+          "kind": "enhancement",
+          "text": "cloudtasks: added `http_target` field to `google_cloud_tasks_queue` resource"
+        },
+        {
+          "version": "4.76.0",
+          "date": "2023-07-31",
+          "kind": "bugfix",
+          "text": "cloudtasks: suppressed time-unit permadiffs on `google_cloud_tasks_queue` min and max backoff settings"
+        },
+        {
+          "version": "3.1.0",
+          "date": "2019-12-05",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
     "google_cloudbuild_trigger": {
       "since": "1.13.0",
       "firstSeen": "1.13.0",
@@ -539,6 +636,73 @@
           "date": "2024-07-15",
           "kind": "bugfix",
           "text": "cloudfunctions2: fixed permadiffs on `service_config.environment_variables` field in `google_cloudfunctions2_function` resource"
+        }
+      ]
+    },
+    "google_composer_environment": {
+      "since": "1.18.0",
+      "firstSeen": "1.18.0",
+      "total": 38,
+      "changes": [
+        {
+          "version": "7.28.0",
+          "date": "2026-04-14",
+          "kind": "enhancement",
+          "text": "composer: increased `google_composer_environment` default delete timeout to 120m from 30m"
+        },
+        {
+          "version": "7.15.0",
+          "date": "2026-01-06",
+          "kind": "enhancement",
+          "text": "composer: added new enum `ENVIRONMENT_SIZE_EXTRA_LARGE` to `environment_size` field to `google_composer_environment` resource"
+        },
+        {
+          "version": "6.46.0",
+          "date": "2025-07-29",
+          "kind": "bugfix",
+          "text": "composer: fixed updates failing for `google_composer_environment` `recovery_config` with explicitly disabled scheduled snapshots"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-01-06",
+          "kind": "enhancement",
+          "text": "composer: added `airflow_metadata_retention_config` field to `google_composer_environment`"
+        },
+        {
+          "version": "6.13.0",
+          "date": "2024-12-09",
+          "kind": "enhancement",
+          "text": "composer: added multiple composer 3 related fields to `google_composer_environment` (GA)"
+        },
+        {
+          "version": "6.5.0",
+          "date": "2024-09-30",
+          "kind": "enhancement",
+          "text": "composer: promoted `config.workloads_config.cloud_data_lineage_integration` field in `google_composer_environment` resource to GA"
+        },
+        {
+          "version": "6.0.0",
+          "date": "2024-08-26",
+          "kind": "breaking",
+          "text": "composer: `ip_allocation_policy = []` in `google_composer_environment` is no longer valid configuration. Removing the field from configuration should not produce a diff."
+        },
+        {
+          "version": "5.28.0",
+          "date": "2024-05-06",
+          "kind": "enhancement",
+          "text": "composer: promoted `config.software_config.image_version` in-place update to GA in resource `google_composer_environment`"
+        },
+        {
+          "version": "5.22.0",
+          "date": "2024-03-26",
+          "kind": "enhancement",
+          "text": "composer: added field `count` to validate number of DAG processors in `google_composer_environment`"
+        },
+        {
+          "version": "5.19.0",
+          "date": "2024-03-04",
+          "kind": "enhancement",
+          "text": "composer: added validations for composer 2/3 only fields in `google_composer_environment`"
         }
       ]
     },
@@ -1002,6 +1166,73 @@
           "date": "2023-01-30",
           "kind": "enhancement",
           "text": "compute: added `tcp_time_wait_timeout_sec` field to `google_compute_router_nat` resource"
+        }
+      ]
+    },
+    "google_compute_security_policy": {
+      "since": "1.9.0",
+      "firstSeen": "1.9.0",
+      "total": 41,
+      "changes": [
+        {
+          "version": "8.11.0",
+          "date": "2026-11-10",
+          "kind": "enhancement",
+          "text": "compute: added `ASN` option to `enforce_on_key` and `enforce_on_key_configs.enforce_on_key_type` fields in `google_compute_security_policy`, `google_compute_security_policy_rule`, `google_compute_region_security_policy`, and `google_compute_region_security_policy_rule` resources"
+        },
+        {
+          "version": "8.8.0",
+          "date": "2026-10-21",
+          "kind": "enhancement",
+          "text": "compute: promoted `preconfigured_waf_config.exclusion.request_body` field to GA for `google_compute_security_policy_rule` and `google_compute_region_security_policy_rule`, `rule.preconfigured_waf_config.exclusion.request_body` for `google_compute_security_policy`, and `rules.pre…"
+        },
+        {
+          "version": "8.6.0",
+          "date": "2026-10-06",
+          "kind": "enhancement",
+          "text": "compute: added `request_body` field to `google_compute_security_policy` resource"
+        },
+        {
+          "version": "7.45.0",
+          "date": "2026-08-18",
+          "kind": "bugfix",
+          "text": "compute: fixed permadiff on `adaptive_protection_config.layer_7_ddos_defense_config.enable` in `google_compute_security_policy` when field is not set in config"
+        },
+        {
+          "version": "7.42.0",
+          "date": "2026-07-28",
+          "kind": "bugfix",
+          "text": "compute: fixed an issue where diffs in `google_compute_security_policy` were not detected"
+        },
+        {
+          "version": "7.37.0",
+          "date": "2026-06-16",
+          "kind": "bugfix",
+          "text": "compute: fixed rules in `google_compute_security_policy` being unnecessarily recreated due to TypeSet hash instability"
+        },
+        {
+          "version": "7.32.0",
+          "date": "2026-05-12",
+          "kind": "bugfix",
+          "text": "compute: fixed permadiff when removing `preconfigured_waf_config` from a `google_compute_security_policy` rule"
+        },
+        {
+          "version": "7.28.0",
+          "date": "2026-04-14",
+          "kind": "enhancement",
+          "text": "compute: increased `google_compute_security_policy` default timeout to 60m from 30m"
+        },
+        {
+          "version": "7.27.0",
+          "date": "2026-04-07",
+          "kind": "bugfix",
+          "text": "compute: fixed a permadiff on the `adaptive_protection_config` field in `google_compute_security_policy` resource"
+        },
+        {
+          "version": "7.26.0",
+          "date": "2026-03-31",
+          "kind": "bugfix",
+          "text": "compute: fixed invalid update mask used for `rate_limit_options` field in `google_compute_security_policy` and `google_compute_security_policy_rule` resources"
         }
       ]
     },
@@ -2260,6 +2491,140 @@
           "date": "2022-10-31",
           "kind": "feature",
           "text": "New resource"
+        }
+      ]
+    },
+    "google_vertex_ai_reasoning_engine": {
+      "since": "7.6.0",
+      "firstSeen": "7.6.0",
+      "total": 18,
+      "changes": [
+        {
+          "version": "8.11.0",
+          "date": "2026-11-10",
+          "kind": "enhancement",
+          "text": "vertexai: added `spec.context_spec.memory_bank_config.customization_configs.generate_memories_examples.conversation_source.events.content.parts.speech_metadata` field to `google_vertex_ai_reasoning_engine` resource"
+        },
+        {
+          "version": "8.9.0",
+          "date": "2026-10-27",
+          "kind": "bugfix",
+          "text": "vertexai: fixed an issue where `GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY` environment variable in `google_vertex_ai_reasoning_engine` was ignored in state when explicitly configured"
+        },
+        {
+          "version": "8.2.0",
+          "date": "2026-09-08",
+          "kind": "enhancement",
+          "text": "vertexai: added `audio_transcription` field to `google_vertex_ai_reasoning_engine` resource"
+        },
+        {
+          "version": "8.2.0",
+          "date": "2026-09-08",
+          "kind": "enhancement",
+          "text": "vertexai: added `context_spec` field to `google_vertex_ai_reasoning_engine`"
+        },
+        {
+          "version": "8.1.0",
+          "date": "2026-09-01",
+          "kind": "enhancement",
+          "text": "vertexai: added `spec.build_spec.service_account` field to `google_vertex_ai_reasoning_engine`"
+        },
+        {
+          "version": "8.1.0",
+          "date": "2026-09-01",
+          "kind": "enhancement",
+          "text": "vertexai: added `spec.deployment_spec.agent_gateway_config` field to `google_vertex_ai_reasoning_engine`"
+        },
+        {
+          "version": "8.1.0",
+          "date": "2026-09-01",
+          "kind": "enhancement",
+          "text": "vertexai: added `spec.source_code_spec.agent_config_source` field to `google_vertex_ai_reasoning_engine`"
+        },
+        {
+          "version": "8.1.0",
+          "date": "2026-09-01",
+          "kind": "enhancement",
+          "text": "vertexai: promoted `build_spec` to GA in `google_vertex_ai_reasoning_engine`"
+        },
+        {
+          "version": "7.45.0",
+          "date": "2026-08-18",
+          "kind": "enhancement",
+          "text": "vertexai: added `spec.container_spec.port` field to `google_vertex_ai_reasoning_engine` resource"
+        },
+        {
+          "version": "7.43.0",
+          "date": "2026-08-04",
+          "kind": "enhancement",
+          "text": "vertexai: added `traffic_config` field and live traffic split update support to `google_vertex_ai_reasoning_engine`"
+        }
+      ]
+    },
+    "google_workflows_workflow": {
+      "since": "3.59.0",
+      "firstSeen": "3.59.0",
+      "total": 12,
+      "changes": [
+        {
+          "version": "8.7.0",
+          "date": "2026-10-13",
+          "kind": "bugfix",
+          "text": "workflows: reduced likelihood of name collisions when using a long `name_prefix` on `google_workflows_workflow`"
+        },
+        {
+          "version": "8.0.0",
+          "date": "2026-08-26",
+          "kind": "breaking",
+          "text": "workflows: made `source_contents` a required argument in `google_workflows_workflow` resource."
+        },
+        {
+          "version": "7.43.0",
+          "date": "2026-08-04",
+          "kind": "note",
+          "text": "docs(workflows): added warning to `source_contents` field on `google_workflows_workflow` noting that it will become required in version 8.0.0"
+        },
+        {
+          "version": "6.26.0",
+          "date": "2025-03-18",
+          "kind": "enhancement",
+          "text": "workflows: added `execution_history_level` field to `google_workflows_workflow` resource"
+        },
+        {
+          "version": "6.19.0",
+          "date": "2025-02-03",
+          "kind": "enhancement",
+          "text": "workflows: added `tags` and `workflow_tags` fields to `google_workflows_workflow` resource"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2024-11-11",
+          "kind": "enhancement",
+          "text": "workflows: added `deletion_protection` field to `google_workflows_workflow` resource"
+        },
+        {
+          "version": "5.14.0",
+          "date": "2024-01-29",
+          "kind": "enhancement",
+          "text": "workflows: added `call_log_level` field to `google_workflows_workflow` resource"
+        },
+        {
+          "version": "5.7.0",
+          "date": "2023-11-20",
+          "kind": "enhancement",
+          "text": "workflows: promoted `user_env_vars` field to GA on `google_workflows_workflow` resource"
+        },
+        {
+          "version": "4.64.0",
+          "date": "2023-05-08",
+          "kind": "enhancement",
+          "text": "workflows: added `crypto_key_name` field to `google_workflows_workflow` resource"
+        },
+        {
+          "version": "3.67.0",
+          "date": "2021-05-10",
+          "kind": "enhancement",
+          "text": "workflows: marked `source_contents` and `service_account` as updatable on `google_workflows_workflow`"
         }
       ]
     },

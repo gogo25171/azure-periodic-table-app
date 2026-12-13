@@ -4,12 +4,11 @@ resource "azurerm_cognitive_deployment" "main" {
 
   model {
     format  = "OpenAI"
-    name    = "gpt-4.1"
-    version = "2025-04-14"
+    name    = "text-curie-001"
+    version = "1"
   }
 
   sku {
-    name     = "GlobalStandard"
-    capacity = 10
+    name = "Standard"
   }
 }

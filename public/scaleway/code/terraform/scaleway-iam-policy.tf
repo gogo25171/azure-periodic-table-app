@@ -1,5 +1,5 @@
 data "scaleway_account_project" "default" {
-  name = "pol-${local.naming_suffix}"
+  name = "default"
 }
 
 resource "scaleway_iam_policy" "object_read_only" {
