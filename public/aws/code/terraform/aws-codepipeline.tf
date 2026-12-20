@@ -48,7 +48,7 @@ data "aws_iam_policy_document" "codepipeline_policy" {
 }
 
 data "aws_kms_alias" "s3kmskey" {
-  name = "cp-${local.naming_suffix}"
+  name = "alias/myKmsKey"
 }
 
 resource "aws_codepipeline" "codepipeline" {

@@ -7,7 +7,7 @@
       "name": "azurerm",
       "repository": "https://github.com/hashicorp/terraform-provider-azurerm"
     },
-    "collectedAt": "2026-12-08T23:33:07Z",
+    "collectedAt": "2026-12-20T03:47:22Z",
     "version": "5.16.0",
     "publishedAt": "2026-12-03T17:09:57Z",
     "ref": "v5.16.0",
@@ -21,10 +21,10 @@
         "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v3.md",
         "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v4.md"
       ],
-      "resources": 123
+      "resources": 132
     },
     "summary": {
-      "resources": 141,
+      "resources": 150,
       "failed": 1
     },
     "resources": {
@@ -93,6 +93,11 @@
       },
       "cdn-profile": {
         "type": "azurerm_cdn_profile"
+      },
+      "communication-services": {
+        "type": "azurerm_communication_service",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
       },
       "container-app": {
         "type": "azurerm_container_app",
@@ -202,6 +207,11 @@
       "firewall-policy": {
         "type": "azurerm_firewall_policy"
       },
+      "foundry-model-deployment": {
+        "type": "azurerm_cognitive_deployment",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
+      },
       "front-door": {
         "type": "azurerm_frontdoor",
         "changedIn": "5.16.0",
@@ -251,7 +261,9 @@
         "changedAt": "2026-12-08T23:33:07Z"
       },
       "key-vault": {
-        "type": "azurerm_key_vault"
+        "type": "azurerm_key_vault",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
       },
       "language-service": {
         "type": "azurerm_cognitive_account",
@@ -294,6 +306,11 @@
         "changedIn": "5.16.0",
         "changedAt": "2026-12-08T23:33:07Z"
       },
+      "managed-grafana": {
+        "type": "azurerm_dashboard_grafana",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
+      },
       "managed-identity": {
         "type": "azurerm_user_assigned_identity"
       },
@@ -307,6 +324,16 @@
       },
       "metrics-advisor-service": {
         "type": "azurerm_cognitive_account"
+      },
+      "microsoft-foundry-hub": {
+        "type": "azurerm_ai_foundry",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
+      },
+      "microsoft-foundry-hub-project": {
+        "type": "azurerm_ai_foundry_project",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
       },
       "monitor-action-group": {
         "type": "azurerm_monitor_action_group",
@@ -330,6 +357,11 @@
         "type": "azurerm_network_security_group",
         "changedIn": "5.16.0",
         "changedAt": "2026-12-08T23:33:07Z"
+      },
+      "network-security-perimeter": {
+        "type": "azurerm_network_security_perimeter",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
       },
       "network-watcher": {
         "type": "azurerm_network_watcher"
@@ -379,8 +411,18 @@
         "changedIn": "5.16.0",
         "changedAt": "2026-12-08T23:33:07Z"
       },
+      "private-link-service": {
+        "type": "azurerm_private_link_service",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
+      },
       "provisioning-services-certificate": {
         "type": "azurerm_iothub_dps_certificate"
+      },
+      "proximity-placement-group": {
+        "type": "azurerm_proximity_placement_group",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
       },
       "public-ip-address": {
         "type": "azurerm_public_ip"
@@ -537,6 +579,11 @@
         "changedIn": "5.16.0",
         "changedAt": "2026-12-08T23:33:07Z"
       },
+      "virtual-network-manager": {
+        "type": "azurerm_network_manager",
+        "changedIn": "5.16.0",
+        "changedAt": "2026-12-20T03:47:22Z"
+      },
       "virtual-network-peering": {
         "type": "azurerm_virtual_network_peering"
       },
@@ -572,6 +619,28 @@
       }
     },
     "history": [
+      {
+        "collectedAt": "2026-12-20T03:47:22Z",
+        "version": "5.16.0",
+        "commit": "187f8bf14f3854a60d47942ec23f9fd979e011d1",
+        "added": [],
+        "modified": [
+          "communication-services",
+          "foundry-model-deployment",
+          "key-vault",
+          "managed-grafana",
+          "microsoft-foundry-hub",
+          "microsoft-foundry-hub-project",
+          "network-security-perimeter",
+          "private-link-service",
+          "proximity-placement-group",
+          "virtual-network-manager"
+        ],
+        "removed": [],
+        "failed": [
+          "time-series-insights-environment"
+        ]
+      },
       {
         "collectedAt": "2026-12-08T23:33:07Z",
         "version": "5.16.0",
