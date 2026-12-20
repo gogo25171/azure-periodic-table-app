@@ -10,6 +10,44 @@
     "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/CHANGELOG-v4.md"
   ],
   "resources": {
+    "azurerm_ai_foundry": {
+      "since": "4.19.0",
+      "firstSeen": "4.19.0",
+      "total": 2,
+      "changes": [
+        {
+          "version": "4.38.0",
+          "date": "2025-07-30",
+          "kind": "bugfix",
+          "text": "`azurerm_ai_foundry` - no longer crashes when the `key_vault_id` property is nil"
+        },
+        {
+          "version": "4.19.0",
+          "date": "2025-02-14",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "azurerm_ai_foundry_project": {
+      "since": "4.19.0",
+      "firstSeen": "4.19.0",
+      "total": 2,
+      "changes": [
+        {
+          "version": "4.28.0",
+          "date": "2025-05-09",
+          "kind": "enhancement",
+          "text": "`azurerm_ai_foundry_project` - add support for the `primary_user_assigned_identity` property"
+        },
+        {
+          "version": "4.19.0",
+          "date": "2025-02-14",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
     "azurerm_analysis_services_server": {
       "since": "1.32.0",
       "firstSeen": "1.32.0",
@@ -795,6 +833,110 @@
         }
       ]
     },
+    "azurerm_cognitive_deployment": {
+      "since": "3.37.0",
+      "firstSeen": "3.37.0",
+      "total": 21,
+      "changes": [
+        {
+          "version": "5.10.0",
+          "date": "2026-10-15",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - add support for `spillover_deployment_name` property"
+        },
+        {
+          "version": "5.3.0",
+          "date": "2026-08-27",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - add Resource Identity support"
+        },
+        {
+          "version": "4.69.0",
+          "date": "2026-04-16",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - the `rai_policy_name` property is now Optional + Computed as Azure returns a value when not set in the creation request"
+        },
+        {
+          "version": "4.39.0",
+          "date": "2025-08-08",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - remove `model.format` validation"
+        },
+        {
+          "version": "4.27.0",
+          "date": "2025-04-25",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - add support for the `Cohere` value in the `model.format` property"
+        },
+        {
+          "version": "4.23.0",
+          "date": "2025-03-13",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - add support for `DataZoneBatch` in the `sku.name` property"
+        },
+        {
+          "version": "4.15.0",
+          "date": "2025-01-10",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - `DataZoneProvisionedManaged` and `GlobalProvisionedManaged` skus are now supported"
+        },
+        {
+          "version": "4.13.0",
+          "date": "2024-12-05",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - support for the `dynamic_throttling_enabled` property"
+        },
+        {
+          "version": "4.9.0",
+          "date": "2024-11-08",
+          "kind": "enhancement",
+          "text": "`azurerm_cognitive_deployment` - `sku.0.name` now supports `DataZoneStandard`"
+        },
+        {
+          "version": "4.0.1",
+          "date": "2024-08-23",
+          "kind": "bugfix",
+          "text": "`azurerm_cognitive_deployment` - fixed replacement of `scale` block with `sku`"
+        }
+      ]
+    },
+    "azurerm_communication_service": {
+      "since": "2.55.0",
+      "firstSeen": "2.55.0",
+      "total": 5,
+      "changes": [
+        {
+          "version": "4.10.0",
+          "date": "2024-11-14",
+          "kind": "enhancement",
+          "text": "`azurerm_communication_service` - support for `usgov` region"
+        },
+        {
+          "version": "3.112.0",
+          "date": "2024-07-12",
+          "kind": "bugfix",
+          "text": "`azurerm_communication_service` - the `primary_connection_string`, `primary_key`, `secondary_connection_string`, and `secondary_key` properties are now sensitive"
+        },
+        {
+          "version": "3.46.0",
+          "date": "2023-03-02",
+          "kind": "other",
+          "text": "`azurerm_communication_service` - changing the `data_location` property now creates a new resource"
+        },
+        {
+          "version": "2.79.0",
+          "date": "2021-10-01",
+          "kind": "enhancement",
+          "text": "`azurerm_communication_service` - export the `primary_connection_string`, `secondary_connection_string`, `primary_key`, and `secondary_key` attributes"
+        },
+        {
+          "version": "2.55.0",
+          "date": "2021-04-08",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
     "azurerm_container_app": {
       "since": "3.43.0",
       "firstSeen": "3.43.0",
@@ -1126,6 +1268,73 @@
           "date": "2024-09-05",
           "kind": "bugfix",
           "text": "`azurerm_cosmosdb_account` - the `ip_range_filter` property now supports IPV4 addresses"
+        }
+      ]
+    },
+    "azurerm_dashboard_grafana": {
+      "since": "3.21.0",
+      "firstSeen": "3.21.0",
+      "total": 11,
+      "changes": [
+        {
+          "version": "5.9.0",
+          "date": "2026-10-08",
+          "kind": "bugfix",
+          "text": "`azurerm_dashboard_grafana` - fix an issue that prevented updates when `smtp` was set but not changed"
+        },
+        {
+          "version": "5.0.0",
+          "date": "2026-07-27",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana` - the `11` value for the `grafana_major_version` property has been deprecated and the property now supports `13`"
+        },
+        {
+          "version": "4.70.0",
+          "date": "2026-04-23",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana`- add support for the `sku_size` property"
+        },
+        {
+          "version": "4.62.0",
+          "date": "2026-02-26",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana` - add support for the `12` value in the `grafana_major_version` property and remove the deprecated `10` value"
+        },
+        {
+          "version": "4.26.0",
+          "date": "2025-04-04",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana` - `grafana_major_version` is no longer ForceNew"
+        },
+        {
+          "version": "4.24.0",
+          "date": "2025-03-21",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana` - add support for `grafana_major_version` `11`"
+        },
+        {
+          "version": "3.92.0",
+          "date": "2024-02-15",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana` - support for the `smtp` block"
+        },
+        {
+          "version": "3.83.0",
+          "date": "2023-11-30",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana` - support for `grafana_major_version`"
+        },
+        {
+          "version": "3.82.0",
+          "date": "2023-11-23",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana` - `sku` can now be set to `Essential`"
+        },
+        {
+          "version": "3.52.0",
+          "date": "2023-04-13",
+          "kind": "enhancement",
+          "text": "`azurerm_dashboard_grafana`- support for `UserAssigned` identitiues"
         }
       ]
     },
@@ -4016,6 +4225,31 @@
         }
       ]
     },
+    "azurerm_network_manager": {
+      "since": "3.35.0",
+      "firstSeen": "3.35.0",
+      "total": 3,
+      "changes": [
+        {
+          "version": "4.25.0",
+          "date": "2025-03-28",
+          "kind": "enhancement",
+          "text": "`azurerm_network_manager` - `scope_accesses` is now optional"
+        },
+        {
+          "version": "4.11.0",
+          "date": "2024-11-22",
+          "kind": "enhancement",
+          "text": "`azurerm_network_manager` - `scope_accesses` now accepts `Routing`"
+        },
+        {
+          "version": "3.35.0",
+          "date": "2022-12-09",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
     "azurerm_network_security_group": {
       "firstSeen": "0.1.2",
       "total": 10,
@@ -4079,6 +4313,19 @@
           "date": "2017-06-29",
           "kind": "enhancement",
           "text": "Ensuring consistency in when storing the `location` field in the state for the `azurerm_availability_set`, `azurerm_express_route_circuit`, `azurerm_load_balancer`, `azurerm_local_network_gateway`, `azurerm_managed_disk`, `azurerm_network_security_group`"
+        }
+      ]
+    },
+    "azurerm_network_security_perimeter": {
+      "since": "4.58.0",
+      "firstSeen": "4.58.0",
+      "total": 1,
+      "changes": [
+        {
+          "version": "4.58.0",
+          "date": "2026-01-22",
+          "kind": "feature",
+          "text": "New resource"
         }
       ]
     },
@@ -4548,6 +4795,98 @@
           "date": "2024-06-13",
           "kind": "enhancement",
           "text": "`azurerm_private_endpoint` - support symultaneous creation of multiple resources of this type per subnet"
+        }
+      ]
+    },
+    "azurerm_private_link_service": {
+      "since": "1.37.0",
+      "firstSeen": "1.37.0",
+      "total": 9,
+      "changes": [
+        {
+          "version": "4.35.0",
+          "date": "2025-07-01",
+          "kind": "enhancement",
+          "text": "`azurerm_private_link_service` - add support for the `destination_ip_address` property"
+        },
+        {
+          "version": "3.50.0",
+          "date": "2023-03-30",
+          "kind": "bugfix",
+          "text": "`azurerm_private_link_service` - validating `subnet_id`"
+        },
+        {
+          "version": "3.12.0",
+          "date": "2022-06-30",
+          "kind": "enhancement",
+          "text": "`azurerm_private_link_service` - support for the `fqdns` property"
+        },
+        {
+          "version": "2.72.0",
+          "date": "2021-08-12",
+          "kind": "bugfix",
+          "text": "`azurerm_private_link_service` - removing an unnecessary check during deletion"
+        },
+        {
+          "version": "2.64.0",
+          "date": "2021-06-18",
+          "kind": "enhancement",
+          "text": "`azurerm_private_link_service` - changing `load_balancer_frontend_ip_configuration_ids` list no longer creates a new resource"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2020-02-24",
+          "kind": "breaking",
+          "text": "`azurerm_private_link_service` - removing the deprecated field `network_interface_ids`"
+        },
+        {
+          "version": "1.42.0",
+          "date": "2020-01-27",
+          "kind": "bugfix",
+          "text": "`azurerm_private_link_service` - fixing a crash when the `auto_approval` and `visibility` blocks aren't returned from the Azure API"
+        },
+        {
+          "version": "1.40.0",
+          "date": "2020-01-08",
+          "kind": "enhancement",
+          "text": "`azurerm_private_link_service` - support for the `enable_proxy_protocol` property"
+        },
+        {
+          "version": "1.37.0",
+          "date": "2019-11-26",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "azurerm_proximity_placement_group": {
+      "since": "1.34.0",
+      "firstSeen": "1.34.0",
+      "total": 4,
+      "changes": [
+        {
+          "version": "3.46.0",
+          "date": "2023-03-02",
+          "kind": "other",
+          "text": "`azurerm_proximity_placement_group` - will now correctly update when a vm is attached"
+        },
+        {
+          "version": "3.38.0",
+          "date": "2023-01-05",
+          "kind": "enhancement",
+          "text": "`azurerm_proximity_placement_group` - support for the `allowed_vm_sizes` and `zone` properties"
+        },
+        {
+          "version": "3.17.0",
+          "date": "2022-08-04",
+          "kind": "enhancement",
+          "text": "`azurerm_proximity_placement_group` - refactoring to use `hashicorp/go-azure-sdk`"
+        },
+        {
+          "version": "1.34.0",
+          "date": "2019-09-18",
+          "kind": "feature",
+          "text": "New resource"
         }
       ]
     },

@@ -1,6 +1,5 @@
 data "google_project" "project" {}
 
-
 resource "google_vertex_ai_endpoint" "endpoint" {
   name         = "vai-${local.naming_suffix}"
   display_name = "sample-endpoint"

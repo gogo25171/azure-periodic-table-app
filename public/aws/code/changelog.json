@@ -509,6 +509,206 @@
         }
       ]
     },
+    "aws_bedrockagent_agent": {
+      "since": "5.47.0",
+      "firstSeen": "5.47.0",
+      "total": 19,
+      "changes": [
+        {
+          "version": "6.46.0",
+          "date": "2026-05-20",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagent_agent: Increase maximum value of `idle_session_ttl_in_seconds` from `3600` to `5400` to match the AWS API limit"
+        },
+        {
+          "version": "6.26.0",
+          "date": "2025-12-10",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagent_agent: Add `session_summary_configuration.max_recent_sessions` argument"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrockagent_agent: Retry `Exceeded the number of retries on OptLock failure. Too many concurrent requests.` errors during update"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrockagent_agent: Retry `Prepare operation can't be performed on Agent when it is in Preparing state.` errors during prepare"
+        },
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrockagent_agent: Retry `Update operation can't be performed on Agent when it is in Preparing state.` errors during update"
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagent_agent: Add `prepared_at` attribute."
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagent_agent: Increase `instruction` max length for validation to 20000"
+        },
+        {
+          "version": "5.93.0",
+          "date": "2025-03-27",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagent_agent: Add `memory_configuration` configuration block"
+        },
+        {
+          "version": "5.92.0",
+          "date": "2025-03-20",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrockagent_agent: Fix `instruction` validator to consider multi-byte chars so not to artificially limit instruction length"
+        },
+        {
+          "version": "5.82.0",
+          "date": "2024-12-19",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagent_agent: Add `agent_collaboration` attribute to configure agent collaboration role"
+        }
+      ]
+    },
+    "aws_bedrockagentcore_agent_runtime": {
+      "since": "6.17.0",
+      "firstSeen": "6.17.0",
+      "total": 10,
+      "changes": [
+        {
+          "version": "6.68.0",
+          "date": "2026-10-07",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Add `platform_version` argument"
+        },
+        {
+          "version": "6.58.0",
+          "date": "2026-08-05",
+          "kind": "bugfix",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Allow `:` (colon) in the `match_value_string` and `match_value_string_list` attributes of `authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value.claim_match_value`"
+        },
+        {
+          "version": "6.55.0",
+          "date": "2026-07-15",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Add `allowed_workload_configuration`, `private_endpoint`, and `private_endpoint_overrides` configuration blocks to `authorizer_configuration.custom_jwt_authorizer`, and the read-only `require_service_s3_endpoint` attribute to `network…"
+        },
+        {
+          "version": "6.50.0",
+          "date": "2026-06-10",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Add `AGUI` as a valid value for `protocol_configuration.server_protocol`"
+        },
+        {
+          "version": "6.46.0",
+          "date": "2026-05-20",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Add `filesystem_configuration` argument for mounting session storage, Amazon S3 Files access points, or Amazon EFS access points into the agent runtime"
+        },
+        {
+          "version": "6.38.0",
+          "date": "2026-03-25",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Add `authorizer_configuration.custom_jwt_authorizer.custom_claim` configuration block"
+        },
+        {
+          "version": "6.36.0",
+          "date": "2026-03-11",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Add `authorizer_config.custom_jwt_authorizer.allowed_scopes` argument"
+        },
+        {
+          "version": "6.22.0",
+          "date": "2025-11-20",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Add `agent_runtime_artifact.code_configuration` block"
+        },
+        {
+          "version": "6.22.0",
+          "date": "2025-11-20",
+          "kind": "enhancement",
+          "text": "resource/aws_bedrockagentcore_agent_runtime: Make `agent_runtime_artifact.container_configuration` block optional"
+        },
+        {
+          "version": "6.17.0",
+          "date": "2025-10-16",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_cloudformation_stack": {
+      "firstSeen": "0.1.2",
+      "total": 10,
+      "changes": [
+        {
+          "version": "5.46.0",
+          "date": "2024-04-18",
+          "kind": "note",
+          "text": "provider: When using YAML or JSON documents, such as in `template_body` of `aws_cloudformation_stack`, CRLF was previously treated as different from LF but these are now treated as equivalent in many situations"
+        },
+        {
+          "version": "5.46.0",
+          "date": "2024-04-18",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudformation_stack: CRLF line endings in `template_body` no longer cause erroneous diffs"
+        },
+        {
+          "version": "5.22.0",
+          "date": "2023-10-19",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudformation_stack: Fix error when `computed` values are not set when there is no update"
+        },
+        {
+          "version": "5.13.0",
+          "date": "2023-08-18",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudformation_stack: Marks `outputs` as Computed when there are potential changes."
+        },
+        {
+          "version": "4.0.0",
+          "date": "2022-02-10",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudformation_stack: Retry resource Create and Update for IAM eventual consistency"
+        },
+        {
+          "version": "3.43.0",
+          "date": "2021-06-01",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudformation_stack: Avoid conflicts with `on_failure` and `disable_rollback`"
+        },
+        {
+          "version": "2.44.0",
+          "date": "2020-01-09",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudformation_stack: Prevent difference with `Transform` templates showing processed template (support SAM templates)"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2017-11-16",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudformation_stack: Support updating `tags`"
+        },
+        {
+          "version": "1.0.0",
+          "date": "2017-09-27",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudformation_stack: Add support for Import"
+        },
+        {
+          "version": "0.1.2",
+          "date": "2017-06-30",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudformation_stack: Add timeout support"
+        }
+      ]
+    },
     "aws_cloudfront_distribution": {
       "firstSeen": "0.1.2",
       "total": 72,
@@ -774,6 +974,72 @@
         }
       ]
     },
+    "aws_cloudwatch_metric_alarm": {
+      "firstSeen": "1.7.0",
+      "total": 27,
+      "changes": [
+        {
+          "version": "6.69.0",
+          "date": "2026-10-14",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_metric_alarm: Add `evaluation_window` argument to support wall clock evaluation windows"
+        },
+        {
+          "version": "6.64.0",
+          "date": "2026-09-09",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_metric_alarm: Add `warm_up_configuration` configuration block"
+        },
+        {
+          "version": "6.43.0",
+          "date": "2026-04-29",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_metric_alarm: Fix invalid `One of 'metric_name', 'metric_query', or 'evaluation_criteria' must be set for a cloudwatch metric alarm` plan-time errors. This fixes a regression introduced in v6.42.0"
+        },
+        {
+          "version": "6.42.0",
+          "date": "2026-04-22",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_metric_alarm: Add `evaluation_criteria` and `evaluation_interval` arguments in support of PromQL queries. Change `comparison_operator` and `evaluation_periods` to Optional"
+        },
+        {
+          "version": "6.9.0",
+          "date": "2025-08-14",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_metric_alarm: Add resource identity support"
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_metric_alarm: Support `20` as a valid value for `metric_query.metric.period`, `metric_query.period`, and `period`"
+        },
+        {
+          "version": "4.59.0",
+          "date": "2023-03-16",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_metric_alarm: Add `period` parameter to `metric_query`"
+        },
+        {
+          "version": "4.59.0",
+          "date": "2023-03-16",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_metric_alarm: Add validation to `period` parameter of `metric_query.metric`"
+        },
+        {
+          "version": "4.20.0",
+          "date": "2022-06-23",
+          "kind": "bugfix",
+          "text": "resource/aws_cloudwatch_metric_alarm: Prevent ISO-partition tagging precautions from eating legit errors"
+        },
+        {
+          "version": "4.4.0",
+          "date": "2022-03-04",
+          "kind": "enhancement",
+          "text": "resource/aws_cloudwatch_metric_alarm: Additional allowed values for `extended_statistic` and `metric_query.metric.stat` arguments"
+        }
+      ]
+    },
     "aws_codebuild_project": {
       "firstSeen": "0.1.2",
       "total": 77,
@@ -837,6 +1103,48 @@
           "date": "2024-04-18",
           "kind": "enhancement",
           "text": "resource/aws_codebuild_project: Add GitLab and GitLab Self Managed support to the `report_build_status` and `build_status_config` arguments"
+        }
+      ]
+    },
+    "aws_codedeploy_app": {
+      "firstSeen": "1.24.0",
+      "total": 6,
+      "changes": [
+        {
+          "version": "3.37.0",
+          "date": "2021-04-16",
+          "kind": "enhancement",
+          "text": "resource/aws_codedeploy_app: Add `arn`, `linked_to_github`, `github_account_name`, `application_id` attributes"
+        },
+        {
+          "version": "3.37.0",
+          "date": "2021-04-16",
+          "kind": "enhancement",
+          "text": "resource/aws_codedeploy_app: Add `tags` argument"
+        },
+        {
+          "version": "3.37.0",
+          "date": "2021-04-16",
+          "kind": "enhancement",
+          "text": "resource/aws_codedeploy_app: Add plan time validation for `name`"
+        },
+        {
+          "version": "1.50.0",
+          "date": "2018-11-29",
+          "kind": "other",
+          "text": "resource/aws_codedeploy_app: Support `ECS` `compute_platform`"
+        },
+        {
+          "version": "1.39.0",
+          "date": "2018-10-03",
+          "kind": "enhancement",
+          "text": "resource/aws_codedeploy_app: Support resource import"
+        },
+        {
+          "version": "1.24.0",
+          "date": "2018-06-21",
+          "kind": "enhancement",
+          "text": "resource/aws_codedeploy_app: Add `compute_platform` argument"
         }
       ]
     },
@@ -983,6 +1291,72 @@
           "date": "2022-10-17",
           "kind": "feature",
           "text": "New resource"
+        }
+      ]
+    },
+    "aws_config_config_rule": {
+      "firstSeen": "1.37.0",
+      "total": 10,
+      "changes": [
+        {
+          "version": "6.40.0",
+          "date": "2026-04-08",
+          "kind": "enhancement",
+          "text": "resource/aws_config_config_rule: Add Resource Identity support"
+        },
+        {
+          "version": "5.23.0",
+          "date": "2023-10-26",
+          "kind": "enhancement",
+          "text": "resource/aws_config_config_rule: Add `evaluation_mode` attribute"
+        },
+        {
+          "version": "5.9.0",
+          "date": "2023-07-20",
+          "kind": "bugfix",
+          "text": "resource/aws_config_config_rule: Prevent crash from unhandled read error"
+        },
+        {
+          "version": "5.8.0",
+          "date": "2023-07-13",
+          "kind": "bugfix",
+          "text": "resource/aws_config_config_rule: Prevent crash on nil describe output"
+        },
+        {
+          "version": "4.10.0",
+          "date": "2022-04-14",
+          "kind": "enhancement",
+          "text": "resource/aws_config_config_rule: Add `source.custom_policy_details` argument."
+        },
+        {
+          "version": "4.10.0",
+          "date": "2022-04-14",
+          "kind": "enhancement",
+          "text": "resource/aws_config_config_rule: Add plan time validation for `source.source_detail.event_source` and `source.source_detail.message_type`."
+        },
+        {
+          "version": "4.10.0",
+          "date": "2022-04-14",
+          "kind": "enhancement",
+          "text": "resource/aws_config_config_rule: Make `source.source_identifier` optional."
+        },
+        {
+          "version": "2.22.0",
+          "date": "2019-08-01",
+          "kind": "enhancement",
+          "text": "resource/aws_config_config_rule: Add `tags` argument"
+        },
+        {
+          "version": "2.21.0",
+          "date": "2019-07-25",
+          "kind": "bugfix",
+          "text": "resource/aws_config_config_rule: Retries after timeouts when creating and deleting config rules"
+        },
+        {
+          "version": "1.37.0",
+          "date": "2018-09-19",
+          "kind": "bugfix",
+          "text": "resource/aws_config_config_rule: Prevent panic when specifying empty `scope`"
         }
       ]
     },
@@ -1158,6 +1532,37 @@
           "date": "2024-06-20",
           "kind": "enhancement",
           "text": "resource/aws_docdb_cluster: Add `restore_to_point_in_time` argument"
+        }
+      ]
+    },
+    "aws_dsql_cluster": {
+      "since": "5.100.0",
+      "firstSeen": "5.100.0",
+      "total": 4,
+      "changes": [
+        {
+          "version": "6.62.0",
+          "date": "2026-08-26",
+          "kind": "enhancement",
+          "text": "resource/aws_dsql_cluster: Add resource identity support"
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "enhancement",
+          "text": "resource/aws_dsql_cluster: Adds attribute `force_destroy`."
+        },
+        {
+          "version": "6.15.0",
+          "date": "2025-10-02",
+          "kind": "bugfix",
+          "text": "resource/aws_dsql_cluster: Prevents error when optional attribute `deletion_protection_enabled` not set."
+        },
+        {
+          "version": "5.100.0",
+          "date": "2025-06-12",
+          "kind": "feature",
+          "text": "New resource"
         }
       ]
     },
@@ -2005,6 +2410,72 @@
         }
       ]
     },
+    "aws_emr_cluster": {
+      "firstSeen": "1.0.0",
+      "total": 53,
+      "changes": [
+        {
+          "version": "6.2.0",
+          "date": "2025-07-02",
+          "kind": "enhancement",
+          "text": "resource/aws_emr_cluster: Add `os_release_label` argument"
+        },
+        {
+          "version": "5.65.0",
+          "date": "2024-08-29",
+          "kind": "enhancement",
+          "text": "resource/aws_emr_cluster: Support `io2` as a valid value for `ebs_config.type`"
+        },
+        {
+          "version": "5.62.0",
+          "date": "2024-08-08",
+          "kind": "bugfix",
+          "text": "resource/aws_emr_cluster: Fix panic when reading an instance fleet with an empty `launch_specifications` argument"
+        },
+        {
+          "version": "5.44.0",
+          "date": "2024-04-04",
+          "kind": "enhancement",
+          "text": "resource/aws_emr_cluster: Add `unhealthy_node_replacement` argument"
+        },
+        {
+          "version": "5.36.0",
+          "date": "2024-02-08",
+          "kind": "bugfix",
+          "text": "resource/aws_emr_cluster: Properly normalize `launch_specifications.on_demand_specification.allocation_strategy` and `launch_specifications.spot_specification.allocation_strategy` values to fix perpetual state differences"
+        },
+        {
+          "version": "5.12.0",
+          "date": "2023-08-10",
+          "kind": "bugfix",
+          "text": "resource/aws_emr_cluster: Fix to allow empty `args` for `bootstrap_action`"
+        },
+        {
+          "version": "4.64.0",
+          "date": "2023-04-20",
+          "kind": "enhancement",
+          "text": "resource/aws_emr_cluster: Add `placement_group_config` argument"
+        },
+        {
+          "version": "4.55.0",
+          "date": "2023-02-16",
+          "kind": "bugfix",
+          "text": "resource/aws_emr_cluster: Fix errors caused by multiple security groups with the same name but different owners"
+        },
+        {
+          "version": "4.22.0",
+          "date": "2022-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_emr_cluster: Add `core_instance_group.ebs_config.throughput` and `master_instance_group.ebs_config.throughput` arguments"
+        },
+        {
+          "version": "4.22.0",
+          "date": "2022-07-08",
+          "kind": "enhancement",
+          "text": "resource/aws_emr_cluster: Add `gp3` EBS volume support"
+        }
+      ]
+    },
     "aws_fsx_lustre_file_system": {
       "since": "2.24.0",
       "firstSeen": "2.24.0",
@@ -2451,6 +2922,72 @@
           "date": "2018-03-09",
           "kind": "feature",
           "text": "New resource"
+        }
+      ]
+    },
+    "aws_kinesis_firehose_delivery_stream": {
+      "firstSeen": "1.1.0",
+      "total": 77,
+      "changes": [
+        {
+          "version": "6.74.0",
+          "date": "2026-11-23",
+          "kind": "note",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Warn when `arn` is configured. The value has no effect, and a future version of the provider will reject it."
+        },
+        {
+          "version": "6.51.0",
+          "date": "2026-06-17",
+          "kind": "bugfix",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Fix `InvalidArgumentException` errors when creating or updating `extended_s3_configuration` in AWS partitions that report unsupported `custom_time_zone` and `file_extension` attributes in a combined error message"
+        },
+        {
+          "version": "6.50.0",
+          "date": "2026-06-10",
+          "kind": "bugfix",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Fix `InvalidArgumentException` errors when creating or updating `extended_s3_configuration` in AWS partitions that do not support the `custom_time_zone` and `file_extension` attributes"
+        },
+        {
+          "version": "6.48.0",
+          "date": "2026-06-03",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Add Resource Identity support"
+        },
+        {
+          "version": "6.48.0",
+          "date": "2026-06-03",
+          "kind": "bugfix",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Fix `ValidationException: Unknown parameter: ExtendedS3DestinationConfiguration.CustomTimeZone` errors in AWS partitions which do not yet support selecting a time zone for bucket prefixes"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Add `iceberg_configuration.append_only` argument"
+        },
+        {
+          "version": "5.91.0",
+          "date": "2025-03-13",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Add `msk_source_configuration.read_from_timestamp` argument"
+        },
+        {
+          "version": "5.73.0",
+          "date": "2024-10-24",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Add `iceberg_configuration` argument"
+        },
+        {
+          "version": "5.67.0",
+          "date": "2024-09-12",
+          "kind": "enhancement",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Add `snowflake_configuration.buffering_internal` and `snowflake_configuration.buffering_size` arguments"
+        },
+        {
+          "version": "5.59.0",
+          "date": "2024-07-19",
+          "kind": "feature",
+          "text": "resource/aws_kinesis_firehose_delivery_stream: Add `secrets_manager_configuration` to `redshift_configuration`, `snowflake_configuration`, and `splunk_configuration`"
         }
       ]
     },
@@ -3440,6 +3977,49 @@
         }
       ]
     },
+    "aws_s3tables_table_bucket": {
+      "since": "5.80.0",
+      "firstSeen": "5.80.0",
+      "total": 6,
+      "changes": [
+        {
+          "version": "6.34.0",
+          "date": "2026-02-25",
+          "kind": "bugfix",
+          "text": "resource/aws_s3tables_table_bucket: Change `encryption_configuration` to Optional and Computed, fixing `unexpected new value: .encryption_configuration: was null, but now cty.ObjectVal(map[string]cty.Value{\"kms_key_arn\":cty.NullVal(cty.String),\"sse_algorithm\":cty.StringVal(\"AES2…"
+        },
+        {
+          "version": "6.21.0",
+          "date": "2025-11-13",
+          "kind": "enhancement",
+          "text": "resource/aws_s3tables_table_bucket: Add tagging support"
+        },
+        {
+          "version": "6.11.0",
+          "date": "2025-08-28",
+          "kind": "enhancement",
+          "text": "resource/aws_s3tables_table_bucket: Add `force_destroy` argument"
+        },
+        {
+          "version": "6.8.0",
+          "date": "2025-08-07",
+          "kind": "bugfix",
+          "text": "resource/aws_s3tables_table_bucket: Fix crash on `maintenance_configuration` read failure"
+        },
+        {
+          "version": "5.98.0",
+          "date": "2025-05-15",
+          "kind": "enhancement",
+          "text": "resource/aws_s3tables_table_bucket: Add `encryption_configuration` argument. This functionality requires the `s3tables:GetTableBucketEncryption` IAM permission"
+        },
+        {
+          "version": "5.80.0",
+          "date": "2024-12-04",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
     "aws_sagemaker_domain": {
       "since": "3.24.0",
       "firstSeen": "3.24.0",
@@ -3960,6 +4540,72 @@
         }
       ]
     },
+    "aws_ssm_document": {
+      "firstSeen": "1.0.0",
+      "total": 23,
+      "changes": [
+        {
+          "version": "6.73.0",
+          "date": "2026-11-11",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_document: Fix `InvalidDocumentOperation` exceptions during Read when sharing is managed through AWS RAM"
+        },
+        {
+          "version": "6.12.0",
+          "date": "2025-09-04",
+          "kind": "enhancement",
+          "text": "resource/aws_ssm_document: Add resource identity support"
+        },
+        {
+          "version": "5.72.0",
+          "date": "2024-10-15",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_document: Correct `arn` for automation documents"
+        },
+        {
+          "version": "4.61.0",
+          "date": "2023-03-30",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_document: Correctly set `default_version`, `document_version`, `hash`, `latest_version` and `parameter` as Computed when `content` changes"
+        },
+        {
+          "version": "4.13.0",
+          "date": "2022-05-05",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_document: Always include `attachment_sources` when updating SSM documents"
+        },
+        {
+          "version": "3.29.0",
+          "date": "2021-02-19",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_document: Recreate resource on `name` update"
+        },
+        {
+          "version": "3.28.0",
+          "date": "2021-02-12",
+          "kind": "enhancement",
+          "text": "resource/aws_ssm_document: Add `version_name` argument"
+        },
+        {
+          "version": "2.63.0",
+          "date": "2020-05-22",
+          "kind": "enhancement",
+          "text": "resource/aws_ssm_document: Add `document_version` attribute"
+        },
+        {
+          "version": "2.47.0",
+          "date": "2020-01-30",
+          "kind": "enhancement",
+          "text": "resource/aws_ssm_document: Add `target_type` argument"
+        },
+        {
+          "version": "2.46.0",
+          "date": "2020-01-23",
+          "kind": "bugfix",
+          "text": "resource/aws_ssm_document: Properly set `created_date` value into the Terraform state"
+        }
+      ]
+    },
     "aws_ssm_parameter": {
       "firstSeen": "0.1.2",
       "total": 39,
@@ -4342,6 +4988,25 @@
         {
           "version": "2.62.0",
           "date": "2020-05-15",
+          "kind": "feature",
+          "text": "New resource"
+        }
+      ]
+    },
+    "aws_xray_group": {
+      "since": "3.4.0",
+      "firstSeen": "3.4.0",
+      "total": 2,
+      "changes": [
+        {
+          "version": "4.9.0",
+          "date": "2022-04-07",
+          "kind": "enhancement",
+          "text": "resource/aws_xray_group: Add `insights_configuration` argument"
+        },
+        {
+          "version": "3.4.0",
+          "date": "2020-08-27",
           "kind": "feature",
           "text": "New resource"
         }

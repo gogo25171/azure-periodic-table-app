@@ -7,7 +7,7 @@
       "name": "aws",
       "repository": "https://github.com/hashicorp/terraform-provider-aws"
     },
-    "collectedAt": "2026-12-08T23:30:54Z",
+    "collectedAt": "2026-12-20T03:47:37Z",
     "version": "6.75.0",
     "publishedAt": "2026-12-03T20:04:31Z",
     "ref": "v6.75.0",
@@ -21,10 +21,10 @@
         "https://github.com/hashicorp/terraform-provider-aws/blob/release/3.x/CHANGELOG.md",
         "https://github.com/hashicorp/terraform-provider-aws/blob/release/2.x/CHANGELOG.md"
       ],
-      "resources": 72
+      "resources": 84
     },
     "summary": {
-      "resources": 72,
+      "resources": 84,
       "failed": 0
     },
     "resources": {
@@ -54,13 +54,22 @@
       "aws-batch-job-queue": {
         "type": "aws_batch_job_queue"
       },
+      "aws-bedrock-agent": {
+        "type": "aws_bedrockagent_agent"
+      },
       "aws-bedrock-guardrail": {
         "type": "aws_bedrock_guardrail",
         "changedIn": "6.75.0",
         "changedAt": "2026-12-08T23:30:54Z"
       },
+      "aws-bedrockagentcore-agent-runtime": {
+        "type": "aws_bedrockagentcore_agent_runtime"
+      },
       "aws-cloud-map-namespace": {
         "type": "aws_service_discovery_http_namespace"
+      },
+      "aws-cloudformation-stack": {
+        "type": "aws_cloudformation_stack"
       },
       "aws-cloudfront-distribution": {
         "type": "aws_cloudfront_distribution"
@@ -71,15 +80,21 @@
       "aws-cloudwatch-log-group": {
         "type": "aws_cloudwatch_log_group"
       },
+      "aws-cloudwatch-metric-alarm": {
+        "type": "aws_cloudwatch_metric_alarm"
+      },
       "aws-codebuild-project": {
         "type": "aws_codebuild_project",
         "changedIn": "6.75.0",
         "changedAt": "2026-12-08T23:30:54Z"
       },
+      "aws-codedeploy-app": {
+        "type": "aws_codedeploy_app"
+      },
       "aws-codepipeline": {
         "type": "aws_codepipeline",
         "changedIn": "6.75.0",
-        "changedAt": "2026-12-08T23:30:54Z"
+        "changedAt": "2026-12-20T03:47:37Z"
       },
       "aws-cognito-user-pool": {
         "type": "aws_cognito_user_pool"
@@ -87,11 +102,17 @@
       "aws-comprehend-document-classifier": {
         "type": "aws_comprehend_document_classifier"
       },
+      "aws-config-rule": {
+        "type": "aws_config_config_rule"
+      },
       "aws-dms-replication-instance": {
         "type": "aws_dms_replication_instance"
       },
       "aws-documentdb-cluster": {
         "type": "aws_docdb_cluster"
+      },
+      "aws-dsql-cluster": {
+        "type": "aws_dsql_cluster"
       },
       "aws-dx-connection": {
         "type": "aws_dx_connection"
@@ -140,6 +161,9 @@
       "aws-elasticache-cluster": {
         "type": "aws_elasticache_cluster"
       },
+      "aws-emr-cluster": {
+        "type": "aws_emr_cluster"
+      },
       "aws-eventbridge-bus": {
         "type": "aws_cloudwatch_event_bus"
       },
@@ -166,11 +190,16 @@
       "aws-iot-thing": {
         "type": "aws_iot_thing"
       },
+      "aws-kinesis-firehose-delivery-stream": {
+        "type": "aws_kinesis_firehose_delivery_stream"
+      },
       "aws-kinesis-stream": {
         "type": "aws_kinesis_stream"
       },
       "aws-kms-key": {
-        "type": "aws_kms_key"
+        "type": "aws_kms_key",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-20T03:47:37Z"
       },
       "aws-lambda-function": {
         "type": "aws_lambda_function"
@@ -217,6 +246,9 @@
       "aws-s3-bucket": {
         "type": "aws_s3_bucket"
       },
+      "aws-s3tables-table-bucket": {
+        "type": "aws_s3tables_table_bucket"
+      },
       "aws-sagemaker-domain": {
         "type": "aws_sagemaker_domain"
       },
@@ -230,13 +262,18 @@
         "type": "aws_security_group"
       },
       "aws-serverless-application-stack": {
-        "type": "aws_serverlessapplicationrepository_cloudformation_stack"
+        "type": "aws_serverlessapplicationrepository_cloudformation_stack",
+        "changedIn": "6.75.0",
+        "changedAt": "2026-12-20T03:47:37Z"
       },
       "aws-sns-topic": {
         "type": "aws_sns_topic"
       },
       "aws-sqs-queue": {
         "type": "aws_sqs_queue"
+      },
+      "aws-ssm-document": {
+        "type": "aws_ssm_document"
       },
       "aws-ssm-parameter": {
         "type": "aws_ssm_parameter"
@@ -265,9 +302,25 @@
       },
       "aws-workspaces-workspace": {
         "type": "aws_workspaces_workspace"
+      },
+      "aws-xray-group": {
+        "type": "aws_xray_group"
       }
     },
     "history": [
+      {
+        "collectedAt": "2026-12-20T03:47:37Z",
+        "version": "6.75.0",
+        "commit": "1a255867a555566ae80f4af1ccc930e775c941c7",
+        "added": [],
+        "modified": [
+          "aws-codepipeline",
+          "aws-kms-key",
+          "aws-serverless-application-stack"
+        ],
+        "removed": [],
+        "failed": []
+      },
       {
         "collectedAt": "2026-12-08T23:30:54Z",
         "version": "6.75.0",

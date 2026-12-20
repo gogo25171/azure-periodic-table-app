@@ -7,14 +7,14 @@
       "name": "scaleway",
       "repository": "https://github.com/scaleway/terraform-provider-scaleway"
     },
-    "collectedAt": "2026-12-08T23:31:45Z",
-    "version": "2.94.1",
-    "publishedAt": "2026-11-30T13:20:07Z",
-    "ref": "v2.94.1",
-    "commit": "af430113b94447c539bbf15b553271685988fa59",
+    "collectedAt": "2026-12-20T03:47:57Z",
+    "version": "2.95.0",
+    "publishedAt": "2026-12-15T09:53:13Z",
+    "ref": "v2.95.0",
+    "commit": "66b48e3550b07ff9be04609559ac2e094c58bb43",
     "changelog": null,
     "summary": {
-      "resources": 25,
+      "resources": 30,
       "failed": 1
     },
     "resources": {
@@ -35,19 +35,32 @@
         "type": "scaleway_domain_record"
       },
       "scaleway-elastic-metal": {
-        "type": "scaleway_baremetal_server"
+        "type": "scaleway_baremetal_server",
+        "changedIn": "2.95.0",
+        "changedAt": "2026-12-20T03:47:57Z"
+      },
+      "scaleway-file-filesystem": {
+        "type": "scaleway_file_filesystem"
       },
       "scaleway-iam-application": {
         "type": "scaleway_iam_application"
       },
       "scaleway-iam-policy": {
-        "type": "scaleway_iam_policy"
+        "type": "scaleway_iam_policy",
+        "changedIn": "2.95.0",
+        "changedAt": "2026-12-20T03:47:57Z"
+      },
+      "scaleway-inference-deployment": {
+        "type": "scaleway_inference_deployment"
       },
       "scaleway-instance": {
         "type": "scaleway_instance_server"
       },
       "scaleway-iot-hub": {
         "type": "scaleway_iot_hub"
+      },
+      "scaleway-key-manager-key": {
+        "type": "scaleway_key_manager_key"
       },
       "scaleway-kubernetes-kapsule": {
         "type": "scaleway_k8s_cluster"
@@ -62,7 +75,12 @@
         "type": "scaleway_rdb_instance"
       },
       "scaleway-messaging-queue": {
-        "type": "scaleway_mnq_sqs"
+        "type": "scaleway_mnq_sqs",
+        "changedIn": "2.95.0",
+        "changedAt": "2026-12-20T03:47:57Z"
+      },
+      "scaleway-mongodb-instance": {
+        "type": "scaleway_mongodb_instance"
       },
       "scaleway-object-storage": {
         "type": "scaleway_object_bucket"
@@ -95,9 +113,27 @@
       },
       "scaleway-serverless-sql-database": {
         "type": "scaleway_sdb_sql_database"
+      },
+      "scaleway-tem-domain": {
+        "type": "scaleway_tem_domain"
       }
     },
     "history": [
+      {
+        "collectedAt": "2026-12-20T03:47:57Z",
+        "version": "2.95.0",
+        "commit": "66b48e3550b07ff9be04609559ac2e094c58bb43",
+        "added": [],
+        "modified": [
+          "scaleway-elastic-metal",
+          "scaleway-iam-policy",
+          "scaleway-messaging-queue"
+        ],
+        "removed": [],
+        "failed": [
+          "scaleway-cockpit"
+        ]
+      },
       {
         "collectedAt": "2026-12-08T23:31:45Z",
         "version": "2.94.1",
